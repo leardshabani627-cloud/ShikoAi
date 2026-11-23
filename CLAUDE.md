@@ -30,7 +30,7 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | `packages/scenes` | HTML scene templates and styles |
 | `packages/renderer` | HyperFrames render wrapper |
 | `packages/pipeline` | Connects everything: url → mp4 |
-| `reference/` | Read-only clones of other projects. Git-ignored |
+| `reference/` | Read-only clones of other projects. Git-ignored, except `NOTES.md` (what we use from each, and how) |
 | `output/` | Local renders. Git-ignored |
 
 ## Dependency rule
