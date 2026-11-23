@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "pnpm --filter @shikoai/web dev",
     "build": "pnpm -r --if-present build",
+    "render:sample": "pnpm --filter @shikoai/renderer render:sample",
     "test": "vitest run",
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck"
