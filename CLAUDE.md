@@ -1,0 +1,83 @@
+# ShikoAi
+
+ShikoAi is a web app that turns an online shop's product link into a 10–15 second vertical (9:16) promo video for TikTok, Instagram Reels and YouTube Shorts.
+
+## Pipeline
+
+```
+product URL
+  → Firecrawl reads the product page          (packages/scraper)
+  → Claude API writes a slogan, picks a style  (packages/copywriter)
+  → an HTML scene template is filled           (packages/scenes)
+  → HyperFrames renders the MP4                (packages/renderer)
+  → the user previews, edits, downloads        (apps/web)
+```
+
+`packages/pipeline` runs these steps in order and moves a `VideoJob` through its statuses.
+
+## Stack
+
+Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CSS, Supabase (auth, database, storage), HyperFrames (render), Firecrawl JS SDK, Anthropic SDK, Zod (validation), Vitest (tests), ESLint.
+
+## Repo layout
+
+| Path | Purpose |
+| --- | --- |
+| `apps/web` | Next.js app |
+| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy` |
+| `packages/scraper` | Reads product data (Firecrawl) |
+| `packages/copywriter` | AI slogan and style choice (Claude API) |
+| `packages/scenes` | HTML scene templates and styles |
+| `packages/renderer` | HyperFrames render wrapper |
+| `packages/pipeline` | Connects everything: url → mp4 |
+| `reference/` | Read-only clones of other projects. Git-ignored |
+| `output/` | Local renders. Git-ignored |
+
+## Dependency rule
+
+```
+core  ←  scraper, copywriter, scenes, renderer  ←  pipeline  ←  web
+```
+
+- `core` depends on nothing in the repo and does no I/O.
+- Adapters (`scraper`, `copywriter`, `scenes`, `renderer`) depend only on `core`. They never import each other.
+- `pipeline` works against ports (interfaces) defined in `core`. Only its composition root imports the adapters.
+- `web` calls `pipeline` from server code only. It never imports an adapter directly.
+
+## Commands
+
+Run from the repo root.
+
+| Command | Does |
+| --- | --- |
+| `pnpm install` | Install all workspaces |
+| `pnpm dev` | Start the web app on http://localhost:3000 |
+| `pnpm build` | Build every package that has a build script (today: the web app) |
+| `pnpm test` | Run all Vitest tests once |
+| `pnpm lint` | ESLint over the whole repo, including the size rules below |
+| `pnpm typecheck` | `tsc --noEmit` in every workspace |
+
+Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and make sure all three pass.
+
+## Rules
+
+1. **Clean architecture.** Domain types and rules live in `core`. I/O (HTTP, SDKs, files, database) lives in adapters. Dependencies point inward, as in the dependency rule above. Pass clients and keys in, don't reach for globals.
+2. **Files under 200 lines.** Enforced by ESLint `max-lines`. Split by responsibility when a file grows.
+3. **Functions under 50 lines.** Enforced by ESLint `max-lines-per-function` (test files are exempt).
+4. **Domain names.** Name files and functions after what they mean in ShikoAi: `product-reader.ts`, `slogan-prompt.ts`, `scene-filler.ts`. Never `utils.ts`, `helpers.ts`, `common.ts`, `misc.ts` or similar.
+5. **Early returns.** Handle the error and edge cases first and return. No `else` after `return`, no deep nesting.
+6. **Every package has its own README.** Update it when the package's public API or plan changes.
+7. **Never commit secrets.** Keys live in `.env` at the repo root (git-ignored). `.env.example` lists the names with empty values. Only `NEXT_PUBLIC_*` values may reach the browser; `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` and `FIRECRAWL_API_KEY` stay on the server.
+8. **Validate at boundaries.** Parse every Firecrawl result, Claude response, request body and database row with a Zod schema from `core`.
+9. **Strict TypeScript.** No `any`, no `@ts-ignore`. Prefer types inferred from Zod schemas.
+10. **`reference/` is read-only.** Read it to learn, never import from it and never edit it. If code, templates or assets are copied or adapted from it, add an entry to `THIRD_PARTY_NOTICES.md` (project, source URL, license, what was used) in the same change.
+
+## Conventions
+
+- Workspace packages export TypeScript source (`"exports": { ".": "./src/index.ts" }`). Next compiles them through `transpilePackages` in `apps/web/next.config.ts`; add every new package there.
+- Shared dependency versions live in the `catalog:` section of `pnpm-workspace.yaml`.
+- TypeScript is pinned to 6.0.x because typescript-eslint does not support TypeScript 7 yet.
+- `apps/web/next.config.ts` loads the root `.env`, so there is one env file for the whole repo.
+- Video format constants (`VIDEO_FRAME` 1080x1920, `VIDEO_DURATION_SECONDS` 10–15) live in `core`. Don't hard-code them elsewhere.
+- Claude API default model: `claude-opus-5-5`, through the official `@anthropic-ai/sdk`.
+- Rendering needs FFmpeg and Chrome on the machine. Run the HyperFrames CLI as `npx hyperframes`.

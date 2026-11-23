@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local only
+/reference/
+/output/
+*.mp4
+
+# Build output
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tooling and OS
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db

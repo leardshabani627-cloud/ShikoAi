@@ -1,0 +1,23 @@
+{
+  "name": "@shikoai/pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shikoai/copywriter": "workspace:*",
+    "@shikoai/core": "workspace:*",
+    "@shikoai/renderer": "workspace:*",
+    "@shikoai/scenes": "workspace:*",
+    "@shikoai/scraper": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

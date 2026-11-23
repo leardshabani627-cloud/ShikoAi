@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# One version of each shared dependency for the whole repo.
+# Use "catalog:" as the version in a package.json to pick it up.
+catalog:
+  "@anthropic-ai/sdk": ^1.12.0
+  "@mendable/firecrawl-js": ^4.54.0
+  "@types/node": ^22.20.5
+  typescript: ~6.0.3
+  vitest: ^5.1.1
+  zod: ^4.6.7
