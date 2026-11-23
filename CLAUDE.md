@@ -56,6 +56,7 @@ Run from the repo root.
 | `pnpm test` | Run all Vitest tests once |
 | `pnpm lint` | ESLint over the whole repo, including the size rules below |
 | `pnpm typecheck` | `tsc --noEmit` in every workspace |
+| `pnpm render:sample` | Render the `clean` scene's sample to `output/sample-clean.mp4` and check it with ffprobe |
 
 Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and make sure all three pass.
 

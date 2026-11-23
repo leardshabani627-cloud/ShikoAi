@@ -1,3 +1,10 @@
-// @shikoai/renderer: renders a filled scene to MP4 with HyperFrames.
-// Scaffold only. See README.md for the planned public API.
-export {};
+export { locateHyperframesCli, type HyperframesCli } from "./hyperframes-cli";
+export { assertPromoFormat, findPromoFormatProblems } from "./promo-format";
+export {
+  render,
+  type RenderedVideo,
+  type RenderOptions,
+  type RenderQuality,
+  type SceneVariables,
+} from "./render";
+export { probeVideo, type VideoProbe } from "./video-probe";

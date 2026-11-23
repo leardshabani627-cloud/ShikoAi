@@ -1,0 +1,26 @@
+/*
+  "clean" style tokens: warm paper ground, white product card, dark ink, one accent.
+  The token names follow the HyperFrames theme contract (18 tokens), so any registry
+  block or component installed into this template picks up these colours and fonts.
+  `--accent` is also a composition variable: a render can override it per product.
+*/
+:root {
+  --bg: #f3efe9;
+  --fg: #161514;
+  --muted: #6b645c;
+  --surface: #ffffff;
+  --border: #e2dbd1;
+  --brand: #161514;
+  --accent: #e4572e;
+  --accent-2: #f3b49e;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius: 44px;
+  --space-1: 16px;
+  --space-2: 32px;
+  --space-3: 64px;
+  --dur-beat: 0.4s;
+  --ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-emphasis: cubic-bezier(0.19, 1, 0.22, 1);
+}

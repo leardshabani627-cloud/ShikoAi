@@ -1,17 +1,47 @@
 # @shikoai/renderer
 
-Turns a filled scene (a HyperFrames project folder from `@shikoai/scenes`) into an MP4 file.
+Turns a HyperFrames scene folder (a folder with an `index.html`, e.g. from `@shikoai/scenes`) into an MP4, then checks the file with ffprobe.
 
-**Status:** scaffold only, nothing exported yet.
+## API
 
-## Plan
+```ts
+import { render } from "@shikoai/renderer";
 
-- Wrap the HyperFrames CLI (`npx hyperframes render`) in a small typed function. Pin the CLI version.
-- Requires Node.js 22+, FFmpeg and Chrome on the machine that renders.
-- Check the output after each render with `ffprobe`: the file is not empty, it is 1080x1920, and it lasts 10–15 seconds.
-- Write renders to `/output` (git-ignored). Upload to Supabase Storage is the pipeline's job, not this package's.
+const video = await render("packages/scenes/templates/clean", "output/clean.mp4", {
+  quality: "looks", // "draft" | "looks" (default) | "delivery"
+  variables: { productName: "Aurora Glow Serum", price: "€29.90" }, // optional, the scene's declared variables
+  quiet: false, // true hides the CLI's progress output
+});
+// video: { path, sizeBytes, width, height, durationSeconds, fps }
+```
+
+`render(scenePath, outPath, options?)`:
+
+1. Fails early when `scenePath/index.html` does not exist.
+2. Runs `hyperframes render <scene> --output <out> --quality <q> --strict`. Variables go through a temp `--variables-file` with `--strict-variables`, so a misspelled key fails the render.
+3. Checks the output: the file exists and is not empty, and ffprobe reports 1080x1920 and 10–15 s (`VIDEO_FRAME`, `VIDEO_DURATION_SECONDS` from `@shikoai/core`). Otherwise it throws.
+
+Also exported: `probeVideo(path)`, `findPromoFormatProblems(video)`, `assertPromoFormat(video)`, `locateHyperframesCli()`.
+
+## Sample
+
+```sh
+pnpm render:sample   # from the repo root
+```
+
+Renders the `clean` scene with its built-in sample data to `output/sample-clean.mp4` and checks it is 1080x1920, about 12 s and 30 fps. Takes about a minute.
+
+## How it runs HyperFrames
+
+- The `hyperframes` CLI is a dependency of this package, pinned to one exact version in the `catalog:` of `pnpm-workspace.yaml`. Renders don't change when a new CLI ships.
+- It runs the CLI's entry script with the current Node binary: no `npx`, no shell, no network lookup of the CLI.
+- The CLI collects anonymous usage data unless you sign in. Turn it off with `pnpm --filter @shikoai/renderer exec hyperframes telemetry disable`.
+
+## Requirements
+
+Node 22+, FFmpeg and ffprobe on `PATH`, and Chrome (the CLI finds or downloads one: `hyperframes browser ensure`).
 
 ## Depends on
 
 - `@shikoai/core`
-- HyperFrames CLI (`hyperframes` on npm), FFmpeg
+- `hyperframes` (CLI), `zod`

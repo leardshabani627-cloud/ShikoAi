@@ -7,13 +7,17 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "render:sample": "tsx scripts/render-sample.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shikoai/core": "workspace:*"
+    "@shikoai/core": "workspace:*",
+    "hyperframes": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "tsx": "catalog:",
     "typescript": "catalog:"
   }
 }
