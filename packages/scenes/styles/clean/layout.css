@@ -1,0 +1,153 @@
+/*
+  "clean" layout (white, minimal). Text stays inside x 180–780, y 960–1248; on the end card the name ends above
+  y 840 and price and button stay within x 180–780: clear of the TikTok, Reels and Shorts UI. Sizes and line counts come from the filler (--name-size, ...),
+  which shrinks and wraps long text; the rules in .fit-text are the safety net behind it.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg);
+}
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+/*
+  Never wider than the box, never more lines than the filler allowed. Inter is taller (1.21 em)
+  than these tight line-heights, so 0.1 em of padding above and below keeps the glyphs inside
+  the clipping box; max-heights below add those 0.2 em.
+*/
+.fit-text {
+  padding: 0.1em 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
+  overflow: hidden;
+}
+
+#photo-frame {
+  position: absolute;
+  left: 180px;
+  top: 220px;
+  width: 720px;
+  height: 720px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 48px 90px -36px rgba(17, 19, 24, 0.22);
+}
+#photo-img,
+#end-thumb {
+  display: block;
+  object-fit: cover;
+}
+#photo-img {
+  width: 100%;
+  height: 100%;
+}
+
+#name-text {
+  position: absolute;
+  left: 180px;
+  bottom: 792px;
+  width: 600px;
+  max-height: calc(var(--name-size) * (1.08 * var(--name-lines) + 0.2));
+  font-size: var(--name-size);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+#price-badge {
+  position: absolute;
+  left: 180px;
+  top: 1150px;
+  max-width: 600px;
+  height: 88px;
+  padding: 0 38px;
+  display: flex;
+  align-items: center;
+  border-radius: 44px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--price-size);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#slogan-text {
+  position: absolute;
+  left: 180px;
+  bottom: 692px;
+  width: 600px;
+  max-height: calc(var(--slogan-size) * (1.05 * var(--slogan-lines) + 0.2));
+  font-size: var(--slogan-size);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+#end-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 300px;
+  background: var(--bg);
+  text-align: center;
+}
+#end-logo {
+  position: absolute;
+  top: 204px;
+  left: 0;
+  right: 0;
+  width: 360px;
+  height: 72px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+#end-thumb {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  box-shadow: 0 30px 60px -28px rgba(17, 19, 24, 0.22);
+}
+/* Starts at y 640 and is at most 140 px tall, so it ends above y 840 where TikTok's buttons widen. */
+#end-name {
+  width: 640px;
+  max-height: calc(var(--end-name-size) * (1.1 * var(--end-name-lines) + 0.2));
+  margin-top: 40px;
+  font-size: var(--end-name-size);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+#end-price {
+  max-width: 480px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--end-price-size);
+  white-space: nowrap;
+  overflow: hidden;
+}
+#end-cta {
+  margin-top: 48px;
+  padding: 24px 60px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 40px;
+  font-weight: 700;
+}

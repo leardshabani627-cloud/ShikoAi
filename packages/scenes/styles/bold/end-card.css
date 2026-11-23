@@ -1,0 +1,55 @@
+/*
+  "bold" end card: logo, product polaroid, name, price chip, button.
+  Name from y 790, price chip at y 1036, button at y 1150: all inside x 180–780.
+*/
+/* 6 · end card */
+#end-logo {
+  position: absolute;
+  top: 196px;
+  left: 0;
+  right: 0;
+  width: 360px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: #fff8ff;
+  object-fit: contain;
+}
+#end-card {
+  left: 310px;
+  top: 300px;
+  width: 440px;
+  height: 440px;
+}
+#end-name {
+  top: 790px;
+  max-height: calc(var(--end-name-size) * (0.95 * var(--end-name-lines) + 0.3));
+  font-size: var(--end-name-size);
+  line-height: 0.95;
+}
+#end-price {
+  position: absolute;
+  left: 180px;
+  top: 1036px;
+  max-width: 600px;
+  padding: 8px 28px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-family: var(--font-price);
+  font-size: var(--end-price-size);
+  white-space: nowrap;
+  overflow: hidden;
+}
+#end-cta {
+  position: absolute;
+  left: 180px;
+  top: 1150px;
+  padding: 16px 40px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: var(--bg);
+  font-family: var(--font-price);
+  font-size: 36px;
+  text-transform: uppercase;
+}

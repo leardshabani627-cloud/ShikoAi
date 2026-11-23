@@ -1,3 +1,11 @@
-// @shikoai/scenes: HTML scene templates and the styles that fill them.
-// Scaffold only. See README.md for the planned public API.
-export {};
+export { contrastRatio, inkOnBrandColor, relativeLuminance } from "./brand-ink";
+export { charAdvanceEm, FONT_FACES, type FontFaceId } from "./font-metrics";
+export { escapeHtml } from "./html-escape";
+export { bringImageIntoScene, type AssetOptions } from "./scene-assets";
+export { buildScene, readStyleHtml, type BuiltScene } from "./scene-builder";
+export type { SceneStyle, SceneTextBoxes } from "./scene-style";
+export { buildSlotValues, type SceneAssetPaths } from "./scene-view";
+export { getStyle, listStyles } from "./style-registry";
+export { hasLinkedStylesheets, inlineStylesheets } from "./stylesheet-inline";
+export { fillTemplate, type SlotValue } from "./template-fill";
+export { estimateTextWidth, fitText, lineWidthPx, type FittedText, type TextBox, wrapText } from "./text-fit";
