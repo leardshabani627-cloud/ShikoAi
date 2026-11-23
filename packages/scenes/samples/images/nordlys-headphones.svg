@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Stand-in product photo for the samples: over-ear headphones in a cool studio set. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF1F6" />
+      <stop offset="0.75" stop-color="#D6DCE6" />
+      <stop offset="1" stop-color="#C3CBD8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.44">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1B2433" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#1B2433" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#454E61" />
+      <stop offset="0.45" stop-color="#20262F" />
+      <stop offset="1" stop-color="#0D1016" />
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#525C70" />
+      <stop offset="1" stop-color="#252C38" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#wall)" />
+  <rect width="1080" height="1080" fill="url(#glow)" />
+  <ellipse cx="540" cy="906" rx="320" ry="36" fill="url(#shadow)" />
+
+  <!-- Headband -->
+  <path d="M302 640 C302 300 778 300 778 640" fill="none" stroke="url(#band)" stroke-width="58" stroke-linecap="round" />
+  <path d="M336 616 C342 352 738 352 744 616" fill="none" stroke="#6A758B" stroke-width="10" stroke-linecap="round" opacity="0.55" />
+  <rect x="283" y="600" width="40" height="96" rx="12" fill="#A3ACBA" />
+  <rect x="757" y="600" width="40" height="96" rx="12" fill="#A3ACBA" />
+
+  <!-- Ear cups -->
+  <rect x="226" y="660" width="176" height="248" rx="82" fill="url(#cup)" />
+  <rect x="678" y="660" width="176" height="248" rx="82" fill="url(#cup)" />
+  <rect x="374" y="684" width="52" height="200" rx="26" fill="#10141B" />
+  <rect x="654" y="684" width="52" height="200" rx="26" fill="#10141B" />
+  <rect x="252" y="690" width="16" height="170" rx="8" fill="#FFFFFF" opacity="0.18" />
+  <rect x="704" y="690" width="16" height="170" rx="8" fill="#FFFFFF" opacity="0.18" />
+  <circle cx="314" cy="784" r="34" fill="none" stroke="#2B4BD8" stroke-width="6" />
+  <circle cx="766" cy="784" r="34" fill="none" stroke="#2B4BD8" stroke-width="6" />
+</svg>

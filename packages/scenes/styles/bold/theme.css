@@ -1,0 +1,27 @@
+/*
+  "bold" tokens: near-black violet ground, hot accents, condensed poster type.
+  Based on HyperFrames themes/bold.css (Apache-2.0, see THIRD_PARTY_NOTICES.md).
+  Changed: League Gothic and Archivo Black (bundled with HyperFrames) instead of Impact,
+  px instead of cqmin units, and --brand is replaced per video by the shop's colour (index.html).
+*/
+:root {
+  --bg: #080611;
+  --fg: #fff8ff;
+  --muted: #b6a9ca;
+  --surface: #1b1230;
+  --border: #493668;
+  --brand: #ff3d81;
+  --accent: #7c5cff;
+  --accent-2: #00d4ff;
+  --font-display: "League Gothic", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-price: "Archivo Black", sans-serif;
+  --radius: 15px;
+  --space-1: 13px;
+  --space-2: 28px;
+  --space-3: 50px;
+  --dur-beat: 0.32s;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-emphasis: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

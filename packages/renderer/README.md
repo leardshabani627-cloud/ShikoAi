@@ -21,15 +21,11 @@ const video = await render("packages/scenes/templates/clean", "output/clean.mp4"
 2. Runs `hyperframes render <scene> --output <out> --quality <q> --strict`. Variables go through a temp `--variables-file` with `--strict-variables`, so a misspelled key fails the render.
 3. Checks the output: the file exists and is not empty, and ffprobe reports 1080x1920 and 10–15 s (`VIDEO_FRAME`, `VIDEO_DURATION_SECONDS` from `@shikoai/core`). Otherwise it throws.
 
-Also exported: `probeVideo(path)`, `findPromoFormatProblems(video)`, `assertPromoFormat(video)`, `locateHyperframesCli()`.
+`checkScene(sceneDir)` runs `hyperframes check --json` on a scene folder (lint, runtime errors, text overflow and clipping, the TikTok/Reels/Shorts safe zone, motion, contrast) and returns `{ ok, findings }`.
 
-## Sample
+Also exported: `probeVideo(path)`, `findPromoFormatProblems(video)`, `assertPromoFormat(video)`, `collectFindings(report)`, `locateHyperframesCli()`.
 
-```sh
-pnpm render:sample   # from the repo root
-```
-
-Renders the `clean` scene with its built-in sample data to `output/sample-clean.mp4` and checks it is 1080x1920, about 12 s and 30 fps. Takes about a minute.
+Scene templates have unfilled slots, so they are rendered through `renderVideo` in `@shikoai/pipeline` (`pnpm render:samples`), not directly.
 
 ## How it runs HyperFrames
 

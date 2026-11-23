@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  "clean" style: white, minimal, soft zoom, 12 s. Not renderable as is: @shikoai/scenes fills its slots first.
+  Double braces hold escaped text, triple braces markup built by our own code.
+  See packages/scenes/README.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      :root {
+        --accent: {{brandColor}};
+        --accent-ink: {{accentInk}};
+        --name-size: {{nameFontPx}}px;
+        --name-lines: {{nameMaxLines}};
+        --price-size: {{priceFontPx}}px;
+        --slogan-size: {{sloganFontPx}}px;
+        --slogan-lines: {{sloganMaxLines}};
+        --end-name-size: {{endNameFontPx}}px;
+        --end-name-lines: {{endNameMaxLines}};
+        --end-price-size: {{endPriceFontPx}}px;
+      }
+    </style>
+    <link rel="stylesheet" href="layout.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-fps="30" data-width="1080" data-height="1920">
+      <div id="photo" class="clip" data-start="0" data-duration="10.4" data-track-index="0">
+        <div id="photo-frame" data-layout-allow-overflow>
+          <img id="photo-img" src="{{productImage}}" alt="" />
+        </div>
+      </div>
+      <div id="name" class="clip" data-start="2" data-duration="6" data-track-index="1">
+        <h1 id="name-text" class="fit-text">{{name}}</h1>
+      </div>
+      <div id="price" class="clip" data-start="5" data-duration="3" data-track-index="2">
+        <div id="price-badge">{{priceText}}</div>
+      </div>
+      <div id="slogan" class="clip" data-start="8" data-duration="2.4" data-track-index="1">
+        <p id="slogan-text" class="fit-text">{{slogan}}</p>
+      </div>
+      <div id="end-card" class="clip" data-start="10" data-duration="2" data-track-index="2">
+        <div id="end-panel">
+          {{{logoMarkup}}}
+          <img id="end-thumb" src="{{productImage}}" alt="" />
+          <p id="end-name" class="fit-text">{{endName}}</p>
+          <p id="end-price">{{priceText}}</p>
+          <p id="end-cta">Shop now</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // 0–3 s: the photo is on screen from frame 0 (the thumbnail): it rises and settles out of a slow zoom.
+      tl.fromTo("#photo-frame", { y: 60 }, { y: 0, duration: 1.4, ease: "power3.out" }, 0);
+      tl.fromTo("#photo-img", { scale: 1.24 }, { scale: 1, duration: 3, ease: "power2.out" }, 0);
+      tl.to("#photo-img", { scale: 1.05, duration: 7.4, ease: "none" }, 3);
+
+      // 2–5 s: the product name slides up.
+      tl.fromTo("#name-text", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 2);
+
+      // 5–8 s: the price pops in a badge: elastic scale-in, then one pulse (badge-pop recipe).
+      tl.fromTo("#price-badge", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 5);
+      tl.fromTo("#price-badge", { scale: 0 }, { scale: 1, duration: 0.42, ease: "back.out(2.4)", transformOrigin: "0% 50%" }, 5);
+      tl.to("#price-badge", { scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 5.6);
+
+      // Name and price clear the stage for the slogan.
+      tl.fromTo(["#name-text", "#price-badge"], { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power1.in", immediateRender: false }, 7.6);
+
+      // 8–10 s: the slogan fades in.
+      tl.fromTo("#slogan-text", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 8);
+
+      // 10–12 s: simple end card, cross-fading over the last moment of the photo and slogan.
+      tl.fromTo("#end-panel", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 10);
+      tl.fromTo("#end-thumb", { scale: 0.9 }, { scale: 1, duration: 0.7, ease: "power3.out" }, 10);
+      tl.fromTo("#end-cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 10.15);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

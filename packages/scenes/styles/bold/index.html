@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  "bold" style: strong colours, fast hard cuts, a big price badge, 10 s.
+  Not renderable as is: @shikoai/scenes fills its slots first.
+  Double braces hold escaped text, triple braces markup built by our own code.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      :root {
+        --brand: {{brandColor}};
+        --brand-ink: {{accentInk}};
+        --name-size: {{nameFontPx}}px;
+        --name-lines: {{nameMaxLines}};
+        --price-size: {{priceFontPx}}px;
+        --slogan-size: {{sloganFontPx}}px;
+        --slogan-lines: {{sloganMaxLines}};
+        --end-name-size: {{endNameFontPx}}px;
+        --end-name-lines: {{endNameMaxLines}};
+        --end-price-size: {{endPriceFontPx}}px;
+      }
+    </style>
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="end-card.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1080" data-height="1920">
+      <div id="shot-hook" class="clip shot" data-start="0" data-duration="1.2" data-track-index="0">
+        <div id="hook-stripes" class="stripes" data-layout-ignore></div>
+        <div id="hook-card" class="polaroid"><img id="hook-img" src="{{productImage}}" alt="" /></div>
+      </div>
+      <div id="shot-name" class="clip shot" data-start="1.2" data-duration="1.8" data-track-index="0">
+        <div id="name-thumb" class="polaroid"><img src="{{productImage}}" alt="" /></div>
+        <h1 id="name-text" class="fit-text">{{name}}</h1>
+      </div>
+      <div id="shot-detail" class="clip shot" data-start="3" data-duration="0.9" data-track-index="0">
+        <div id="detail-frame" data-layout-allow-overflow><img id="detail-img" src="{{productImage}}" alt="" /></div>
+      </div>
+      <div id="shot-price" class="clip shot" data-start="3.9" data-duration="2.5" data-track-index="0">
+        <div id="price-rays" data-layout-ignore></div>
+        <div id="price-thumb" class="polaroid"><img src="{{productImage}}" alt="" /></div>
+        <div id="price-ring" data-layout-ignore></div>
+        <div id="price-badge"><span id="price-text">{{priceText}}</span></div>
+      </div>
+      <div id="shot-slogan" class="clip shot" data-start="6.4" data-duration="1.6" data-track-index="0">
+        <div id="slogan-thumb" class="polaroid"><img src="{{productImage}}" alt="" /></div>
+        <p id="slogan-text" class="fit-text">{{slogan}}</p>
+      </div>
+      <div id="shot-end" class="clip shot" data-start="8" data-duration="2" data-track-index="0">
+        {{{logoMarkup}}}
+        <div id="end-card" class="polaroid"><img src="{{productImage}}" alt="" /></div>
+        <p id="end-name" class="fit-text">{{endName}}</p>
+        <p id="end-price">{{priceText}}</p>
+        <p id="end-cta">Shop now</p>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const snap = "expo.out";
+
+      // 0–1.2 s, hook: the product slams onto the brand colour.
+      tl.fromTo("#hook-card", { scale: 1.4, rotation: -14 }, { scale: 1, rotation: -4, duration: 0.35, ease: "back.out(1.7)" }, 0);
+      tl.fromTo("#hook-img", { scale: 1.18 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo("#hook-stripes", { x: 0 }, { x: 80, duration: 1.2, ease: "none" }, 0);
+
+      // 1.2–3 s, hard cut to dark: the name punches up, the product slides in.
+      tl.fromTo("#name-text", { y: 160, scale: 1.25 }, { y: 0, scale: 1, duration: 0.32, ease: snap, transformOrigin: "0% 100%" }, 1.2);
+      tl.fromTo("#name-thumb", { x: 520, rotation: 18 }, { x: 0, rotation: 5, duration: 0.36, ease: snap }, 1.26);
+      tl.to("#name-text", { y: -14, duration: 1.4, ease: "none" }, 1.55);
+
+      // 3–3.9 s, cut to a close-up that pans across the product.
+      tl.fromTo("#detail-img", { scale: 1.7, x: -60 }, { scale: 1.9, x: 60, duration: 0.9, ease: "none" }, 3);
+
+      // 3.9–6.4 s, the big price badge: elastic pop, a shock ring, one pulse, a slow wobble.
+      tl.fromTo("#price-rays", { rotation: 0 }, { rotation: 30, duration: 2.5, ease: "none" }, 3.9);
+      tl.fromTo("#price-thumb", { y: -420, rotation: -20 }, { y: 0, rotation: -6, duration: 0.34, ease: snap }, 3.9);
+      tl.fromTo("#price-badge", { scale: 0, rotation: -30 }, { scale: 1, rotation: -6, duration: 0.42, ease: "back.out(2.4)" }, 4);
+      tl.fromTo("#price-ring", { scale: 1, opacity: 1 }, { scale: 1.45, opacity: 0, duration: 0.6, ease: "power2.out" }, 4.05);
+      tl.to("#price-badge", { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.6);
+      tl.to("#price-badge", { rotation: 4, duration: 1.5, ease: "sine.inOut" }, 4.86);
+
+      // 6.4–8 s, cut to cyan: the slogan.
+      tl.fromTo("#slogan-text", { y: 140, scale: 1.3 }, { y: 0, scale: 1, duration: 0.3, ease: snap, transformOrigin: "0% 0%" }, 6.4);
+      tl.fromTo("#slogan-thumb", { scale: 0, rotation: -30 }, { scale: 1, rotation: 8, duration: 0.36, ease: "back.out(2)" }, 6.5);
+      tl.to("#slogan-text", { y: -12, duration: 1.2, ease: "none" }, 6.75);
+
+      // 8–10 s, end card.
+      tl.fromTo("#end-card", { y: -520, rotation: -16 }, { y: 0, rotation: -3, duration: 0.4, ease: snap }, 8);
+      tl.fromTo("#end-name", { x: -700 }, { x: 0, duration: 0.34, ease: snap }, 8.1);
+      tl.fromTo("#end-price", { scale: 0 }, { scale: 1, duration: 0.36, ease: "back.out(2.4)", transformOrigin: "0% 50%" }, 8.3);
+      tl.fromTo("#end-cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: snap }, 8.45);
+      tl.to("#end-cta", { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: "power1.inOut" }, 9.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

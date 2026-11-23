@@ -24,10 +24,10 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | Path | Purpose |
 | --- | --- |
 | `apps/web` | Next.js app |
-| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy` |
+| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; `formatPrice` |
 | `packages/scraper` | Reads product data (Firecrawl) |
 | `packages/copywriter` | AI slogan and style choice (Claude API) |
-| `packages/scenes` | HTML scene templates and styles |
+| `packages/scenes` | The video styles (`styles/clean`, `bold`, `luxury`), the style registry and the template filler |
 | `packages/renderer` | HyperFrames render wrapper |
 | `packages/pipeline` | Connects everything: url → mp4 |
 | `reference/` | Read-only clones of other projects. Git-ignored, except `NOTES.md` (what we use from each, and how) |
@@ -56,7 +56,9 @@ Run from the repo root.
 | `pnpm test` | Run all Vitest tests once |
 | `pnpm lint` | ESLint over the whole repo, including the size rules below |
 | `pnpm typecheck` | `tsc --noEmit` in every workspace |
-| `pnpm render:sample` | Render the `clean` scene's sample to `output/sample-clean.mp4` and check it with ffprobe |
+| `pnpm render:samples` | Render the 3 sample products to `output/samples/`, then check each (HyperFrames layout check + ffprobe) |
+| `pnpm render:sample` | The same for the first sample only |
+| `pnpm render:styles` | Render one sample in every style (clean, bold, luxury) plus a side-by-side compare video in `output/styles/` |
 
 Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and make sure all three pass.
 

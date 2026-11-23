@@ -1,70 +1,85 @@
 # @shikoai/scenes
 
-The HTML scene templates and the styles that fill them. A scene is a HyperFrames composition: 1080x1920 (9:16), 30 fps, 10–15 seconds long.
+The video styles and the code that fills them. A filled scene is a HyperFrames project: 1080x1920 (9:16), 30 fps, 10–15 s, every image local.
 
-**Status:** one template, `clean`, with hard-coded sample data. No TypeScript exports yet.
+## API
 
-## Layout
+```ts
+import { buildScene, getStyle, listStyles } from "@shikoai/scenes";
 
-```
-templates/<style>/   one HyperFrames project per style
-  index.html         the composition: variables, markup, GSAP timeline
-  theme.css          the style's tokens (HyperFrames' 18-token theme contract)
-  assets/            images and fonts, always local
-  hyperframes.json   HyperFrames project config (where `hyperframes add` installs items)
-  meta.json          project id and name for HyperFrames Studio
-src/                 later: the style catalog and the code that fills a template
+listStyles();          // [clean, bold, luxury]: each a SceneStyle
+getStyle("luxury");    // throws for an unknown id, naming the known ones
+
+// data: a SceneData, already validated with SceneDataSchema from @shikoai/core
+await buildScene("bold", data, "out/scene");  // out/scene/index.html is ready for @shikoai/renderer
 ```
 
-## Template: clean
+Every style exports the same `SceneStyle`, so the pipeline switches styles by id only:
 
-Warm paper ground, one white product card, dark ink, one accent colour. 12 s at 30 fps.
+```ts
+interface SceneStyle {
+  meta: Style;               // id, name, description: what the copywriter reads to pick a style
+  directory: string;         // the style's HyperFrames project folder
+  durationSeconds: number;   // 10–15
+  textBoxes: SceneTextBoxes; // name, price, slogan, endName, endPrice: where text sits and in which font
+}
+```
 
-| Time | What happens |
-| --- | --- |
-| 0–3 s | The product photo is on screen from frame 0 (the thumbnail), rises 60 px and settles out of a slow 1.24× zoom, then keeps a slow push-in to 1.05× |
-| 2–5 s | The product name slides up |
-| 5–8 s | The price pops in an accent badge: elastic scale-in, then one pulse |
-| 7.6 s | Name and price fade out |
-| 8–10 s | The slogan fades in |
-| 10–12 s | End card: round product photo, name, price, "Shop now" pill |
+`renderVideo(styleId, data, outPath)` in `@shikoai/pipeline` validates, builds and renders in one call.
 
-**Safe area.** Text stays inside x 180–780 and y 960–1248 (the end card: y 680–1080). That keeps the top 10% and bottom 20% free as asked, and also clears the stricter zone HyperFrames checks for TikTok, Reels and Shorts together (y 288–1248, and nothing right of x 780 below y 840, where TikTok's buttons sit).
+## Styles
 
-**Variables** (declared on `<html>`, set per render with `render(…, { variables })`):
+| id | Look | Motion | Length | Theme base |
+| --- | --- | --- | --- | --- |
+| `clean` | White, one product card, Inter, the shop's colour on the price badge and button | Soft slow zoom, calm fades | 12 s | HyperFrames `neutral` |
+| `bold` | Near-black, the shop's colour, violet and cyan blocks; League Gothic capitals, Archivo Black price | Six hard cuts, punch-ins, a big 560 px price badge that pops and wobbles | 10 s | HyperFrames `bold` |
+| `luxury` | Warm near-black, ivory serif (Playfair Display), gold hairlines and price tag | One slow camera push over the whole film, long crossfades | 14 s | HyperFrames `editorial` |
 
-| id | type | sample value |
-| --- | --- | --- |
-| `productName` | string, max 40 | Aurora Glow Serum |
-| `price` | string, max 14 | €29.90 |
-| `slogan` | string, max 60 | Glow that lasts all day. |
-| `productImage` | string (path inside the scene folder) | `assets/sample-product.svg` |
-| `cta` | string, max 20 | Shop now |
-| `accent` | colour | `#E4572E` |
+All scene code is ours. The theme tokens start from HyperFrames themes (Apache-2.0, listed in `THIRD_PARTY_NOTICES.md`); lemo-opuscar was only looked at, nothing taken.
 
-The sample photo (`assets/sample-product.svg`) is a drawn stand-in made for this repo, not a real product.
+### Layout of a style folder
 
-All content sits in the root composition (no sub-compositions) on purpose: HyperFrames' `--variables` only reaches the root, and that is how the pipeline will fill a template.
+```
+styles/<id>/
+  index.html        markup with {{slots}} and the GSAP timeline
+  theme.css         the 18 HyperFrames theme tokens
+  layout.css        positions and the text safety rules (end-card.css too, where a style splits it)
+  style.ts          exports the SceneStyle (meta, length, text boxes)
+  assets/           filled per video: product.<ext>, logo.<ext>
+  hyperframes.json, meta.json
+```
 
-## Working on a template
+### Rules every style follows
 
-Use the pinned CLI from `@shikoai/renderer`:
+- **Same slots.** `{{name}}`, `{{priceText}}`, `{{slogan}}`, `{{endName}}`, `{{productImage}}`, `{{brandColor}}`, `{{accentInk}}`, the fitted sizes and line counts, and `{{{logoMarkup}}}`. A style may use the brand colour quietly (luxury keeps gold and shows the shop's colour as one short line), but every slot must appear: the filler fails on a slot without a value or a value without a slot.
+- **Safe area.** Text stays inside the zone TikTok, Reels and Shorts all keep clear: y 288–1248, x 120–888, and x ≤ 780 below y 840. In practice every style sets text in x 180–780.
+- **Text boxes match the CSS.** `style.ts` describes each box (width, font, sizes, line height, letter-spacing, capitals); `layout.css` uses the sizes the filler picks, with `overflow-wrap: anywhere`, a max height and 0.1 em padding so tall glyphs aren't clipped.
+- **All 18 theme tokens** in `theme.css`, so registry items installed with `hyperframes add` take the style's palette.
+- **CSS is inlined when a scene is built.** HyperFrames only embeds fonts named in inline `<style>` blocks; a font named only in a linked sheet silently falls back to a system font. Styles keep their CSS in files; `buildScene` inlines every `<link rel="stylesheet">` from the style folder, and a test checks each style's fonts end up inline.
+
+## How a template is filled
+
+- **Escaping.** `{{x}}` takes plain text and is always HTML-escaped (`&`, `<`, `>`, `"`, `'`), in text and attributes. `{{{logoMarkup}}}` takes only markup built by our own code (`trustedHtml`).
+- **Price.** `formatPrice` from core: `19,99 €`, `$149.00`, `￥2,480`, `650 Lekë`, with no-break spaces. A price may shrink but is never shortened: if it can't fit, building fails.
+- **Long text.** `fitText` picks the largest size in the box's list at which the text wraps into the lines the box allows, else shortens at a word and adds "…". Widths come from the real advance widths of each font (`font-widths.generated.ts`, measured from the fonts HyperFrames embeds), plus letter-spacing and capitals, estimated 2% wide.
+- **Brand colour.** The text on it is white or near-black, whichever contrasts more (always ≥ 3:1).
+- **Images.** http(s) images are downloaded (image types only, at most 15 MB); `file:` only with `allowLocalFiles`. Blocking private and loopback addresses (SSRF) before user URLs reach this is still a TODO in `scene-assets.ts`.
+
+## Samples
+
+`samples/sample-products.ts`: three products chosen to break templates (short and very long names, EUR/USD/ALL, dark and light brand colours, with and without a logo). Images are drawn stand-ins, not real products.
 
 ```sh
-pnpm --filter @shikoai/renderer exec hyperframes check ../scenes/templates/clean       # lint, layout, safe zone, contrast
-pnpm --filter @shikoai/renderer exec hyperframes snapshot ../scenes/templates/clean --at 0,3,6,9,11
-pnpm --filter @shikoai/renderer exec hyperframes preview ../scenes/templates/clean     # live preview in the browser
-pnpm render:sample                                                                      # full MP4 + ffprobe check
+pnpm render:styles                  # aurora-glow-serum in all 3 styles + a side-by-side compare video
+pnpm render:styles nordlys-headphones
+pnpm render:samples                 # each sample in its own style (clean)
 ```
 
-`check` should report no errors. Expected warnings for `clean`: one composition with five clips (deliberate, see above), and the end card lines are on screen just under the 2 s HyperFrames suggests for a closing line (the 12 s brief gives the end card 2 s).
+Videos go to `output/styles/` and `output/samples/`; the filled scenes stay next to them (`…-scene/`). To look at one:
 
-## Rules for templates
-
-- Escape every value from the shop page before it goes into HTML (the pipeline does this when it fills a template).
-- No network at render time: images and fonts live in `assets/`. GSAP still loads from the CDN line HyperFrames scaffolds; vendor it before production.
-- Each style defines all 18 theme tokens in its `theme.css`, so registry items installed with `hyperframes add` take its palette.
-- Ideas borrowed from other projects are listed in `reference/NOTES.md`; copied code also goes in `THIRD_PARTY_NOTICES.md`.
+```sh
+pnpm --filter @shikoai/renderer exec hyperframes preview ../../output/styles/aurora-glow-serum-bold-scene
+```
 
 ## Depends on
 
