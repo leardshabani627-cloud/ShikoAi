@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BrandColorSchema } from "./brand-color";
 import { CurrencyCodeSchema } from "./currency";
 
 /** http(s) for shop images; file: only for local samples (the asset step must allow it explicitly). */
@@ -24,7 +25,7 @@ export const SceneDataSchema = z.object({
   imageUrl: MediaUrlSchema,
   slogan: DisplayTextSchema(120),
   /** The shop's main colour as #RRGGBB. */
-  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a #RRGGBB colour"),
+  brandColor: BrandColorSchema,
   logoUrl: MediaUrlSchema.optional(),
 });
 

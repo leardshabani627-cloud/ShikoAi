@@ -51,6 +51,16 @@ describe("fitText overflow rules", () => {
     expect(fitted.text.at(-2)).not.toBe(" ");
   });
 
+  it("shrinks rather than split a long word, when a smaller size keeps it whole", () => {
+    const boldSlogan = getStyle("bold").layouts.portrait.textBoxes.slogan;
+    const fitted = expectFits("Përjeto qartësi të jashtëzakonshme tingulli.", boldSlogan);
+
+    expect(fitted.lines).toContain("jashtëzakonshme");
+    for (const line of fitted.lines) {
+      expect(lineWidthPx(line, boldSlogan, fitted.fontSizePx)).toBeLessThanOrEqual(textWidthPx(boldSlogan));
+    }
+  });
+
   it("breaks a single word that is wider than the box instead of letting it overflow", () => {
     const fitted = expectFits("Supercalifragilisticexpialidociousproductname", nameBox);
 

@@ -7,7 +7,7 @@ ShikoAi is a web app that turns an online shop's product link into a 10–15 sec
 ```
 product URL
   → Firecrawl reads the product page          (packages/scraper)
-  → Claude API writes a slogan, picks a style  (packages/copywriter)
+  → Gemini API writes a slogan, picks a style  (packages/copywriter)
   → an HTML scene template is filled           (packages/scenes)
   → HyperFrames renders the MP4                (packages/renderer)
   → the user previews, edits, downloads        (apps/web)
@@ -17,7 +17,7 @@ product URL
 
 ## Stack
 
-Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CSS, Supabase (auth, database, storage), HyperFrames (render), Firecrawl JS SDK, Anthropic SDK, Zod (validation), Vitest (tests), ESLint.
+Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CSS, Supabase (auth, database, storage), HyperFrames (render), Firecrawl JS SDK, Google Gen AI SDK (Gemini), Zod (validation), Vitest (tests), ESLint.
 
 ## Repo layout
 
@@ -26,7 +26,7 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | `apps/web` | Next.js app |
 | `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; the `ProductReader` port and its typed errors; platform presets and safe areas; `formatPrice` |
 | `packages/scraper` | Reads product data (Firecrawl) |
-| `packages/copywriter` | AI slogan and style choice (Claude API) |
+| `packages/copywriter` | AI slogan and style choice (Gemini API) |
 | `packages/scenes` | The video styles (`styles/clean`, `bold`, `luxury`), the style registry and the template filler |
 | `packages/renderer` | HyperFrames render wrapper |
 | `packages/pipeline` | Connects everything: url → mp4 |
@@ -58,6 +58,7 @@ Run from the repo root.
 | `pnpm typecheck` | `tsc --noEmit` in every workspace |
 | `pnpm scrape <url>` | Read one product page with Firecrawl and print the Product or the typed error (cached 24 h in `.cache/scraper`) |
 | `pnpm scrape:check` | Read the five real product pages in `packages/scraper/scripts/real-product-pages.ts`; passes at 4 of 5 |
+| `pnpm copy <url> --lang sq` | Read a product page, then let Gemini write the slogan, short description, style and brand colour (`--lang en` for English) |
 | `pnpm render:samples` | Render the 3 sample products to `output/samples/`, then check each (HyperFrames layout check + ffprobe) |
 | `pnpm render:sample` | The same for the first sample only |
 | `pnpm render:styles` | Render one sample in every style (clean, bold, luxury) plus a side-by-side compare video in `output/styles/` |
@@ -73,8 +74,8 @@ Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and
 4. **Domain names.** Name files and functions after what they mean in ShikoAi: `product-reader.ts`, `slogan-prompt.ts`, `scene-filler.ts`. Never `utils.ts`, `helpers.ts`, `common.ts`, `misc.ts` or similar.
 5. **Early returns.** Handle the error and edge cases first and return. No `else` after `return`, no deep nesting.
 6. **Every package has its own README.** Update it when the package's public API or plan changes.
-7. **Never commit secrets.** Keys live in `.env` at the repo root (git-ignored). `.env.example` lists the names with empty values. Only `NEXT_PUBLIC_*` values may reach the browser; `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` and `FIRECRAWL_API_KEY` stay on the server.
-8. **Validate at boundaries.** Parse every Firecrawl result, Claude response, request body and database row with a Zod schema from `core`.
+7. **Never commit secrets.** Keys live in `.env` at the repo root (git-ignored). `.env.example` lists the names with empty values. Only `NEXT_PUBLIC_*` values may reach the browser; `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY` and `FIRECRAWL_API_KEY` stay on the server.
+8. **Validate at boundaries.** Parse every Firecrawl result, Gemini response, request body and database row with a Zod schema from `core`.
 9. **Strict TypeScript.** No `any`, no `@ts-ignore`. Prefer types inferred from Zod schemas.
 10. **`reference/` is read-only.** Read it to learn, never import from it and never edit it. If code, templates or assets are copied or adapted from it, add an entry to `THIRD_PARTY_NOTICES.md` (project, source URL, license, what was used) in the same change.
 
@@ -86,5 +87,5 @@ Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and
 - `apps/web/next.config.ts` loads the root `.env`, so there is one env file for the whole repo.
 - Video format constants live in `core`: `PLATFORM_PRESETS` (frame, fps, safe area, captions per platform) and `VIDEO_DURATION_SECONDS` (10–15). Don't hard-code them elsewhere.
 - Text positions live in each style's `style.ts`, one layout per frame shape; CSS reads them from generated variables. Never position text in CSS by hand.
-- Claude API default model: `claude-opus-5-5`, through the official `@anthropic-ai/sdk`.
+- Gemini API through the official `@google/genai` SDK, free-tier models tried in order: `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (the next one when a model is busy or out of quota). `GEMINI_MODEL` in `.env` replaces the list (comma-separated).
 - Rendering needs FFmpeg and Chrome on the machine. Run the HyperFrames CLI as `npx hyperframes`.

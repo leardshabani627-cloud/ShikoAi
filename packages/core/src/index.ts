@@ -1,3 +1,5 @@
+export * from "./brand-color";
+export * from "./copy-writing";
 export * from "./currency";
 export * from "./platform";
 export * from "./price-format";

@@ -41,6 +41,14 @@ pnpm render:platforms      # one sample in every style as 9:16 and 1:1 → outpu
 
 `scripts/render-samples.ts` and `scripts/render-styles.ts` share `scripts/sample-verification.ts`. Each render keeps its filled scene next to the MP4, then checks it: `hyperframes check` must pass with no text overflow, clipping or safe-zone finding, and ffprobe must report the platform's frame, the style's length and 30 fps. 9:16 scenes are checked against the TikTok, Reels and Shorts zones at once, 1:1 scenes against the title-safe box. It exits non-zero if any sample fails.
 
+## Copy
+
+```sh
+pnpm copy <product-url> --lang sq   # --lang en for English; --fresh skips the 24 h scrape cache
+```
+
+`scripts/copy-cli.ts` reads the product page with the scraper, then asks the copywriter (Gemini) for `{ slogan, shortDescription, styleId, brandColor }`, offering the styles from `@shikoai/scenes`. It prints the result as JSON plus a summary, including any answer that was rejected and why. Exit code 2 means the page couldn't be read, 3 that the safe default copy was used. Needs `FIRECRAWL_API_KEY` and `GEMINI_API_KEY` in the root `.env` (`GEMINI_MODEL` optional).
+
 ## Plan
 
 - Depend on ports (interfaces) from `@shikoai/core`, not on concrete adapters, so each step can be swapped or faked in tests.
@@ -49,5 +57,5 @@ pnpm render:platforms      # one sample in every style as 9:16 and 1:1 → outpu
 
 ## Depends on
 
-- `@shikoai/core`, `@shikoai/scenes`, `@shikoai/renderer` (and later `@shikoai/scraper`, `@shikoai/copywriter`)
+- `@shikoai/core`, `@shikoai/scenes`, `@shikoai/renderer`; the scripts also use `@shikoai/scraper`, `@shikoai/copywriter` and `@google/genai`
 - `zod`

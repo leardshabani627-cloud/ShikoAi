@@ -48,7 +48,8 @@ const ELLIPSIS = "…";
 const SAFETY_FACTOR = 1.02;
 
 /**
- * Picks the largest font size at which the text wraps into the lines the box allows.
+ * Picks the largest font size at which the text wraps into the lines the box allows, without
+ * splitting a word (long words are common in Albanian); a word is split only when no size avoids it.
  * When even the smallest size is too big, the text is shortened (at a word when possible) and
  * ends in "…". The result never has more lines than allowed, nor a line wider than the box.
  */
@@ -58,10 +59,14 @@ export function fitText(rawText: string, box: TextBox): FittedText {
   const smallest = sizes.at(-1);
   if (smallest === undefined) throw new Error("TextBox needs at least one font size");
 
-  for (const size of sizes) {
-    const maxLines = linesAllowed(box, size);
-    const lines = wrapText(text, box, size);
-    if (lines.length <= maxLines) return { text, fontSizePx: size, maxLines, lines, truncated: false };
+  const wholeWords = (size: number) => text.split(" ").every((word) => lineWidthPx(word, box, size) <= textWidthPx(box));
+  for (const keepWordsWhole of [true, false]) {
+    for (const size of sizes) {
+      if (keepWordsWhole && !wholeWords(size)) continue;
+      const maxLines = linesAllowed(box, size);
+      const lines = wrapText(text, box, size);
+      if (lines.length <= maxLines) return { text, fontSizePx: size, maxLines, lines, truncated: false };
+    }
   }
 
   const maxLines = linesAllowed(box, smallest);
