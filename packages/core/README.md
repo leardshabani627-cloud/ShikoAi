@@ -8,7 +8,9 @@ The shared domain language of ShikoAi. Every other package depends on this one, 
 | --- | --- |
 | `src/platform.ts` | `Platform`, `PLATFORMS`, `PLATFORM_PRESETS`, `getPlatformPreset`, `PLATFORM_LABELS`, `VIDEO_DURATION_SECONDS` (10–15) |
 | `src/safe-area.ts` | `Rect`, `safeRect`, `safeAreaEdgesCrossed`, `isInsideSafeArea` |
-| `src/product.ts` | `Product`, `Price` and their Zod schemas |
+| `src/product.ts` | `Product`: `{ url, name, price, currency, images (best first, at least one), description }` |
+| `src/product-reading.ts` | The `ProductReader` port, `ProductReadResult` and the typed errors `NOT_A_PRODUCT`, `NO_PRICE`, `BLOCKED`, `TIMEOUT`, `FAILED` |
+| `src/currency.ts` | `CurrencyCodeSchema`: an upper-case ISO 4217 code this runtime can format |
 | `src/style.ts` | `Style`, a visual look that maps to a scene template |
 | `src/promo-copy.ts` | `PromoCopy`, the slogan plus the chosen style id |
 | `src/video-job.ts` | `VideoJob`, `VideoJobStatus` |
@@ -47,7 +49,7 @@ Our own TypeScript (the idea comes from autoclip's platform strategy; no code co
 ## Rules
 
 - No I/O, no SDKs, no environment variables. Only types, schemas, constants and pure functions.
-- Ports (interfaces such as `ProductReader`) will be added here once the first adapter is built. Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
+- Ports live here (`ProductReader` so far). Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
 
 ## Scripts
 

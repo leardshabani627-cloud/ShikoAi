@@ -24,7 +24,7 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | Path | Purpose |
 | --- | --- |
 | `apps/web` | Next.js app |
-| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; platform presets and safe areas; `formatPrice` |
+| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; the `ProductReader` port and its typed errors; platform presets and safe areas; `formatPrice` |
 | `packages/scraper` | Reads product data (Firecrawl) |
 | `packages/copywriter` | AI slogan and style choice (Claude API) |
 | `packages/scenes` | The video styles (`styles/clean`, `bold`, `luxury`), the style registry and the template filler |
@@ -56,6 +56,8 @@ Run from the repo root.
 | `pnpm test` | Run all Vitest tests once |
 | `pnpm lint` | ESLint over the whole repo, including the size rules below |
 | `pnpm typecheck` | `tsc --noEmit` in every workspace |
+| `pnpm scrape <url>` | Read one product page with Firecrawl and print the Product or the typed error (cached 24 h in `.cache/scraper`) |
+| `pnpm scrape:check` | Read the five real product pages in `packages/scraper/scripts/real-product-pages.ts`; passes at 4 of 5 |
 | `pnpm render:samples` | Render the 3 sample products to `output/samples/`, then check each (HyperFrames layout check + ffprobe) |
 | `pnpm render:sample` | The same for the first sample only |
 | `pnpm render:styles` | Render one sample in every style (clean, bold, luxury) plus a side-by-side compare video in `output/styles/` |
