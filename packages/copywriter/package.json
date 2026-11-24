@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "catalog:",
+    "@google/genai": "catalog:",
     "@shikoai/core": "workspace:*",
     "zod": "catalog:"
   },

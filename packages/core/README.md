@@ -11,13 +11,15 @@ The shared domain language of ShikoAi. Every other package depends on this one, 
 | `src/product.ts` | `Product`: `{ url, name, price, currency, images (best first, at least one), description }` |
 | `src/product-reading.ts` | The `ProductReader` port, `ProductReadResult` and the typed errors `NOT_A_PRODUCT`, `NO_PRICE`, `BLOCKED`, `TIMEOUT`, `FAILED` |
 | `src/currency.ts` | `CurrencyCodeSchema`: an upper-case ISO 4217 code this runtime can format |
-| `src/style.ts` | `Style`, a visual look that maps to a scene template |
-| `src/promo-copy.ts` | `PromoCopy`, the slogan plus the chosen style id |
+| `src/style.ts` | `STYLE_IDS` (`clean`, `bold`, `luxury`), `StyleId`, `Style`: a visual look that maps to a scene template |
+| `src/promo-copy.ts` | `PromoCopy`: `{ slogan (≤ 6 words), shortDescription (≤ 12 words), styleId, brandColor }`; `CopyLanguage` (`sq`, `en`), `PROMO_COPY_LIMITS`, `countWords` |
+| `src/copy-writing.ts` | The `Copywriter` port, `CopyRequest` (`{ product, language }`) and `CopyResult` (`{ copy, source: "model" | "fallback", attempts, problems }`) |
+| `src/brand-color.ts` | `BrandColorSchema`: `#RRGGBB` only |
 | `src/video-job.ts` | `VideoJob`, `VideoJobStatus` |
 | `src/scene-data.ts` | `SceneData` (`SceneDataSchema`, `SceneDataInput`): what a scene template shows, `{ name, price, currency, imageUrl, slogan, brandColor, logoUrl? }` |
 | `src/price-format.ts` | `formatPrice(amount, currency)`, `priceLocale`, `isSupportedCurrency` |
 
-Each type is inferred from a Zod schema (`z.infer`), so the schema is the single source of truth. Use the schema to validate any data that crosses a boundary: a Firecrawl result, a Claude response, a database row, a request body.
+Each type is inferred from a Zod schema (`z.infer`), so the schema is the single source of truth. Use the schema to validate any data that crosses a boundary: a Firecrawl result, a Gemini response, a database row, a request body.
 
 ## Platform presets
 
@@ -49,7 +51,7 @@ Our own TypeScript (the idea comes from autoclip's platform strategy; no code co
 ## Rules
 
 - No I/O, no SDKs, no environment variables. Only types, schemas, constants and pure functions.
-- Ports live here (`ProductReader` so far). Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
+- Ports live here (`ProductReader`, `Copywriter`). Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
 
 ## Scripts
 

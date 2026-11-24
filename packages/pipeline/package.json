@@ -7,12 +7,14 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "copy": "tsx scripts/copy-cli.ts",
     "render:platforms": "tsx scripts/render-platforms.ts",
     "render:samples": "tsx scripts/render-samples.ts",
     "render:styles": "tsx scripts/render-styles.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@google/genai": "catalog:",
     "@shikoai/copywriter": "workspace:*",
     "@shikoai/core": "workspace:*",
     "@shikoai/renderer": "workspace:*",

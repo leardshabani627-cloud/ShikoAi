@@ -1,4 +1,4 @@
-import { getPlatformPreset, SceneDataSchema, VIDEO_DURATION_SECONDS, type FrameAspect, type Platform } from "@shikoai/core";
+import { getPlatformPreset, SceneDataSchema, STYLE_IDS, VIDEO_DURATION_SECONDS, type FrameAspect, type Platform } from "@shikoai/core";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -24,8 +24,8 @@ const read = (dir: string, file: string) => readFileSync(path.join(dir, file), "
 const boxesOf = (style: SceneStyle, aspect: FrameAspect): TextBox[] => Object.values(style.layouts[aspect].textBoxes);
 
 describe("style registry", () => {
-  it("lists clean, bold and luxury, each id once", () => {
-    expect(listStyles().map((style) => style.meta.id)).toEqual(["clean", "bold", "luxury"]);
+  it("has exactly one style for every id in core, in the same order", () => {
+    expect(listStyles().map((style) => style.meta.id)).toEqual([...STYLE_IDS]);
   });
 
   it("finds a style by id and names the known ones for an unknown id", () => {

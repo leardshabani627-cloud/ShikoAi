@@ -5,7 +5,7 @@ packages:
 # One version of each shared dependency for the whole repo.
 # Use "catalog:" as the version in a package.json to pick it up.
 catalog:
-  "@anthropic-ai/sdk": ^1.12.0
+  "@google/genai": ^3.6.1
   "@mendable/firecrawl-js": ^4.54.0
   "@types/node": ^22.20.5
   # Pinned exactly: renders must not change when a new CLI ships.
@@ -19,6 +19,8 @@ minimumReleaseAgeExclude:
   - hyperframes@0.9.86
 
 # Install scripts that may run. esbuild ships its binary as an optional
-# dependency, so its own postinstall check is not needed.
+# dependency, so its own postinstall check is not needed. protobufjs (from
+# @google/genai) only prints a version-scheme warning on install.
 allowBuilds:
   esbuild: false
+  protobufjs: false
