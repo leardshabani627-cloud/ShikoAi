@@ -5,20 +5,26 @@ const LINKED_STYLESHEET = /<link\s+rel="stylesheet"\s+href="([^"]+)"\s*\/?>/g;
 
 /**
  * Replaces every `<link rel="stylesheet" href="x.css">` with an inline `<style>` holding that
- * file from the style folder.
+ * file from the style folder. `aliases` maps a linked name to the file to use instead
+ * (e.g. "format.css" → "square.css").
  *
  * HyperFrames only reads font families from inline `<style>` blocks when it decides which fonts
  * to embed: fonts named only in a linked sheet are silently replaced by a system font. Styles keep
  * their CSS in separate files for editing; the built scene gets it inline.
  */
-export async function inlineStylesheets(html: string, styleDir: string): Promise<string> {
+export async function inlineStylesheets(
+  html: string,
+  styleDir: string,
+  aliases: Readonly<Record<string, string>> = {},
+): Promise<string> {
   const links = [...html.matchAll(LINKED_STYLESHEET)];
   let inlined = html;
 
   for (const [tag, href = ""] of links) {
-    const css = await readFile(resolveInsideStyle(styleDir, href), "utf8");
-    if (/<\/style/i.test(css)) throw new Error(`${href} must not contain "</style"`);
-    inlined = inlined.replace(tag, () => `<style data-source="${href}">\n${css}\n    </style>`);
+    const file = aliases[href] ?? href;
+    const css = await readFile(resolveInsideStyle(styleDir, file), "utf8");
+    if (/<\/style/i.test(css)) throw new Error(`${file} must not contain "</style"`);
+    inlined = inlined.replace(tag, () => `<style data-source="${file}">\n${css}\n    </style>`);
   }
   return inlined;
 }

@@ -1,7 +1,8 @@
 /*
-  "clean" layout (white, minimal). Text stays inside x 180–780, y 960–1248; on the end card the name ends above
-  y 840 and price and button stay within x 180–780: clear of the TikTok, Reels and Shorts UI. Sizes and line counts come from the filler (--name-size, ...),
-  which shrinks and wraps long text; the rules in .fit-text are the safety net behind it.
+  "clean" layout, shared by both frame shapes. Every text box is placed by CSS variables the
+  filler generates from style.ts (--name-x, --name-y, --name-w, --name-h, --name-size, ...), so the
+  boxes the safe-area tests check are exactly the boxes drawn. portrait.css and square.css place
+  everything that is not text.
 */
 * {
   margin: 0;
@@ -9,28 +10,22 @@
   box-sizing: border-box;
 }
 html,
-body {
-  width: 1080px;
-  height: 1920px;
-  overflow: hidden;
-  background: var(--bg);
-}
+body,
 #root {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  width: var(--frame-w);
+  height: var(--frame-h);
+  overflow: hidden;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
 }
+#root {
+  position: relative;
+}
 
-/*
-  Never wider than the box, never more lines than the filler allowed. Inter is taller (1.21 em)
-  than these tight line-heights, so 0.1 em of padding above and below keeps the glyphs inside
-  the clipping box; max-heights below add those 0.2 em.
-*/
+/* Text: never wider than its box, never taller (overflow-wrap, max-height, hidden overflow). */
 .fit-text {
-  padding: 0.1em 0;
+  position: absolute;
   font-family: var(--font-display);
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -38,116 +33,122 @@ body {
   text-wrap: balance;
   overflow: hidden;
 }
-
-#photo-frame {
+.text-row {
   position: absolute;
-  left: 180px;
-  top: 220px;
-  width: 720px;
-  height: 720px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 48px 90px -36px rgba(17, 19, 24, 0.22);
+  display: flex;
+  align-items: center;
 }
-#photo-img,
-#end-thumb {
-  display: block;
-  object-fit: cover;
-}
-#photo-img {
-  width: 100%;
+.pill {
   height: 100%;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 #name-text {
-  position: absolute;
-  left: 180px;
-  bottom: 792px;
-  width: 600px;
-  max-height: calc(var(--name-size) * (1.08 * var(--name-lines) + 0.2));
+  left: var(--name-x);
+  top: var(--name-top);
+  bottom: var(--name-bottom);
+  width: var(--name-w);
+  max-height: var(--name-h);
+  padding: var(--name-pad) 0;
   font-size: var(--name-size);
   line-height: 1.08;
   letter-spacing: -0.025em;
+  text-align: var(--name-align);
+}
+#price-row {
+  left: var(--price-x);
+  top: var(--price-y);
+  width: var(--price-w);
+  height: var(--price-h);
+  justify-content: var(--price-justify);
 }
 #price-badge {
-  position: absolute;
-  left: 180px;
-  top: 1150px;
-  max-width: 600px;
-  height: 88px;
-  padding: 0 38px;
-  display: flex;
-  align-items: center;
-  border-radius: 44px;
-  background: var(--accent);
-  color: var(--accent-ink);
+  padding: 0 var(--price-padx);
   font-size: var(--price-size);
-  font-weight: 700;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
 }
 #slogan-text {
-  position: absolute;
-  left: 180px;
-  bottom: 692px;
-  width: 600px;
-  max-height: calc(var(--slogan-size) * (1.05 * var(--slogan-lines) + 0.2));
+  left: var(--slogan-x);
+  top: var(--slogan-top);
+  bottom: var(--slogan-bottom);
+  width: var(--slogan-w);
+  max-height: var(--slogan-h);
+  padding: var(--slogan-pad) 0;
   font-size: var(--slogan-size);
   line-height: 1.05;
   letter-spacing: -0.03em;
+  text-align: var(--slogan-align);
+}
+
+#photo-frame {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 48px 90px -36px rgba(17, 19, 24, 0.22);
+}
+#photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 #end-panel {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 300px;
   background: var(--bg);
-  text-align: center;
 }
 #end-logo {
   position: absolute;
-  top: 204px;
-  left: 0;
-  right: 0;
-  width: 360px;
-  height: 72px;
-  margin: 0 auto;
   object-fit: contain;
 }
 #end-thumb {
-  width: 300px;
-  height: 300px;
+  position: absolute;
   border-radius: 50%;
+  object-fit: cover;
   box-shadow: 0 30px 60px -28px rgba(17, 19, 24, 0.22);
 }
-/* Starts at y 640 and is at most 140 px tall, so it ends above y 840 where TikTok's buttons widen. */
 #end-name {
-  width: 640px;
-  max-height: calc(var(--end-name-size) * (1.1 * var(--end-name-lines) + 0.2));
-  margin-top: 40px;
+  left: var(--end-name-x);
+  top: var(--end-name-top);
+  bottom: var(--end-name-bottom);
+  width: var(--end-name-w);
+  max-height: var(--end-name-h);
+  padding: var(--end-name-pad) 0;
   font-size: var(--end-name-size);
   line-height: 1.1;
   letter-spacing: -0.02em;
+  text-align: var(--end-name-align);
 }
 #end-price {
-  max-width: 480px;
-  margin-top: 14px;
+  left: var(--end-price-x);
+  top: var(--end-price-top);
+  width: var(--end-price-w);
+  max-height: var(--end-price-h);
+  padding: var(--end-price-pad) 0;
   color: var(--muted);
+  font-family: var(--font-body);
   font-size: var(--end-price-size);
+  font-weight: 400;
+  line-height: 1;
+  text-align: var(--end-price-align);
   white-space: nowrap;
-  overflow: hidden;
+}
+#cta-row {
+  left: var(--cta-x);
+  top: var(--cta-y);
+  width: var(--cta-w);
+  height: var(--cta-h);
+  justify-content: var(--cta-justify);
 }
 #end-cta {
-  margin-top: 48px;
-  padding: 24px 60px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 40px;
-  font-weight: 700;
+  padding: 0 var(--cta-padx);
+  font-size: var(--cta-size);
 }

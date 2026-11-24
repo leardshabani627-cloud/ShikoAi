@@ -23,7 +23,7 @@ async function main(): Promise<void> {
     console.log(`\n[${index + 1}/${styles.length}] ${sample.id} in "${id}" (${style.durationSeconds} s)`);
     const outPath = path.join(outputDir, `${sample.id}-${id}.mp4`);
     const sceneDir = path.join(outputDir, `${sample.id}-${id}-scene`);
-    const result = await renderAndVerify(id, sample, outPath, sceneDir).catch((error: unknown) => ({
+    const result = await renderAndVerify(id, "tiktok", sample, outPath, sceneDir).catch((error: unknown) => ({
       problems: [String(error)],
     }));
     if (report(`output/styles/${sample.id}-${id}.mp4`, result.problems)) rendered.push(outPath);

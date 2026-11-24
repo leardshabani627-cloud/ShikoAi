@@ -1,34 +1,25 @@
 <!doctype html>
 <!--
-  "bold" style: strong colours, fast hard cuts, a big price badge, 10 s.
-  Not renderable as is: @shikoai/scenes fills its slots first.
-  Double braces hold escaped text, triple braces markup built by our own code.
+  "bold" style: strong colours, fast hard cuts, a big price badge, 10 s, in 9:16 or 1:1.
+  Not renderable as is: @shikoai/scenes fills its slots first and inlines the CSS
+  (format.css becomes portrait.css or square.css).
+  Double braces hold escaped text, triple braces CSS or markup built by our own code.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
+    <meta name="viewport" content="width={{frameWidth}}, height={{frameHeight}}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <link rel="stylesheet" href="theme.css" />
     <style>
-      :root {
-        --brand: {{brandColor}};
-        --brand-ink: {{accentInk}};
-        --name-size: {{nameFontPx}}px;
-        --name-lines: {{nameMaxLines}};
-        --price-size: {{priceFontPx}}px;
-        --slogan-size: {{sloganFontPx}}px;
-        --slogan-lines: {{sloganMaxLines}};
-        --end-name-size: {{endNameFontPx}}px;
-        --end-name-lines: {{endNameMaxLines}};
-        --end-price-size: {{endPriceFontPx}}px;
-      }
+      {{{sceneVars}}}
     </style>
     <link rel="stylesheet" href="layout.css" />
-    <link rel="stylesheet" href="end-card.css" />
+    <link rel="stylesheet" href="text.css" />
+    <link rel="stylesheet" href="format.css" />
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="{{frameWidth}}" data-height="{{frameHeight}}">
       <div id="shot-hook" class="clip shot" data-start="0" data-duration="1.2" data-track-index="0">
         <div id="hook-stripes" class="stripes" data-layout-ignore></div>
         <div id="hook-card" class="polaroid"><img id="hook-img" src="{{productImage}}" alt="" /></div>
@@ -54,8 +45,8 @@
         {{{logoMarkup}}}
         <div id="end-card" class="polaroid"><img src="{{productImage}}" alt="" /></div>
         <p id="end-name" class="fit-text">{{endName}}</p>
-        <p id="end-price">{{priceText}}</p>
-        <p id="end-cta">Shop now</p>
+        <div id="end-price-row" class="text-row"><p id="end-price" class="chip">{{priceText}}</p></div>
+        <div id="cta-row" class="text-row"><p id="end-cta" class="chip">{{ctaText}}</p></div>
       </div>
     </div>
     <script>

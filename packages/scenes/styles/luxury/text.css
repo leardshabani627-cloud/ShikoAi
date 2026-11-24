@@ -1,0 +1,114 @@
+/*
+  "luxury" text boxes. Positions, sizes and alignment come from the CSS variables the filler
+  generates from style.ts; nothing here hard-codes where text goes.
+*/
+.fit-text {
+  position: absolute;
+  left: var(--box-x);
+  top: var(--box-top);
+  bottom: var(--box-bottom);
+  width: var(--box-w);
+  max-height: var(--box-h);
+  padding: var(--box-pad) 0;
+  font-family: var(--font-display);
+  font-size: var(--box-size);
+  text-align: var(--box-align);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  overflow: hidden;
+}
+.text-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.tag {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#name-text {
+  --box-x: var(--name-x);
+  --box-top: var(--name-top);
+  --box-bottom: var(--name-bottom);
+  --box-w: var(--name-w);
+  --box-h: var(--name-h);
+  --box-pad: var(--name-pad);
+  --box-size: var(--name-size);
+  --box-align: var(--name-align);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+}
+#slogan-text {
+  --box-x: var(--slogan-x);
+  --box-top: var(--slogan-top);
+  --box-bottom: var(--slogan-bottom);
+  --box-w: var(--slogan-w);
+  --box-h: var(--slogan-h);
+  --box-pad: var(--slogan-pad);
+  --box-size: var(--slogan-size);
+  --box-align: var(--slogan-align);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}
+#end-name {
+  --box-x: var(--end-name-x);
+  --box-top: var(--end-name-top);
+  --box-bottom: var(--end-name-bottom);
+  --box-w: var(--end-name-w);
+  --box-h: var(--end-name-h);
+  --box-pad: var(--end-name-pad);
+  --box-size: var(--end-name-size);
+  --box-align: var(--end-name-align);
+  font-weight: 700;
+  line-height: 1.12;
+}
+#end-price {
+  --box-x: var(--end-price-x);
+  --box-top: var(--end-price-top);
+  --box-bottom: var(--end-price-bottom);
+  --box-w: var(--end-price-w);
+  --box-h: var(--end-price-h);
+  --box-pad: var(--end-price-pad);
+  --box-size: var(--end-price-size);
+  --box-align: var(--end-price-align);
+  color: var(--accent);
+  font-family: var(--font-label);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#price-row {
+  left: var(--price-x);
+  top: var(--price-y);
+  width: var(--price-w);
+  height: var(--price-h);
+  justify-content: var(--price-justify);
+}
+#price-tag {
+  padding: 0 var(--price-padx);
+  font-size: var(--price-size);
+  letter-spacing: 0.16em;
+}
+#cta-row {
+  left: var(--cta-x);
+  top: var(--cta-y);
+  width: var(--cta-w);
+  height: var(--cta-h);
+  justify-content: var(--cta-justify);
+}
+#end-cta {
+  padding: 0 var(--cta-padx);
+  border-radius: 999px;
+  font-size: var(--cta-size);
+  letter-spacing: 0.22em;
+}

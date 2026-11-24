@@ -1,4 +1,4 @@
-import { SceneDataSchema, VIDEO_DURATION_SECONDS } from "@shikoai/core";
+import { getPlatformPreset, SceneDataSchema, VIDEO_DURATION_SECONDS, type FrameAspect, type Platform } from "@shikoai/core";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -9,17 +9,19 @@ import type { SceneStyle } from "./scene-style";
 import { buildSlotValues } from "./scene-view";
 import { getStyle, listStyles } from "./style-registry";
 import { hasLinkedStylesheets } from "./stylesheet-inline";
-import type { TextBox } from "./text-fit";
 import { fillTemplate } from "./template-fill";
+import type { TextBox } from "./text-fit";
 
 const THEME_TOKENS = [
   "--bg", "--fg", "--muted", "--surface", "--border", "--brand", "--accent", "--accent-2",
   "--font-display", "--font-body", "--font-mono", "--radius", "--space-1", "--space-2", "--space-3",
   "--dur-beat", "--ease-standard", "--ease-emphasis",
 ];
+const ASPECTS: readonly FrameAspect[] = ["portrait", "square"];
+const PLATFORMS_TO_FILL: readonly Platform[] = ["tiktok", "square"];
 
 const read = (dir: string, file: string) => readFileSync(path.join(dir, file), "utf8");
-const boxesOf = (style: SceneStyle): TextBox[] => Object.values(style.textBoxes);
+const boxesOf = (style: SceneStyle, aspect: FrameAspect): TextBox[] => Object.values(style.layouts[aspect].textBoxes);
 
 describe("style registry", () => {
   it("lists clean, bold and luxury, each id once", () => {
@@ -33,8 +35,8 @@ describe("style registry", () => {
 });
 
 describe.each(listStyles().map((style) => [style.meta.id, style] as const))("style %s", (_id: string, style: SceneStyle) => {
-  it("is a HyperFrames project with its own index, theme and layout", () => {
-    for (const file of ["index.html", "theme.css", "layout.css", "hyperframes.json"]) {
+  it("is a HyperFrames project with a theme, a shared layout and one stylesheet per frame shape", () => {
+    for (const file of ["index.html", "theme.css", "layout.css", "portrait.css", "square.css", "hyperframes.json"]) {
       expect(existsSync(path.join(style.directory, file))).toBe(true);
     }
   });
@@ -52,30 +54,30 @@ describe.each(listStyles().map((style) => [style.meta.id, style] as const))("sty
   });
 
   it("only uses fonts we have widths for", () => {
-    for (const box of boxesOf(style)) expect(FONT_FACES).toContain(box.font);
+    for (const aspect of ASPECTS) {
+      for (const box of boxesOf(style, aspect)) expect(FONT_FACES).toContain(box.font);
+    }
   });
 
-  it("builds with its CSS inline, so HyperFrames embeds every font its text uses", async () => {
-    const html = await readStyleHtml(style);
+  it.each(ASPECTS)("builds %s with its CSS inline, so HyperFrames embeds every font its text uses", async (aspect) => {
+    const html = await readStyleHtml(style, aspect);
     const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((match) => match[1]).join("\n");
 
     expect(hasLinkedStylesheets(html)).toBe(false);
-    for (const box of boxesOf(style)) {
+    expect(html).toContain(`data-source="${style.layouts[aspect].stylesheet}"`);
+    for (const box of boxesOf(style, aspect)) {
       expect(inlineCss).toContain(`"${FONT_FAMILY_NAMES[box.font]}"`);
     }
   });
 
-  it.each(SAMPLE_PRODUCTS.map((sample) => [sample.id, sample] as const))(
-    "fills completely with %s, escaping its text",
-    (_sampleId, sample) => {
-      const data = SceneDataSchema.parse(sample.data);
-      const html = fillTemplate(
-        read(style.directory, "index.html"),
-        buildSlotValues(data, { productImage: "assets/product.svg", logo: "assets/logo.svg" }, style.textBoxes),
-      );
+  const cases = SAMPLE_PRODUCTS.flatMap((sample) => PLATFORMS_TO_FILL.map((platform) => [sample.id, platform, sample] as const));
+  it.each(cases)("fills completely with %s for %s, escaping its text", (_sampleId, platform, sample) => {
+    const data = SceneDataSchema.parse(sample.data);
+    const assets = { productImage: "assets/product.svg", logo: "assets/logo.svg" };
+    const values = buildSlotValues(data, assets, style, getPlatformPreset(platform));
+    const html = fillTemplate(read(style.directory, "index.html"), values);
 
-      expect(html).not.toMatch(/\{\{/);
-      expect(html).not.toContain(" & ");
-    },
-  );
+    expect(html).not.toMatch(/\{\{/);
+    expect(html).not.toContain(" & ");
+  });
 });

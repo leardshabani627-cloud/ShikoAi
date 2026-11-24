@@ -1,0 +1,46 @@
+/* "bold" at 1:1 (1080x1080): everything that is not text. Text boxes live in style.ts. */
+:root {
+  --disc-r: 250px;
+}
+#hook-card {
+  left: 270px;
+  top: 270px;
+  width: 540px;
+  height: 540px;
+}
+#name-thumb {
+  left: 660px;
+  top: 120px;
+  width: 260px;
+  height: 260px;
+}
+#detail-frame {
+  left: 170px;
+  top: 140px;
+  width: 740px;
+  height: 800px;
+}
+#price-thumb {
+  left: 120px;
+  top: 120px;
+  width: 220px;
+  height: 220px;
+}
+#slogan-thumb {
+  left: 140px;
+  top: 120px;
+  width: 220px;
+  height: 220px;
+}
+#end-card {
+  left: 140px;
+  top: 250px;
+  width: 340px;
+  height: 340px;
+}
+#end-logo {
+  left: 420px;
+  top: 116px;
+  width: 240px;
+  height: 64px;
+}
