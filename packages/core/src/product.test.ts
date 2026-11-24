@@ -1,35 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { ProductSchema } from "./product";
 
+const product = {
+  url: "https://shop.example.com/p/sneaker",
+  name: "Runner Sneaker",
+  price: 89.9,
+  currency: "EUR",
+  images: ["https://cdn.example.com/sneaker-1200.jpg"],
+  description: "",
+};
+
 describe("ProductSchema", () => {
-  it("accepts a product with only the required fields", () => {
-    const result = ProductSchema.safeParse({
-      url: "https://shop.example.com/p/sneaker",
-      title: "Runner Sneaker",
-      imageUrls: [],
-    });
-
-    expect(result.success).toBe(true);
+  it("accepts a product with a name, a price, a currency and a photo", () => {
+    expect(ProductSchema.safeParse(product).success).toBe(true);
   });
 
-  it("rejects a product without a title", () => {
-    const result = ProductSchema.safeParse({
-      url: "https://shop.example.com/p/sneaker",
-      title: "",
-      imageUrls: [],
-    });
-
-    expect(result.success).toBe(false);
+  it("rejects a product without a name, price or photo", () => {
+    expect(ProductSchema.safeParse({ ...product, name: "  " }).success).toBe(false);
+    expect(ProductSchema.safeParse({ ...product, price: -1 }).success).toBe(false);
+    expect(ProductSchema.safeParse({ ...product, images: [] }).success).toBe(false);
   });
 
-  it("rejects a price with a currency that is not a 3-letter code", () => {
-    const result = ProductSchema.safeParse({
-      url: "https://shop.example.com/p/sneaker",
-      title: "Runner Sneaker",
-      price: { amount: 49.9, currency: "euro" },
-      imageUrls: [],
-    });
-
-    expect(result.success).toBe(false);
+  it("only takes ISO currency codes and http(s) photos", () => {
+    expect(ProductSchema.safeParse({ ...product, currency: "€" }).success).toBe(false);
+    expect(ProductSchema.safeParse({ ...product, images: ["file:///etc/passwd"] }).success).toBe(false);
   });
 });

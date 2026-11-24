@@ -1,21 +1,18 @@
 import { z } from "zod";
-
-export const PriceSchema = z.object({
-  amount: z.number().nonnegative(),
-  /** ISO 4217 code, e.g. "EUR". */
-  currency: z.string().length(3),
-});
-
-export type Price = z.infer<typeof PriceSchema>;
+import { CurrencyCodeSchema } from "./currency";
 
 /** What ShikoAi knows about a product after reading its shop page. */
 export const ProductSchema = z.object({
+  /** The product page it was read from. */
   url: z.url(),
-  title: z.string().min(1),
-  description: z.string().optional(),
-  brand: z.string().optional(),
-  price: PriceSchema.optional(),
-  imageUrls: z.array(z.url()),
+  name: z.string().trim().min(1),
+  /** The price a buyer pays now (the sale price when discounted), in the currency's main unit. */
+  price: z.number().finite().nonnegative(),
+  currency: CurrencyCodeSchema,
+  /** Product photos, best first: the largest photo of the product alone when the page has one. */
+  images: z.array(z.url({ protocol: /^https?$/ })).min(1),
+  /** A short description; empty when the page has none. */
+  description: z.string(),
 });
 
 export type Product = z.infer<typeof ProductSchema>;

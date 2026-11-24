@@ -28,3 +28,6 @@ Thumbs.db
 # HyperFrames working data (check reports, snapshots, edit history)
 .hyperframes/
 renders/
+
+# Scraper results cache (24 h)
+.cache/

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSupportedCurrency } from "./price-format";
+import { CurrencyCodeSchema } from "./currency";
 
 /** http(s) for shop images; file: only for local samples (the asset step must allow it explicitly). */
 const MediaUrlSchema = z.url({ protocol: /^(https?|file)$/ });
@@ -20,10 +20,7 @@ export const SceneDataSchema = z.object({
   /** Amount in the currency's main unit, e.g. 19.99. */
   price: z.number().finite().nonnegative(),
   /** ISO 4217 code, e.g. "EUR". */
-  currency: z
-    .string()
-    .regex(/^[A-Z]{3}$/, "Use an upper-case ISO 4217 code, e.g. EUR")
-    .refine(isSupportedCurrency, "Unknown currency code"),
+  currency: CurrencyCodeSchema,
   imageUrl: MediaUrlSchema,
   slogan: DisplayTextSchema(120),
   /** The shop's main colour as #RRGGBB. */
