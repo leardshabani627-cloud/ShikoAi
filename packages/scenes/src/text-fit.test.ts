@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { getStyle } from "./style-registry";
-import { fitText, lineWidthPx, linesAllowed, type TextBox, wrapText } from "./text-fit";
+import { fitText, lineWidthPx, linesAllowed, textHeightPx, textWidthPx, type TextBox, wrapText } from "./text-fit";
 
-// The real boxes of the "clean" template: name 600 × 168 px, price badge 524 px on one line.
-const { name: nameBox, price: priceBox, slogan: sloganBox } = getStyle("clean").textBoxes;
+// The real 9:16 boxes of the "clean" style: name 600 × 180 px, price pill 600 px (524 px of text).
+const { name: nameBox, price: priceBox, slogan: sloganBox } = getStyle("clean").layouts.portrait.textBoxes;
 
-/** The overflow rule every fitted text must meet. */
+/** The overflow rule every fitted text must meet: no line wider, no block taller than its box. */
 function expectFits(text: string, box: TextBox) {
   const fitted = fitText(text, box);
   expect(fitted.lines.length).toBeLessThanOrEqual(linesAllowed(box, fitted.fontSizePx));
   for (const line of fitted.lines) {
-    expect(lineWidthPx(line, box, fitted.fontSizePx)).toBeLessThanOrEqual(box.widthPx);
+    expect(lineWidthPx(line, box, fitted.fontSizePx)).toBeLessThanOrEqual(textWidthPx(box));
   }
+  expect(textHeightPx(box, fitted)).toBeLessThanOrEqual(box.heightPx);
   return fitted;
 }
 

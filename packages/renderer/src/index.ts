@@ -1,5 +1,5 @@
 export { locateHyperframesCli, type HyperframesCli } from "./hyperframes-cli";
-export { assertPromoFormat, findPromoFormatProblems } from "./promo-format";
+export { assertPromoFormat, findPromoFormatProblems, PORTRAIT_FRAME, type VideoFrame } from "./promo-format";
 export {
   render,
   type RenderedVideo,
@@ -12,6 +12,7 @@ export {
   collectFindings,
   type CheckFinding,
   type FindingSeverity,
+  type SafeZone,
   type SceneCheckReport,
 } from "./scene-check";
 export { probeVideo, type VideoProbe } from "./video-probe";

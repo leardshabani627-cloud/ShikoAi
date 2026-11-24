@@ -22,11 +22,13 @@ const video = await renderVideo("clean", {
 ```
 
 1. Validates the data with `SceneDataSchema` (from core). Bad data throws with a readable list of problems.
-2. Builds the filled scene with `buildScene` (from scenes) in a temp folder: escaped text, fitted sizes, formatted price, local images.
-3. Renders it with `render` (from renderer), which checks the MP4 is 1080x1920 and 10–15 s.
+2. Builds the filled scene with `buildScene` (from scenes) in a temp folder for the platform: the style's 9:16 or 1:1 layout, escaped text fitted inside the safe area, formatted price, local images.
+3. Renders it with `render` (from renderer), which checks the MP4 has the platform's frame and lasts 10–15 s.
 4. Deletes the temp folder. Pass `sceneDir` to keep the scene somewhere instead.
 
-Options: `quality` (`draft` | `looks` | `delivery`), `quiet`, `sceneDir`, `allowLocalFiles` (accept `file:` image URLs; samples and tests only, never user input).
+Options: `platform` (`tiktok` default, `reels`, `shorts`: 1080x1920; `square`: 1080x1080 for the Instagram feed), `quality` (`draft` | `looks` | `delivery`), `quiet`, `sceneDir`, `allowLocalFiles` (accept `file:` image URLs; samples and tests only, never user input).
+
+The platform picks the style's layout for its frame, the safe area every text box must stay in (building fails otherwise) and the frame the MP4 is checked against.
 
 ## Samples
 
@@ -34,9 +36,10 @@ Options: `quality` (`draft` | `looks` | `delivery`), `quiet`, `sceneDir`, `allow
 pnpm render:samples        # every product in packages/scenes/samples
 pnpm render:sample         # only aurora-glow-serum
 pnpm render:styles         # one sample in every style + output/styles/<sample>-compare.mp4
+pnpm render:platforms      # one sample in every style as 9:16 and 1:1 → output/platforms/
 ```
 
-`scripts/render-samples.ts` and `scripts/render-styles.ts` share `scripts/sample-verification.ts`. Each render keeps its filled scene next to the MP4, then checks it: `hyperframes check` must pass with no text overflow, clipping or safe-zone finding, and ffprobe must report 1080x1920, the style's length and 30 fps. It exits non-zero if any sample fails.
+`scripts/render-samples.ts` and `scripts/render-styles.ts` share `scripts/sample-verification.ts`. Each render keeps its filled scene next to the MP4, then checks it: `hyperframes check` must pass with no text overflow, clipping or safe-zone finding, and ffprobe must report the platform's frame, the style's length and 30 fps. 9:16 scenes are checked against the TikTok, Reels and Shorts zones at once, 1:1 scenes against the title-safe box. It exits non-zero if any sample fails.
 
 ## Plan
 

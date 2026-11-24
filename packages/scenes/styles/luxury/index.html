@@ -1,35 +1,26 @@
 <!doctype html>
 <!--
-  "luxury" style: dark, gold accents, slow camera moves, 14 s.
-  Not renderable as is: @shikoai/scenes fills its slots first.
-  Double braces hold escaped text, triple braces markup built by our own code.
+  "luxury" style: dark, gold accents, slow camera moves, 14 s, in 9:16 or 1:1.
+  Not renderable as is: @shikoai/scenes fills its slots first and inlines the CSS
+  (format.css becomes portrait.css or square.css). Gold stays the accent; the shop's colour
+  (--brand) only marks a short line on the end card.
+  Double braces hold escaped text, triple braces CSS or markup built by our own code.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
+    <meta name="viewport" content="width={{frameWidth}}, height={{frameHeight}}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <link rel="stylesheet" href="theme.css" />
     <style>
-      :root {
-        /* Gold stays the accent; the shop's colour only marks a short line on the end card. */
-        --shop-brand: {{brandColor}};
-        --shop-brand-ink: {{accentInk}};
-        --name-size: {{nameFontPx}}px;
-        --name-lines: {{nameMaxLines}};
-        --price-size: {{priceFontPx}}px;
-        --slogan-size: {{sloganFontPx}}px;
-        --slogan-lines: {{sloganMaxLines}};
-        --end-name-size: {{endNameFontPx}}px;
-        --end-name-lines: {{endNameMaxLines}};
-        --end-price-size: {{endPriceFontPx}}px;
-      }
+      {{{sceneVars}}}
     </style>
     <link rel="stylesheet" href="layout.css" />
-    <link rel="stylesheet" href="end-card.css" />
+    <link rel="stylesheet" href="text.css" />
+    <link rel="stylesheet" href="format.css" />
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-fps="30" data-width="{{frameWidth}}" data-height="{{frameHeight}}">
       <div id="stage" class="clip" data-start="0" data-duration="12.8" data-track-index="0">
         <div id="stage-camera">
           <div id="photo-frame" data-layout-allow-overflow><img id="photo-img" src="{{productImage}}" alt="" /></div>
@@ -45,9 +36,9 @@
         <h1 id="name-text" class="fit-text">{{name}}</h1>
       </div>
       <div id="price" class="clip" data-start="6" data-duration="3.2" data-track-index="2">
-        <div id="price-tag"><span>{{priceText}}</span></div>
+        <div id="price-row" class="text-row"><p id="price-tag" class="tag">{{priceText}}</p></div>
       </div>
-      <div id="slogan" class="clip" data-start="9" data-duration="3.8" data-track-index="1">
+      <div id="slogan" class="clip" data-start="9" data-duration="3" data-track-index="1">
         <p id="slogan-text" class="fit-text">{{slogan}}</p>
       </div>
       <div id="end-card" class="clip" data-start="12" data-duration="2" data-track-index="2">
@@ -56,8 +47,8 @@
           <div id="end-ring"><img id="end-thumb" src="{{productImage}}" alt="" /></div>
           <p id="end-name" class="fit-text">{{endName}}</p>
           <div id="end-shop-line"></div>
-          <p id="end-price">{{priceText}}</p>
-          <p id="end-cta">Discover</p>
+          <p id="end-price" class="fit-text">{{priceText}}</p>
+          <div id="cta-row" class="text-row"><p id="end-cta" class="tag">{{ctaText}}</p></div>
         </div>
       </div>
     </div>
@@ -85,8 +76,9 @@
       tl.fromTo("#price-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, ease: settle }, 6.2);
       tl.to("#price-tag", { opacity: 0, duration: 0.7, ease: "power1.in" }, 8.4);
 
-      // 9–12.8 s: the slogan in italics.
-      tl.fromTo("#slogan-text", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.4, ease: settle }, 9.2);
+      // 9–12 s: the slogan in italics, gone before the end card fades in over the stage.
+      tl.fromTo("#slogan-text", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, ease: settle }, 9.1);
+      tl.to("#slogan-text", { opacity: 0, duration: 0.55, ease: "power1.in" }, 11.4);
 
       // 12–14 s: the end card cross-fades in over the stage.
       tl.fromTo("#end-panel", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 12);

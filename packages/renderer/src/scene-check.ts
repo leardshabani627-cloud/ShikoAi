@@ -10,6 +10,9 @@ export interface CheckFinding {
   message: string;
 }
 
+/** A platform zone `hyperframes check` tests text against; `standard` is the 80% title-safe box. */
+export type SafeZone = "tiktok" | "reels" | "shorts" | "standard";
+
 export interface SceneCheckReport {
   /** HyperFrames' own verdict: false when any error was found. */
   ok: boolean;
@@ -20,8 +23,9 @@ export interface SceneCheckReport {
  * Runs `hyperframes check` on a scene folder: lint, runtime errors, layout (text overflow and
  * clipping, the TikTok/Reels/Shorts safe zone), motion and contrast, sampled in a real browser.
  */
-export async function checkScene(sceneDir: string): Promise<SceneCheckReport> {
-  const result = await runHyperframesProcess(["check", path.resolve(sceneDir), "--json"], { quiet: true });
+export async function checkScene(sceneDir: string, options: { safeZone?: SafeZone } = {}): Promise<SceneCheckReport> {
+  const zone = options.safeZone ? ["--safe-zone", options.safeZone] : [];
+  const result = await runHyperframesProcess(["check", path.resolve(sceneDir), "--json", ...zone], { quiet: true });
 
   let report: unknown;
   try {

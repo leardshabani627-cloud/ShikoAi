@@ -7,10 +7,12 @@ Turns a HyperFrames scene folder (a folder with an `index.html`, e.g. from `@shi
 ```ts
 import { render } from "@shikoai/renderer";
 
-const video = await render("packages/scenes/templates/clean", "output/clean.mp4", {
+// a filled scene folder, e.g. one buildScene() from @shikoai/scenes wrote
+const video = await render("output/platforms/aurora-glow-serum-clean-square-scene", "output/clean.mp4", {
   quality: "looks", // "draft" | "looks" (default) | "delivery"
-  variables: { productName: "Aurora Glow Serum", price: "€29.90" }, // optional, the scene's declared variables
+  variables: { title: "…" }, // optional: values for composition variables the scene declares
   quiet: false, // true hides the CLI's progress output
+  frame: { width: 1080, height: 1080 }, // the frame the MP4 must have; default 1080x1920
 });
 // video: { path, sizeBytes, width, height, durationSeconds, fps }
 ```
@@ -19,11 +21,11 @@ const video = await render("packages/scenes/templates/clean", "output/clean.mp4"
 
 1. Fails early when `scenePath/index.html` does not exist.
 2. Runs `hyperframes render <scene> --output <out> --quality <q> --strict`. Variables go through a temp `--variables-file` with `--strict-variables`, so a misspelled key fails the render.
-3. Checks the output: the file exists and is not empty, and ffprobe reports 1080x1920 and 10–15 s (`VIDEO_FRAME`, `VIDEO_DURATION_SECONDS` from `@shikoai/core`). Otherwise it throws.
+3. Checks the output: the file exists and is not empty, and ffprobe reports the expected frame (default 1080x1920) and 10–15 s (`VIDEO_DURATION_SECONDS` from `@shikoai/core`). Otherwise it throws.
 
-`checkScene(sceneDir)` runs `hyperframes check --json` on a scene folder (lint, runtime errors, text overflow and clipping, the TikTok/Reels/Shorts safe zone, motion, contrast) and returns `{ ok, findings }`.
+`checkScene(sceneDir, { safeZone })` runs `hyperframes check --json` on a scene folder (lint, runtime errors, text overflow and clipping, safe zone, motion, contrast) and returns `{ ok, findings }`. Without `safeZone`, a 9:16 scene is checked against TikTok, Reels and Shorts together; pass `"standard"` for the 80% title-safe box of a 1:1 scene.
 
-Also exported: `probeVideo(path)`, `findPromoFormatProblems(video)`, `assertPromoFormat(video)`, `collectFindings(report)`, `locateHyperframesCli()`.
+Also exported: `probeVideo(path)`, `findPromoFormatProblems(video, frame)`, `assertPromoFormat(video, frame)`, `collectFindings(report)`, `renderSideBySide(paths, out)`, `locateHyperframesCli()`.
 
 Scene templates have unfilled slots, so they are rendered through `renderVideo` in `@shikoai/pipeline` (`pnpm render:samples`), not directly.
 

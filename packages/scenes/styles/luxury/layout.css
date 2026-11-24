@@ -1,8 +1,7 @@
 /*
-  "luxury" layout: one slow stage with crossfading text over it, then an end card.
-  Text stays in x 180–780, y 1040–1248 on the stage; on the end card the name ends above y 840
-  and price and button stay within x 300–780 (clear of TikTok, Reels and Shorts UI).
-  Padding of 0.1 em keeps tall glyphs inside the clipping box of .fit-text.
+  "luxury" layout, shared by both frame shapes: one slow stage with crossfading text over it, then
+  an end card. Text boxes are in text.css, placed by the variables the filler generates from
+  style.ts. portrait.css and square.css place the photo frame, hairlines and end-card pieces.
 */
 * {
   margin: 0;
@@ -12,19 +11,12 @@
 html,
 body,
 #root {
-  width: 1080px;
-  height: 1920px;
+  width: var(--frame-w);
+  height: var(--frame-h);
   overflow: hidden;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-}
-.fit-text {
-  padding: 0.1em 0;
-  font-family: var(--font-display);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-  overflow: hidden;
 }
 .hairline {
   position: absolute;
@@ -40,10 +32,6 @@ body,
 }
 #photo-frame {
   position: absolute;
-  left: 180px;
-  top: 230px;
-  width: 600px;
-  height: 760px;
   overflow: hidden;
   background: var(--surface);
 }
@@ -53,76 +41,40 @@ body,
   height: 100%;
   object-fit: cover;
 }
-#line-top,
-#line-bottom {
-  left: 160px;
-  width: 640px;
-  height: 2px;
-}
-#line-top {
-  top: 210px;
-}
-#line-bottom {
-  top: 1008px;
-}
-#line-left,
-#line-right {
-  top: 210px;
-  width: 2px;
-  height: 800px;
-}
-#line-left {
-  left: 160px;
-}
-#line-right {
-  left: 798px;
-}
 #vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 38%, transparent 46%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-#name-rule {
-  left: 180px;
-  top: 1040px;
-  width: 72px;
-  height: 2px;
-}
-#name-text {
+#end-panel {
   position: absolute;
-  left: 180px;
-  top: 1056px;
-  width: 600px;
-  max-height: calc(var(--name-size) * (1.12 * var(--name-lines) + 0.2));
-  font-size: var(--name-size);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.005em;
+  inset: 0;
+  background: var(--bg);
 }
-#price-tag {
+#end-logo {
   position: absolute;
-  left: 180px;
-  top: 1080px;
-  max-width: 600px;
-  padding: 22px 36px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: var(--fg);
+  object-fit: contain;
+}
+#end-ring {
+  position: absolute;
+  padding: 10px;
   border: 1.5px solid var(--accent);
-  color: var(--accent);
-  font-family: var(--font-label);
-  font-size: var(--price-size);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
+  border-radius: 50%;
 }
-#slogan-text {
+#end-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#end-shop-line {
   position: absolute;
-  left: 180px;
-  top: 1040px;
-  width: 600px;
-  max-height: calc(var(--slogan-size) * (1.15 * var(--slogan-lines) + 0.2));
-  font-size: var(--slogan-size);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.15;
+  width: 48px;
+  height: 2px;
+  background: var(--brand);
 }

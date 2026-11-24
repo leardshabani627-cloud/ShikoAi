@@ -1,8 +1,15 @@
 import { charAdvanceEm, type FontFaceId } from "./font-metrics";
 
-/** A text area in a template, in pixels on the 1080x1920 canvas. */
+/**
+ * A text area in a style layout, in px on the canvas. The box is the space the text may use,
+ * padding included: tests check it lies inside the platform safe area, and the template draws
+ * the text at exactly this box (CSS variables generated from it).
+ */
 export interface TextBox {
+  x: number;
+  y: number;
   widthPx: number;
+  heightPx: number;
   /** The face the template sets this text in. */
   font: FontFaceId;
   /** Candidate font sizes, largest first. The first one that fits wins. */
@@ -12,10 +19,15 @@ export interface TextBox {
   letterSpacingEm?: number;
   /** The template shows this text with `text-transform: uppercase`. */
   uppercase?: boolean;
-  /** Height limit; lines allowed = floor(maxHeightPx / (fontSize × lineHeight)). */
-  maxHeightPx?: number;
   /** Hard line limit (e.g. 1 for a price). */
   maxLines?: number;
+  /** Space above and below the lines, in em, so tall glyphs aren't clipped. Default 0.1. */
+  padEm?: number;
+  /** Space left and right inside a pill or tag, in px. Default 0. */
+  padXPx?: number;
+  /** Where the lines sit when they don't fill the box. Default "top". */
+  anchor?: "top" | "bottom";
+  align?: "left" | "center";
 }
 
 export interface FittedText {
@@ -54,19 +66,27 @@ export function fitText(rawText: string, box: TextBox): FittedText {
 
   const maxLines = linesAllowed(box, smallest);
   const measure = measurer(box, smallest);
-  const shortened = shortenToFit(text, box.widthPx, measure, maxLines);
-  const lines = wrapWithMeasure(shortened, box.widthPx, measure);
+  const shortened = shortenToFit(text, textWidthPx(box), measure, maxLines);
+  const lines = wrapWithMeasure(shortened, textWidthPx(box), measure);
   return { text: shortened, fontSizePx: smallest, maxLines, lines, truncated: true };
 }
 
+/** Lines that fit the box height at this size, after the vertical padding. */
 export function linesAllowed(box: TextBox, fontSizePx: number): number {
-  const byHeight =
-    box.maxHeightPx === undefined
-      ? Number.POSITIVE_INFINITY
-      : Math.floor(box.maxHeightPx / (fontSizePx * box.lineHeight));
-  const allowed = Math.min(byHeight, box.maxLines ?? Number.POSITIVE_INFINITY);
-  if (!Number.isFinite(allowed)) throw new Error("TextBox needs maxHeightPx or maxLines");
-  return Math.max(1, allowed);
+  const padding = 2 * (box.padEm ?? 0.1) * fontSizePx;
+  const byHeight = Math.floor((box.heightPx - padding) / (fontSizePx * box.lineHeight));
+  return Math.max(1, Math.min(byHeight, box.maxLines ?? Number.POSITIVE_INFINITY));
+}
+
+/** Width the lines may use: the box minus any side padding. */
+export function textWidthPx(box: TextBox): number {
+  return box.widthPx - 2 * (box.padXPx ?? 0);
+}
+
+/** Height the fitted text takes, padding included. Never more than the box. */
+export function textHeightPx(box: TextBox, fitted: FittedText): number {
+  const padding = 2 * (box.padEm ?? 0.1) * fitted.fontSizePx;
+  return fitted.lines.length * fitted.fontSizePx * box.lineHeight + padding;
 }
 
 /**
@@ -74,7 +94,7 @@ export function linesAllowed(box: TextBox, fontSizePx: number): number {
  * a word wider than the line is broken between characters.
  */
 export function wrapText(text: string, box: TextBox, fontSizePx: number): string[] {
-  return wrapWithMeasure(text, box.widthPx, measurer(box, fontSizePx));
+  return wrapWithMeasure(text, textWidthPx(box), measurer(box, fontSizePx));
 }
 
 /** Estimated width in px of one line of text set in this box at this size. */

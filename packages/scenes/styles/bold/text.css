@@ -1,0 +1,84 @@
+/*
+  "bold" text boxes. Positions, sizes and alignment come from the CSS variables the filler
+  generates from style.ts; nothing here hard-codes where text goes.
+*/
+#name-text,
+#slogan-text,
+#end-name {
+  left: var(--box-x);
+  top: var(--box-top);
+  bottom: var(--box-bottom);
+  width: var(--box-w);
+  max-height: var(--box-h);
+  padding: var(--box-pad) 0;
+  font-size: var(--box-size);
+  text-align: var(--box-align);
+}
+#name-text {
+  --box-x: var(--name-x);
+  --box-top: var(--name-top);
+  --box-bottom: var(--name-bottom);
+  --box-w: var(--name-w);
+  --box-h: var(--name-h);
+  --box-pad: var(--name-pad);
+  --box-size: var(--name-size);
+  --box-align: var(--name-align);
+  line-height: 0.92;
+}
+#slogan-text {
+  --box-x: var(--slogan-x);
+  --box-top: var(--slogan-top);
+  --box-bottom: var(--slogan-bottom);
+  --box-w: var(--slogan-w);
+  --box-h: var(--slogan-h);
+  --box-pad: var(--slogan-pad);
+  --box-size: var(--slogan-size);
+  --box-align: var(--slogan-align);
+  line-height: 0.92;
+}
+#end-name {
+  --box-x: var(--end-name-x);
+  --box-top: var(--end-name-top);
+  --box-bottom: var(--end-name-bottom);
+  --box-w: var(--end-name-w);
+  --box-h: var(--end-name-h);
+  --box-pad: var(--end-name-pad);
+  --box-size: var(--end-name-size);
+  --box-align: var(--end-name-align);
+  line-height: 0.95;
+}
+#end-price-row {
+  left: var(--end-price-x);
+  top: var(--end-price-y);
+  width: var(--end-price-w);
+  height: var(--end-price-h);
+  justify-content: var(--end-price-justify);
+}
+#end-price {
+  padding: 0 var(--end-price-padx);
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: var(--end-price-size);
+}
+#cta-row {
+  left: var(--cta-x);
+  top: var(--cta-y);
+  width: var(--cta-w);
+  height: var(--cta-h);
+  justify-content: var(--cta-justify);
+}
+#end-cta {
+  padding: 0 var(--cta-padx);
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: var(--bg);
+  font-size: var(--cta-size);
+  text-transform: uppercase;
+}
+#end-logo {
+  position: absolute;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: #fff8ff;
+  object-fit: contain;
+}

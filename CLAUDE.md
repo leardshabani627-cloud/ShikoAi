@@ -1,6 +1,6 @@
 # ShikoAi
 
-ShikoAi is a web app that turns an online shop's product link into a 10–15 second vertical (9:16) promo video for TikTok, Instagram Reels and YouTube Shorts.
+ShikoAi is a web app that turns an online shop's product link into a 10–15 second promo video: vertical (9:16) for TikTok, Instagram Reels and YouTube Shorts, or square (1:1) for the Instagram feed.
 
 ## Pipeline
 
@@ -24,7 +24,7 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | Path | Purpose |
 | --- | --- |
 | `apps/web` | Next.js app |
-| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; `formatPrice` |
+| `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; platform presets and safe areas; `formatPrice` |
 | `packages/scraper` | Reads product data (Firecrawl) |
 | `packages/copywriter` | AI slogan and style choice (Claude API) |
 | `packages/scenes` | The video styles (`styles/clean`, `bold`, `luxury`), the style registry and the template filler |
@@ -59,6 +59,7 @@ Run from the repo root.
 | `pnpm render:samples` | Render the 3 sample products to `output/samples/`, then check each (HyperFrames layout check + ffprobe) |
 | `pnpm render:sample` | The same for the first sample only |
 | `pnpm render:styles` | Render one sample in every style (clean, bold, luxury) plus a side-by-side compare video in `output/styles/` |
+| `pnpm render:platforms` | Render one sample in every style as 9:16 and 1:1 to `output/platforms/`, each checked for cut text and the safe area |
 
 Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and make sure all three pass.
 
@@ -81,6 +82,7 @@ Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and
 - Shared dependency versions live in the `catalog:` section of `pnpm-workspace.yaml`.
 - TypeScript is pinned to 6.0.x because typescript-eslint does not support TypeScript 7 yet.
 - `apps/web/next.config.ts` loads the root `.env`, so there is one env file for the whole repo.
-- Video format constants (`VIDEO_FRAME` 1080x1920, `VIDEO_DURATION_SECONDS` 10–15) live in `core`. Don't hard-code them elsewhere.
+- Video format constants live in `core`: `PLATFORM_PRESETS` (frame, fps, safe area, captions per platform) and `VIDEO_DURATION_SECONDS` (10–15). Don't hard-code them elsewhere.
+- Text positions live in each style's `style.ts`, one layout per frame shape; CSS reads them from generated variables. Never position text in CSS by hand.
 - Claude API default model: `claude-opus-5-5`, through the official `@anthropic-ai/sdk`.
 - Rendering needs FFmpeg and Chrome on the machine. Run the HyperFrames CLI as `npx hyperframes`.

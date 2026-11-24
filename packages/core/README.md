@@ -6,7 +6,8 @@ The shared domain language of ShikoAi. Every other package depends on this one, 
 
 | File | Exports |
 | --- | --- |
-| `src/platform.ts` | `Platform`, `PLATFORMS`, `PLATFORM_LABELS`, `VIDEO_FRAME` (1080x1920), `VIDEO_DURATION_SECONDS` (10–15) |
+| `src/platform.ts` | `Platform`, `PLATFORMS`, `PLATFORM_PRESETS`, `getPlatformPreset`, `PLATFORM_LABELS`, `VIDEO_DURATION_SECONDS` (10–15) |
+| `src/safe-area.ts` | `Rect`, `safeRect`, `safeAreaEdgesCrossed`, `isInsideSafeArea` |
 | `src/product.ts` | `Product`, `Price` and their Zod schemas |
 | `src/style.ts` | `Style`, a visual look that maps to a scene template |
 | `src/promo-copy.ts` | `PromoCopy`, the slogan plus the chosen style id |
@@ -15,6 +16,22 @@ The shared domain language of ShikoAi. Every other package depends on this one, 
 | `src/price-format.ts` | `formatPrice(amount, currency)`, `priceLocale`, `isSupportedCurrency` |
 
 Each type is inferred from a Zod schema (`z.infer`), so the schema is the single source of truth. Use the schema to validate any data that crosses a boundary: a Firecrawl result, a Claude response, a database row, a request body.
+
+## Platform presets
+
+Our own TypeScript (the idea comes from autoclip's platform strategy; no code copied). Every preset has `width`, `height`, `fps`, `maxDurationSec` (the platform's upload limit, not our 10–15 s), `safeArea` and `captionStyle`.
+
+| id | Frame | Safe area (top / bottom / left / right, px) | Upload limit | Captions |
+| --- | --- | --- | --- | --- |
+| `tiktok` | 1080x1920 | 240 / 660 / 120 / 120, right 300 below y 840 (button rail) | 60 min | highlight, 64 px, 4 words |
+| `reels` | 1080x1920 | 269 / 672 / 65 / 65 | 20 min | box, 56 px, 5 words |
+| `shorts` | 1080x1920 | 288 / 672 / 48 / 192 | 3 min | highlight, 60 px, 4 words |
+| `square` | 1080x1080 (Instagram feed) | 108 on every side (80% title-safe) | 60 min | clean, 46 px, 6 words |
+
+- The safe areas are the zones `hyperframes check --safe-zone tiktok|reels|shorts|standard` tests against, scaled to the frame, so our layout tests and HyperFrames' check agree.
+- Upload limits as reported in autoclip's notes (checked 2026-09); re-check before relying on them.
+- `captionStyle` is for burned-in captions once videos get a voice-over; nothing uses it yet.
+- `safeAreaEdgesCrossed(rect, preset)` names the edges a box crosses (empty when safe), including TikTok's wider right margin below y 840.
 
 ## SceneData rules
 
