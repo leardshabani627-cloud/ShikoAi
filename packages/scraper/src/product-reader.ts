@@ -9,7 +9,7 @@ import { ExtractedProductSchema, type ExtractedProduct } from "./extraction-sche
 import type { ProductPage, ProductPageSource } from "./firecrawl-page-source";
 import { measureImageOverHttp } from "./image-measure";
 import { pickProductImages, type ImageMeasurer } from "./image-picker";
-import { describeRedirect } from "./page-redirect";
+import { describeRedirect, isListingUrl } from "./page-redirect";
 import { normalizeProductUrl } from "./product-url";
 import { classifyLoadError, classifyPageStatus, errorMessage } from "./read-failure";
 import type { ScrapeCache } from "./scrape-cache";
@@ -58,6 +58,8 @@ export function createProductReader(options: ProductReaderOptions): ProductReade
 async function readProduct(rawUrl: string, options: ProductReaderOptions): Promise<ProductReadResult> {
   const url = normalizeProductUrl(rawUrl);
   if (!url) return failure("NOT_A_PRODUCT", "Not an http(s) URL", rawUrl);
+  // Before the cache and Firecrawl: the extraction would pick the first product of the grid.
+  if (isListingUrl(url)) return failure("NOT_A_PRODUCT", "The link opens a list of products (category, collection or search), not one product", url);
 
   const cached = await options.cache?.get(url).catch(() => undefined);
   if (cached) return cached.ok ? { ...cached, fromCache: true } : cached;

@@ -10,3 +10,4 @@ export * from "./safe-area";
 export * from "./scene-data";
 export * from "./style";
 export * from "./video-job";
+export * from "./video-making";

@@ -1,3 +1,4 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SceneStyle } from "../../src/scene-style";
 import type { TextBox } from "../../src/text-fit";
@@ -18,7 +19,8 @@ export const cleanStyle: SceneStyle = {
     description:
       "White and minimal: one product card, a soft slow zoom, calm fades. Suits beauty, home, tech and everyday products.",
   },
-  directory: fileURLToPath(new URL(".", import.meta.url)),
+  // Not new URL(".", import.meta.url): bundlers such as Next's Turbopack read that as an asset to bundle.
+  directory: path.dirname(fileURLToPath(import.meta.url)),
   durationSeconds: 12,
   ctaText: "Shop now",
   layouts: {

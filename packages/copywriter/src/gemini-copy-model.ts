@@ -16,7 +16,7 @@ const TRY_NEXT_MODEL = new Set([404, 429, 503]);
 export interface GeminiCopyModelOptions {
   /** Models to ask, in order. Default DEFAULT_COPY_MODELS. */
   models?: readonly string[];
-  /** Per attempt, in ms. Default 60 s. */
+  /** Per attempt, in ms. Default 45 s. */
   timeoutMs?: number;
 }
 
@@ -33,15 +33,17 @@ function replyJsonSchema(): Record<string, unknown> {
  */
 export function createGeminiCopyModel(client: GoogleGenAI, options: GeminiCopyModelOptions = {}): CopyModel {
   const models = options.models?.length ? options.models : DEFAULT_COPY_MODELS;
-  const ask = askGemini(client, replyJsonSchema(), options.timeoutMs ?? 60_000);
+  const ask = askGemini(client, replyJsonSchema(), options.timeoutMs ?? 45_000);
 
   return {
     async complete(request) {
       for (const [index, model] of models.entries()) {
+        const isLast = index === models.length - 1;
         try {
-          return await ask(model, request);
+          // A busy model is left at once for the next one; only the last one is retried, because the
+          // SDK's backoff (it honours the API's retry delay) can wait a minute on a free model.
+          return await ask(model, request, isLast ? 2 : 1);
         } catch (error) {
-          const isLast = index === models.length - 1;
           if (isLast || !(error instanceof ApiError) || !TRY_NEXT_MODEL.has(error.status)) throw error;
         }
       }
@@ -51,7 +53,7 @@ export function createGeminiCopyModel(client: GoogleGenAI, options: GeminiCopyMo
 }
 
 function askGemini(client: GoogleGenAI, schema: Record<string, unknown>, timeoutMs: number) {
-  return async (model: string, { system, user }: SloganRequest): Promise<CopyModelReply> => {
+  return async (model: string, { system, user }: SloganRequest, attempts: number): Promise<CopyModelReply> => {
     const response = await client.models.generateContent({
       model,
       contents: user,
@@ -59,8 +61,7 @@ function askGemini(client: GoogleGenAI, schema: Record<string, unknown>, timeout
         systemInstruction: system,
         responseMimeType: "application/json",
         responseJsonSchema: schema,
-        // One retry for 408, 429 and 5xx; after that the next model is asked.
-        httpOptions: { timeout: timeoutMs, retryOptions: { attempts: 2 } },
+        httpOptions: { timeout: timeoutMs, retryOptions: { attempts } },
       },
     });
 

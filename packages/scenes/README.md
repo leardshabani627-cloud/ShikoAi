@@ -5,14 +5,19 @@ The video styles and the code that fills them. A filled scene is a HyperFrames p
 ## API
 
 ```ts
-import { buildScene, getStyle, listStyles } from "@shikoai/scenes";
+import { buildScene, downloadImage, getStyle, listStyles } from "@shikoai/scenes";
 
 listStyles();          // [clean, bold, luxury]: each a SceneStyle
 getStyle("luxury");    // throws for an unknown id, naming the known ones
 
 // data: a SceneData, already validated with SceneDataSchema from @shikoai/core
 await buildScene("bold", "square", data, "out/scene");  // out/scene/index.html is ready for @shikoai/renderer
+
+// Saves an http(s) image as output/<job>-product.<ext> (image types only, ≤ 15 MB) and returns its absolute path.
+await downloadImage("https://shop.example.com/runner.jpg", "output", "<job>-product");
 ```
+
+`downloadImage` is the pipeline's `ProductImageDownloader`; `buildScene` uses the same checks when it brings an image into a scene.
 
 `buildScene(styleId, platform, data, sceneDir)` picks the style's layout for the platform's frame, refuses to build if any text box would reach into the platform's unsafe area, and writes the filled scene. Every style exports the same `SceneStyle`, so the pipeline switches styles by id only:
 

@@ -1,8 +1,49 @@
 # @shikoai/pipeline
 
-Connects every step into one flow: product URL → `Product` → `PromoCopy` → filled scene → MP4. It will move a `VideoJob` through its statuses: `queued`, `reading-product`, `writing-copy`, `rendering`, then `ready` or `failed`.
+Connects every step into one flow: product URL → `Product` → `PromoCopy` → local image → filled scene → MP4. It moves a `VideoJob` through `queued`, `scraping`, `writing`, `rendering`, then `done` or `failed`.
 
-**Status:** the render step works (`renderVideo`). Reading the product and writing the copy are not wired yet.
+## makeVideo
+
+```ts
+import { createShikoVideoMaker } from "@shikoai/pipeline";
+
+const maker = createShikoVideoMaker({ firecrawlApiKey, geminiApiKey, outputDir: "output", scrapeCacheDir: ".cache/scraper" });
+const result = await maker.makeVideo(
+  { url: "https://shop.example.com/products/runner", platform: "tiktok", lang: "sq" }, // styleId? to choose the style yourself
+  { onEvent: (event) => console.log(event.type) }, // scraping, writing, rendering, then done or failed
+);
+result.ok;      // true: result.videoPath is output/<jobId>.mp4
+result.jobPath; // output/<jobId>.json, saved either way
+```
+
+1. **scraping**: the `ProductReader` reads the page. A typed error (`NOT_A_PRODUCT`, `NO_PRICE`, `BLOCKED`, `TIMEOUT`, `FAILED`) ends the job as failed.
+2. **writing**: the `Copywriter` writes slogan, description, style and colour (it never fails; at worst it gives safe default copy).
+3. **rendering**: the style is the user's `styleId` if given, otherwise the AI's. The product image is downloaded to `output/<jobId>-product.<ext>` first (the scraper's best image, then the next, up to 3), so the render never fetches anything. Then the `VideoRenderer` renders and checks `output/<jobId>.mp4`.
+4. **done** or **failed**: the `VideoJob` record is saved as `output/<jobId>.json`, with the request, the product as read, the copy (and which model wrote it), the style and who chose it, the image path, the exact scene data, the video's frame, length and size, any error with its step, and every event with its time.
+
+`makeVideo` never throws for a failed step; it throws only for an invalid request or job id, or if the JSON can't be saved.
+
+For the web page the maker also has:
+
+- `readProduct(url)`: reads the page on its own, so the user can check and edit the product first.
+- `makeVideo({ ..., product })`: with the edited product in the request, the page is not read again and the job starts at **writing**.
+- `makeVideo(request, { jobId })`: a UUID chosen by the caller, so a page can follow the job before it ends.
+- `findJob(jobId)`: the saved record of a finished job (the `VideoJobStore`'s `load`).
+
+### Clean architecture
+
+- [`src/make-video.ts`](src/make-video.ts) only orchestrates. It imports nothing but core, and every step is a port from core: `ProductReader`, `Copywriter`, `ProductImageDownloader`, `VideoRenderer`, `VideoJobStore`. Its tests use fakes for all five.
+- [`src/shiko-video-maker.ts`](src/shiko-video-maker.ts) is the composition root: the only file that wires the real adapters (Firecrawl reader with its cache, Gemini copywriter, `downloadImage` from scenes, `renderVideo`, the JSON file store). `render-video.ts` (scenes + renderer) and `file-job-store.ts` belong to it.
+
+### CLI
+
+```sh
+pnpm make-video <product-url> --platform tiktok --lang sq   # platform: tiktok | reels | shorts | square; lang: sq | en
+pnpm make-video <product-url> --style bold                  # choose the style instead of the AI
+pnpm make-video <product-url> --fresh                       # read the page again instead of the 24 h cache
+```
+
+It prints each event as it happens, then the slogan, style, video and job file. Exit code 1 means bad arguments or a missing key, 2 a failed job. It needs `FIRECRAWL_API_KEY` and `GEMINI_API_KEY` in the root `.env`.
 
 ## renderVideo
 
@@ -51,9 +92,8 @@ pnpm copy <product-url> --lang sq   # --lang en for English; --fresh skips the 2
 
 ## Plan
 
-- Depend on ports (interfaces) from `@shikoai/core`, not on concrete adapters, so each step can be swapped or faked in tests.
-- One composition root wires the real adapters (`scraper`, `copywriter`, `scenes`, `renderer`). `renderVideo` is the first piece of it.
-- Record a clear `error` on the job when a step fails, and stop there.
+- Store jobs in Supabase instead of JSON files: a new `VideoJobStore` adapter, no change to `makeVideo`.
+- Block private and loopback addresses before downloading images from shop pages (SSRF; TODO in `scene-assets.ts`), before this runs on a server.
 
 ## Depends on
 

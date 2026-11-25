@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { outputTail, runProcess, type ProcessResult } from "./process-runner";
 
@@ -15,10 +15,25 @@ export interface HyperframesCli {
   version: string;
 }
 
+/**
+ * The nearest `node_modules/<name>/package.json` above this file: Node's own lookup, done by hand.
+ * Not require.resolve, because bundlers (Next's Turbopack) rewrite that into a bundled module that
+ * has no real path on disk; they leave plain file checks alone.
+ */
+function findPackageManifest(name: string): string {
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+  for (;;) {
+    const candidate = path.join(dir, "node_modules", name, "package.json");
+    if (existsSync(candidate)) return candidate;
+    const parent = path.dirname(dir);
+    if (parent === dir) throw new Error(`Cannot find the ${name} package. Run pnpm install.`);
+    dir = parent;
+  }
+}
+
 /** Finds the HyperFrames CLI installed as this package's dependency (pinned in the pnpm catalog). */
 export function locateHyperframesCli(): HyperframesCli {
-  const require = createRequire(import.meta.url);
-  const manifestPath = require.resolve("hyperframes/package.json");
+  const manifestPath = findPackageManifest("hyperframes");
   const manifest = CliManifestSchema.parse(
     JSON.parse(readFileSync(manifestPath, "utf8")),
   );
