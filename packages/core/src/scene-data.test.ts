@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SceneDataSchema } from "./scene-data";
+import { sceneDataFrom, SceneDataSchema } from "./scene-data";
 
 const valid = {
   name: "Aurora Glow Serum",
@@ -49,5 +49,35 @@ describe("SceneDataSchema", () => {
     expect(rejects({ imageUrl: "data:image/png;base64,AAAA" })).toBe(true);
     expect(rejects({ logoUrl: "ftp://shop.example.com/logo.png" })).toBe(true);
     expect(rejects({ imageUrl: "file:///samples/serum.svg" })).toBe(false);
+  });
+});
+
+describe("sceneDataFrom", () => {
+  const product = {
+    url: "https://shop.example.com/p/1",
+    name: "Runner",
+    price: 70,
+    currency: "USD",
+    images: ["https://cdn.example.com/1.jpg"],
+    description: "",
+  };
+  const copy = { slogan: "Rehati në çdo hap", shortDescription: "Atlete.", styleId: "clean" as const, brandColor: "#2D6A4F" };
+
+  it("puts the product and the copy together for the scene", () => {
+    expect(sceneDataFrom(product, copy, "file:///out/job-product.jpg")).toEqual({
+      name: "Runner",
+      price: 70,
+      currency: "USD",
+      imageUrl: "file:///out/job-product.jpg",
+      slogan: "Rehati në çdo hap",
+      brandColor: "#2D6A4F",
+    });
+  });
+
+  it("cuts a name longer than 160 characters and ends it with an ellipsis", () => {
+    const name = sceneDataFrom({ ...product, name: "Long ".repeat(50) }, copy, "file:///x.jpg").name;
+
+    expect(name.length).toBeLessThanOrEqual(160);
+    expect(name.endsWith("Long…")).toBe(true);
   });
 });

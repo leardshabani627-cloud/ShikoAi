@@ -34,8 +34,23 @@ export async function bringImageIntoScene(
   await mkdir(path.join(sceneDir, "assets"), { recursive: true });
 
   if (url.protocol === "file:") return copyLocalImage(url, sceneDir, baseName, options);
-  if (url.protocol === "http:" || url.protocol === "https:") return downloadImage(url, sceneDir, baseName);
+  if (url.protocol === "http:" || url.protocol === "https:") {
+    return `assets/${await fetchImageInto(url, path.join(sceneDir, "assets"), baseName)}`;
+  }
   throw new Error(`Unsupported image URL scheme: ${url.protocol}`);
+}
+
+/**
+ * Downloads an http(s) image into `<dir>/<baseName>.<ext>` (the extension from its type), refusing
+ * anything that isn't an image or is over 15 MB. Returns the file's absolute path.
+ */
+export async function downloadImage(imageUrl: string, dir: string, baseName: string): Promise<string> {
+  const url = new URL(imageUrl);
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`Only http(s) images can be downloaded, not ${url.protocol}`);
+  }
+  await mkdir(dir, { recursive: true });
+  return path.resolve(dir, await fetchImageInto(url, dir, baseName));
 }
 
 async function copyLocalImage(
@@ -59,7 +74,8 @@ async function copyLocalImage(
 }
 
 // TODO(security): before user-supplied URLs reach this, block private and loopback addresses (SSRF).
-async function downloadImage(url: URL, sceneDir: string, baseName: string): Promise<string> {
+/** Fetches the image into `<dir>/<baseName>.<ext>` and returns the file name. */
+async function fetchImageInto(url: URL, dir: string, baseName: string): Promise<string> {
   const response = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
   if (!response.ok) throw new Error(`Image download failed (${response.status}): ${url.href}`);
 
@@ -73,7 +89,7 @@ async function downloadImage(url: URL, sceneDir: string, baseName: string): Prom
   const bytes = Buffer.from(await response.arrayBuffer());
   if (bytes.length > MAX_IMAGE_BYTES) throw new Error(`Image is larger than 15 MB: ${url.href}`);
 
-  const relative = `assets/${baseName}${extension}`;
-  await writeFile(path.join(sceneDir, relative), bytes);
-  return relative;
+  const fileName = `${baseName}${extension}`;
+  await writeFile(path.join(dir, fileName), bytes);
+  return fileName;
 }

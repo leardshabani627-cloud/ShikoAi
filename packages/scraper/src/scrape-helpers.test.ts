@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readCurrencyCode } from "./currency-reading";
-import { describeRedirect } from "./page-redirect";
+import { describeRedirect, isListingUrl } from "./page-redirect";
 import { normalizeProductUrl } from "./product-url";
 import { createFileScrapeCache } from "./scrape-cache";
 
@@ -78,5 +78,30 @@ describe("file scrape cache", () => {
   it("misses for a URL it never saw", async () => {
     const cache = createFileScrapeCache({ dir: mkdtempSync(path.join(tmpdir(), "shikoai-cache-")) });
     expect(await cache.get("https://shop.example.com/unknown")).toBeUndefined();
+  });
+});
+
+describe("isListingUrl", () => {
+  it.each([
+    "https://www.allbirds.com/collections/mens",
+    "https://shop.test/en-us/collections/mens/shoes",
+    "https://shop.test/product-category/guitars/",
+    "https://shop.test/category/coffee",
+    "https://shop.test/search?q=runner",
+    "https://shop.test/shop",
+  ])("knows %s lists products", (url) => {
+    expect(isListingUrl(url)).toBe(true);
+  });
+
+  it.each([
+    "https://www.allbirds.com/products/mens-tree-runner-nz-rugged-beige",
+    "https://shop.test/collections/mens/products/tree-runner",
+    "https://shop.test/shop/blue-cotton-shirt/extra",
+    "https://strandbergguitars.com/en-US/product/boden-standard-n26t",
+    "https://store.webkul.com/Prestashop-Product-Combinations-Table-View.html",
+    "https://www.kaufland.de/product/149959951/",
+    "https://www.etsy.com/listing/1055780345",
+  ])("keeps %s as a possible product", (url) => {
+    expect(isListingUrl(url)).toBe(false);
   });
 });

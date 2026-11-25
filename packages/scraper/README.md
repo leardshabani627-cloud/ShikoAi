@@ -22,7 +22,7 @@ else result.error;                       // { code: "NOT_A_PRODUCT" | "NO_PRICE"
 
 ## How a page is read
 
-1. **URL.** http(s) only; fragments and tracking parameters (`utm_*`, `fbclid`, `gclid`, …) are dropped, so the same product caches once.
+1. **URL.** http(s) only; fragments and tracking parameters (`utm_*`, `fbclid`, `gclid`, …) are dropped, so the same product caches once. A link that is itself a listing (`/collections/mens`, `/product-category/x`, `/search`, `/shop`) is `NOT_A_PRODUCT` at once, before the cache and Firecrawl: the extraction would pick the grid's first product.
 2. **Cache.** A hit younger than 24 h is returned with `fromCache: true` and costs no Firecrawl credit. Products, `NOT_A_PRODUCT` and `NO_PRICE` are cached; `BLOCKED`, `TIMEOUT` and `FAILED` are tried again next time.
 3. **Firecrawl.** One `scrape` call with structured JSON extraction using our schema (`extraction-schema.ts`, sent as JSON Schema) plus the page's image list and metadata. `proxy: "auto"` retries blocked pages with a stealth proxy; 60 s per page.
 4. **Validation.** The extraction is parsed with Zod, the currency is turned into an ISO code (`€` → EUR, `Lekë` → ALL, ambiguous `kr` is refused), and the result is parsed with `ProductSchema`.

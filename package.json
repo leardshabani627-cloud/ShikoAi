@@ -13,6 +13,7 @@
     "scrape": "pnpm --filter @shikoai/scraper scrape",
     "scrape:check": "pnpm --filter @shikoai/scraper scrape:check",
     "copy": "pnpm --filter @shikoai/pipeline copy",
+    "make-video": "pnpm --filter @shikoai/pipeline make-video",
     "render:sample": "pnpm --filter @shikoai/pipeline render:samples aurora-glow-serum",
     "render:samples": "pnpm --filter @shikoai/pipeline render:samples",
     "render:styles": "pnpm --filter @shikoai/pipeline render:styles",

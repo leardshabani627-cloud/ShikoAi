@@ -75,3 +75,19 @@ describe("Gemini copy model, when a model is busy", () => {
     expect(badKey.generateContent).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Gemini copy model, retries", () => {
+  it("does not retry a model that has a next one, and retries only the last", async () => {
+    const generateContent = vi.fn<(request: GenerateContentParameters) => Promise<object>>(async () => ({
+      text: '{"slogan":"x"}',
+      candidates: [{ finishReason: FinishReason.STOP }],
+    }));
+    const client = { models: { generateContent } } as unknown as GoogleGenAI;
+    generateContent.mockRejectedValueOnce(new ApiError({ message: "quota", status: 429 }));
+
+    await createGeminiCopyModel(client, { models: ["first", "last"] }).complete(request);
+
+    const attempts = generateContent.mock.calls.map(([sent]) => sent.config?.httpOptions?.retryOptions?.attempts);
+    expect(attempts).toEqual([1, 2]);
+  });
+});

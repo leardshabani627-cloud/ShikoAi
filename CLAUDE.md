@@ -13,7 +13,7 @@ product URL
   → the user previews, edits, downloads        (apps/web)
 ```
 
-`packages/pipeline` runs these steps in order and moves a `VideoJob` through its statuses.
+`packages/pipeline` runs these steps in order (`makeVideo`) and moves a `VideoJob` through `scraping`, `writing`, `rendering`, then `done` or `failed`. The product image is downloaded before rendering; `output/<jobId>.mp4` and `output/<jobId>.json` (every input) are saved.
 
 ## Stack
 
@@ -23,13 +23,13 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 
 | Path | Purpose |
 | --- | --- |
-| `apps/web` | Next.js app |
+| `apps/web` | Next.js app: the one-page flow (link → editable product → style, platform, language → progress → player and download), route handlers under `src/app/api` |
 | `packages/core` | Shared types and Zod schemas: `Product`, `VideoJob`, `Style`, `Platform`, `PromoCopy`, `SceneData`; the `ProductReader` port and its typed errors; platform presets and safe areas; `formatPrice` |
 | `packages/scraper` | Reads product data (Firecrawl) |
 | `packages/copywriter` | AI slogan and style choice (Gemini API) |
 | `packages/scenes` | The video styles (`styles/clean`, `bold`, `luxury`), the style registry and the template filler |
 | `packages/renderer` | HyperFrames render wrapper |
-| `packages/pipeline` | Connects everything: url → mp4 |
+| `packages/pipeline` | Connects everything: url → mp4 (`makeVideo`, the composition root, the `make-video` and `copy` commands) |
 | `reference/` | Read-only clones of other projects. Git-ignored, except `NOTES.md` (what we use from each, and how) |
 | `output/` | Local renders. Git-ignored |
 
@@ -51,13 +51,14 @@ Run from the repo root.
 | Command | Does |
 | --- | --- |
 | `pnpm install` | Install all workspaces |
-| `pnpm dev` | Start the web app on http://localhost:3000 |
+| `pnpm dev` | Start the web app on http://localhost:3000 (it makes videos in its own process: needs the keys in `.env`, FFmpeg and Chrome) |
 | `pnpm build` | Build every package that has a build script (today: the web app) |
 | `pnpm test` | Run all Vitest tests once |
 | `pnpm lint` | ESLint over the whole repo, including the size rules below |
 | `pnpm typecheck` | `tsc --noEmit` in every workspace |
 | `pnpm scrape <url>` | Read one product page with Firecrawl and print the Product or the typed error (cached 24 h in `.cache/scraper`) |
 | `pnpm scrape:check` | Read the five real product pages in `packages/scraper/scripts/real-product-pages.ts`; passes at 4 of 5 |
+| `pnpm make-video <url> --platform tiktok --lang sq` | One command from a product link to `output/<jobId>.mp4` + `output/<jobId>.json`, printing each step (`--style bold` to choose the style, `--fresh` to skip the scrape cache) |
 | `pnpm copy <url> --lang sq` | Read a product page, then let Gemini write the slogan, short description, style and brand colour (`--lang en` for English) |
 | `pnpm render:samples` | Render the 3 sample products to `output/samples/`, then check each (HyperFrames layout check + ffprobe) |
 | `pnpm render:sample` | The same for the first sample only |
@@ -89,3 +90,4 @@ Before calling work done, run `pnpm typecheck`, `pnpm lint` and `pnpm test`, and
 - Text positions live in each style's `style.ts`, one layout per frame shape; CSS reads them from generated variables. Never position text in CSS by hand.
 - Gemini API through the official `@google/genai` SDK, free-tier models tried in order: `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (the next one when a model is busy or out of quota). `GEMINI_MODEL` in `.env` replaces the list (comma-separated).
 - Rendering needs FFmpeg and Chrome on the machine. Run the HyperFrames CLI as `npx hyperframes`.
+- Package code also runs inside Next (Turbopack). Never use `new URL(".", import.meta.url)` or a literal `require.resolve("pkg/...")` there; use `path.dirname(fileURLToPath(import.meta.url))` and plain file lookups.

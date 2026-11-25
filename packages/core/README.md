@@ -13,10 +13,11 @@ The shared domain language of ShikoAi. Every other package depends on this one, 
 | `src/currency.ts` | `CurrencyCodeSchema`: an upper-case ISO 4217 code this runtime can format |
 | `src/style.ts` | `STYLE_IDS` (`clean`, `bold`, `luxury`), `StyleId`, `Style`: a visual look that maps to a scene template |
 | `src/promo-copy.ts` | `PromoCopy`: `{ slogan (≤ 6 words), shortDescription (≤ 12 words), styleId, brandColor }`; `CopyLanguage` (`sq`, `en`), `PROMO_COPY_LIMITS`, `countWords` |
-| `src/copy-writing.ts` | The `Copywriter` port, `CopyRequest` (`{ product, language }`) and `CopyResult` (`{ copy, source: "model" | "fallback", attempts, problems }`) |
+| `src/copy-writing.ts` | The `Copywriter` port, `CopyRequest` (`{ product, language }`) and `CopyResult` (`{ copy, source: "model" \| "fallback", attempts, problems, model? }`) |
 | `src/brand-color.ts` | `BrandColorSchema`: `#RRGGBB` only |
-| `src/video-job.ts` | `VideoJob`, `VideoJobStatus` |
-| `src/scene-data.ts` | `SceneData` (`SceneDataSchema`, `SceneDataInput`): what a scene template shows, `{ name, price, currency, imageUrl, slogan, brandColor, logoUrl? }` |
+| `src/video-job.ts` | `MakeVideoRequest` (`{ url, platform, lang, styleId?, product? }`; `product` is the user's edited product, which skips scraping); `VideoJob`, the record saved as `<jobId>.json` (request, product, copy, style and who chose it, image path, scene, video, error, events); `VideoJobStatus` (`queued`, `scraping`, `writing`, `rendering`, `done`, `failed`); `VideoJobEvent`; `RenderedVideoFile` |
+| `src/video-making.ts` | The ports `makeVideo` uses besides the reader and the copywriter: `ProductImageDownloader`, `VideoRenderer`, `VideoJobStore` (`save`, `load`) |
+| `src/scene-data.ts` | `SceneData` (`SceneDataSchema`, `SceneDataInput`): what a scene template shows, `{ name, price, currency, imageUrl, slogan, brandColor, logoUrl? }`; `sceneDataFrom(product, copy, imageUrl)` builds it, cutting a name over 160 characters at a word |
 | `src/price-format.ts` | `formatPrice(amount, currency)`, `priceLocale`, `isSupportedCurrency` |
 
 Each type is inferred from a Zod schema (`z.infer`), so the schema is the single source of truth. Use the schema to validate any data that crosses a boundary: a Firecrawl result, a Gemini response, a database row, a request body.
@@ -51,7 +52,7 @@ Our own TypeScript (the idea comes from autoclip's platform strategy; no code co
 ## Rules
 
 - No I/O, no SDKs, no environment variables. Only types, schemas, constants and pure functions.
-- Ports live here (`ProductReader`, `Copywriter`). Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
+- Ports live here (`ProductReader`, `Copywriter`, `ProductImageDownloader`, `VideoRenderer`, `VideoJobStore`). Adapters implement them, and `@shikoai/pipeline` depends only on the ports.
 
 ## Scripts
 

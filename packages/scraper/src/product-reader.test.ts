@@ -148,3 +148,13 @@ describe("product reader cache", () => {
     expect(source.load).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("product reader, listing links", () => {
+  it("refuses a category link without calling Firecrawl or the cache", async () => {
+    const source = sourceOf(async () => page());
+    const result = await reader(source).read("https://shop.example.com/collections/mens");
+
+    expect(result).toMatchObject({ ok: false, error: { code: "NOT_A_PRODUCT" } });
+    expect(source.load).not.toHaveBeenCalled();
+  });
+});

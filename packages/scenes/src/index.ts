@@ -2,7 +2,7 @@ export { contrastRatio, inkOnBrandColor, relativeLuminance } from "./brand-ink";
 export { charAdvanceEm, FONT_FACES, FONT_FAMILY_NAMES, type FontFaceId } from "./font-metrics";
 export { escapeHtml } from "./html-escape";
 export { assertLayoutIsSafe, findUnsafeTextBoxes, textBoxRect, type UnsafeTextBox } from "./layout-safety";
-export { bringImageIntoScene, type AssetOptions } from "./scene-assets";
+export { bringImageIntoScene, downloadImage, type AssetOptions } from "./scene-assets";
 export { buildScene, readStyleHtml, type BuiltScene } from "./scene-builder";
 export {
   TEXT_BOX_KEYS,
