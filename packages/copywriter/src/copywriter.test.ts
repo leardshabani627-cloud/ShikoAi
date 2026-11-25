@@ -45,7 +45,7 @@ function modelReplying(...replies: (CopyModelReply | Error)[]) {
 }
 
 const write = (model: CopyModel, language: "sq" | "en" = "sq") =>
-  createCopywriter({ model, styles: STYLES }).write({ product, language });
+  createCopywriter({ model, styles: STYLES, busyRetryDelayMs: 0 }).write({ product, language });
 
 describe("copywriter", () => {
   it("returns the model's copy when the first answer is valid", async () => {
@@ -113,20 +113,33 @@ describe("copywriter", () => {
 
   it("refuses a style it did not offer", async () => {
     const styles = STYLES.filter((style) => style.id === "clean");
-    const onlyClean = createCopywriter({ model: modelReplying(answer({ ...goodCopy, styleId: "luxury" })).model, styles });
+    const onlyClean = createCopywriter({ model: modelReplying(answer({ ...goodCopy, styleId: "luxury" })).model, styles, busyRetryDelayMs: 0 });
 
     const result = await onlyClean.write({ product, language: "sq" });
 
     expect(result.problems[0]).toBe('styleId: "luxury" is not one of the styles offered (clean)');
   });
 
-  it("never throws: an API error ends in the safe default without asking again", async () => {
-    const { model, requests } = modelReplying(new Error("401 invalid x-api-key"));
+  it("asks once more when the model can't be reached, and uses that answer", async () => {
+    const { model, requests } = modelReplying(new Error("503 high demand"), answer(goodCopy));
 
     const result = await write(model);
 
-    expect(result).toMatchObject({ source: "fallback", attempts: 1, problems: ["the model could not be reached: 401 invalid x-api-key"] });
-    expect(requests).toHaveLength(1);
+    expect(result).toMatchObject({ copy: goodCopy, source: "model", attempts: 1, problems: ["the model could not be reached: 503 high demand"] });
+    expect(requests).toHaveLength(2);
+  });
+
+  it("never throws: when the model can't be reached twice, the safe default is used", async () => {
+    const { model, requests } = modelReplying(new Error("401 invalid x-api-key"), new Error("401 invalid x-api-key"));
+
+    const result = await write(model);
+
+    expect(result).toMatchObject({ source: "fallback", attempts: 1 });
+    expect(result.problems).toEqual([
+      "the model could not be reached: 401 invalid x-api-key",
+      "the model could not be reached: 401 invalid x-api-key",
+    ]);
+    expect(requests).toHaveLength(2);
   });
 });
 

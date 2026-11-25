@@ -37,7 +37,8 @@ result.problems;  // why answers were rejected, oldest first
 1. **Prompt.** [`src/slogan-prompt.ts`](src/slogan-prompt.ts) holds everything the model reads: the task, the limits, the truth rules and one guide per language. The product's name, price and description go in the user turn as data, with the styles and their descriptions.
 2. **Gemini.** One `generateContent` request ([`src/gemini-copy-model.ts`](src/gemini-copy-model.ts)) with the prompt as `systemInstruction` and structured JSON output (`responseJsonSchema`, from [`src/copy-reply-schema.ts`](src/copy-reply-schema.ts)). The free models are asked in order, `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite`: the SDK retries a 408, 429 or 5xx once, and when a model is still overloaded (503), out of free quota (429) or gone (404), the next one is asked. `CopyResult.model` says which one answered. A safety block or a cut-off answer counts as unusable.
 3. **Checks.** The answer must be JSON, match `PromoCopySchema` (word and character limits, style id, `#RRGGBB`), use a style that was offered, and pass [`findInventedClaims`](src/invented-claims.ts).
-4. **Retry once.** If any check fails, the model is asked again with the list of problems. If the second answer fails too, or the API can't be reached (bad key, used-up free quota, network), the safe default is used.
+4. **Retry once.** If any check fails, the model is asked again with the list of problems. If the second answer fails too, the safe default is used.
+5. **Busy models.** When no model can be reached at all (on the free tier all three are sometimes busy at the same moment), the copywriter waits 6 s (`busyRetryDelayMs`) and asks once more. If that fails too (or the key is wrong, or every free quota is used up), the safe default is used. Every failed try is listed in `problems`.
 
 ## Truth rules
 
