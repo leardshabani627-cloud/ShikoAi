@@ -17,3 +17,16 @@ export function progressPercent(job: JobView, nowMs: number): number {
   }
   return Math.max(2, Math.min(99, (seconds / TOTAL) * 100));
 }
+
+/** About how many seconds are left: the typical time of the steps to come; a step running long keeps 10% of its share. */
+export function secondsLeft(job: JobView, nowMs: number): number {
+  if (job.status === "done") return 0;
+  let seconds = 0;
+  for (const step of job.steps) {
+    if (step.state === "todo") seconds += TYPICAL_SECONDS[step.id];
+    if (step.state !== "doing") continue;
+    const elapsed = job.stepStartedAt ? Math.max(0, (nowMs - Date.parse(job.stepStartedAt)) / 1000) : 0;
+    seconds += Math.max(TYPICAL_SECONDS[step.id] * 0.1, TYPICAL_SECONDS[step.id] - elapsed);
+  }
+  return Math.round(seconds);
+}

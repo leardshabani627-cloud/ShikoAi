@@ -8,7 +8,7 @@ const LENGTHS = [15, 20, 30] as const;
  * The longest the video may be (the voice decides the exact length): a chip that opens a small dark menu
  * above it. A listbox for screen readers; arrows, Home/End, Enter and Escape work from the keyboard.
  */
-export function LengthPicker({ seconds, onChange }: { seconds: number; onChange: (seconds: number) => void }) {
+export function LengthPicker({ seconds, onChange, align = "right" }: { seconds: number; onChange: (seconds: number) => void; align?: "left" | "right" }) {
   const t = useMessages();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -50,7 +50,7 @@ export function LengthPicker({ seconds, onChange }: { seconds: number; onChange:
           aria-label={t.prompt.length}
           aria-activedescendant={`${id}-${active}`}
           onKeyDown={(event) => onListKey(event, active, setActive, choose, close)}
-          className="length-menu absolute bottom-full right-0 z-20 mb-2 w-64 rounded-2xl border border-white/10 bg-panel/95 p-1.5 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)] outline-none backdrop-blur-xl"
+          className={`length-menu absolute bottom-full z-20 mb-2 w-64 ${align === "left" ? "left-0 origin-bottom-left" : "right-0"} rounded-2xl border border-white/10 bg-panel/95 p-1.5 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)] outline-none backdrop-blur-xl`}
         >
           <LengthOptions listId={id} seconds={seconds} active={active} onHover={setActive} onPick={choose} />
         </ul>

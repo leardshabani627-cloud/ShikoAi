@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
     "@shikoai/scenes",
   ],
   turbopack: { root: repoRoot },
+  // No Next.js "N" badge in the corner while developing.
+  devIndicators: false,
+  // next/image may resize the front page's scene pictures and the scene stills the API serves.
+  images: { localPatterns: [{ pathname: "/features/**" }, { pathname: "/api/videos/**" }] },
 };
 
 export default nextConfig;

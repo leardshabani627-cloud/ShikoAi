@@ -32,6 +32,7 @@ export function toJobView(job: VideoJob, queuedAt = job.createdAt, queuePlace?: 
     prompt: job.request.prompt,
     title: job.script?.title,
     hook: job.script?.hook,
+    place: job.places?.places[0]?.about,
     error: job.error ? apiErrorOf(job.error) : undefined,
     video: job.video && {
       url: `${base}/file`,

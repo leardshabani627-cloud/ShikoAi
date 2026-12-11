@@ -1,7 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { usePlayWhileVisible } from "@/lib/use-play-while-visible";
+import { useRef, useState } from "react";
 import { SHOWCASE, showcaseFile, type ShowcaseVideo } from "@/lib/showcase";
 import { useMessages } from "@/lib/ui-language";
+import { SectionTitle } from "./section-title";
 import { ShowcasePlayer } from "./showcase-player";
 
 /** "Made with ShikoAi": three real videos that play silently while in view; a tap opens the full video with sound. */
@@ -10,11 +12,9 @@ export function Showcase({ onUse }: { onUse: (prompt: string) => void }) {
   const [open, setOpen] = useState<ShowcaseVideo>();
 
   return (
-    <section id="showcase" aria-labelledby="showcase-title" className="w-full max-w-4xl scroll-mt-6 pb-6 pt-20">
+    <section id="showcase" aria-labelledby="showcase-title" className="mx-auto w-full max-w-4xl scroll-mt-24 py-20 sm:py-28">
       <div className="text-center">
-        <h2 id="showcase-title" className="bg-[linear-gradient(180deg,#ffffff_30%,#9aa3bf)] bg-clip-text text-3xl font-semibold tracking-[-0.02em] text-transparent sm:text-4xl">
-          {t.showcase.title}
-        </h2>
+        <SectionTitle id="showcase-title">{t.showcase.title}</SectionTitle>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">{t.showcase.hint}</p>
       </div>
       <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
@@ -35,20 +35,6 @@ export function Showcase({ onUse }: { onUse: (prompt: string) => void }) {
       />
     </section>
   );
-}
-
-/** Plays a silent preview while at least half of it is on screen (never when the viewer asked for less motion). */
-function usePlayWhileVisible(ref: React.RefObject<HTMLVideoElement | null>) {
-  useEffect(() => {
-    const video = ref.current;
-    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const watcher = new IntersectionObserver(
-      ([entry]) => (entry?.isIntersecting ? video.play().catch(() => undefined) : video.pause()),
-      { threshold: 0.5 },
-    );
-    watcher.observe(video);
-    return () => watcher.disconnect();
-  }, [ref]);
 }
 
 function ShowcaseTile({ video, onOpen }: { video: ShowcaseVideo; onOpen: () => void }) {

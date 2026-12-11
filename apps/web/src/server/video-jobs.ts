@@ -45,10 +45,26 @@ export function startVideoJob(request: VideoRequest): string {
 /** The job's current view: live while this server runs it, else from its saved record. */
 export async function findVideoJob(jobId: string): Promise<JobView | undefined> {
   const live = registry.jobs.get(jobId);
-  if (live) return liveView(live);
+  if (live) return withStills(liveView(live));
 
   const saved = await videoMaker().findJob(jobId);
-  return saved && toJobView(saved);
+  return saved && withStills(toJobView(saved));
+}
+
+/** A still of the job by its place in the list: "<round>-<index>" as in the view's still links. */
+export async function findSceneStill(jobId: string, still: string): Promise<string | undefined> {
+  const index = /^\d+-(\d+)$/.exec(still)?.[1];
+  if (index === undefined) return undefined;
+  return (await videoMaker().sceneStills(jobId))[Number(index)];
+}
+
+/** The view with links to the scene stills made so far; the round is in the link, so a newer round is a new link. */
+async function withStills(view: JobView): Promise<JobView> {
+  if (view.status === "queued") return view;
+  const files = await videoMaker().sceneStills(view.id);
+  if (files.length === 0) return view;
+  const round = /stills-(\d+)/.exec(files[0] ?? "")?.[1] ?? "1";
+  return { ...view, stills: files.map((_file, index) => `/api/videos/${view.id}/stills/${round}-${index}`) };
 }
 
 /** The finished job's record, wherever it is, e.g. to serve its video file. */
