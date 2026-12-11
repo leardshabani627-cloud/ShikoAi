@@ -1,6 +1,8 @@
 "use client";
 import type { ReactNode, Ref } from "react";
-import { useMessages } from "@/lib/ui-language";
+import { useMessages, useUiLanguage } from "@/lib/ui-language";
+import { useSpeechInput } from "@/lib/use-speech-input";
+import { MicButton } from "./mic-button";
 import { Spinner } from "./ui";
 
 const MAX_LETTERS = 500;
@@ -16,21 +18,71 @@ interface PromptBoxProps {
   tools?: ReactNode;
 }
 
-/** The prompt box, a glass panel: Enter sends, Shift+Enter starts a new line; the round button sends too. */
+/** The prompt box, a glass panel: Enter sends, Shift+Enter starts a new line; the round button sends too. The mic speaks into it. */
 export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit, tools }: PromptBoxProps) {
   const t = useMessages();
   const ready = prompt.trim().length > 0;
+  const speech = useSpeechInput({ language: useUiLanguage(), text: prompt, max: MAX_LETTERS, onText: onChange });
+  const send = () => {
+    speech.stop();
+    onSubmit();
+  };
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        onSubmit();
+        send();
       }}
       className={`w-full rounded-3xl border bg-night/60 px-4 pb-3 pt-4 text-left shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl transition focus-within:border-white/25 sm:px-5 ${
         invalid ? "border-danger/70" : "border-white/15"
       }`}
     >
+      <PromptText
+        ref={ref}
+        prompt={prompt}
+        invalid={invalid}
+        onType={(text) => {
+          if (speech.listening) speech.stop();
+          onChange(text);
+        }}
+        onEnter={send}
+      />
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          {tools ?? (
+            <span className="text-xs tabular-nums text-muted/70">
+              {prompt.length}/{MAX_LETTERS}
+            </span>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {speech.supported && <MicButton listening={speech.listening} label={speech.listening ? t.prompt.stopSpeaking : t.prompt.speak} onPress={speech.listening ? speech.stop : speech.start} />}
+          <SendButton ready={ready} busy={busy} label={t.prompt.button} />
+        </div>
+      </div>
+      {speech.blocked && (
+        <p role="alert" className="mt-2 text-sm text-danger">
+          {t.prompt.micBlocked}
+        </p>
+      )}
+    </form>
+  );
+}
+
+interface PromptTextProps {
+  ref: Ref<HTMLTextAreaElement>;
+  prompt: string;
+  invalid: boolean;
+  onType: (text: string) => void;
+  onEnter: () => void;
+}
+
+/** The text area with its hidden label: Enter calls onEnter, Shift+Enter (or an open IME) types a new line. */
+function PromptText({ ref, prompt, invalid, onType, onEnter }: PromptTextProps) {
+  const t = useMessages();
+  return (
+    <>
       <label htmlFor="prompt" className="sr-only">
         {t.prompt.title}
       </label>
@@ -42,25 +94,15 @@ export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit, tool
         rows={2}
         placeholder={t.prompt.placeholder}
         aria-invalid={invalid}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => onType(event.target.value)}
         onKeyDown={(event) => {
           if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
           event.preventDefault();
-          onSubmit();
+          onEnter();
         }}
         className="block w-full resize-none bg-transparent text-base leading-relaxed text-ink outline-none placeholder:text-muted/80 sm:text-lg"
       />
-      <div className="mt-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          {tools ?? (
-            <span className="text-xs tabular-nums text-muted/70">
-              {prompt.length}/{MAX_LETTERS}
-            </span>
-          )}
-        </div>
-        <SendButton ready={ready} busy={busy} label={t.prompt.button} />
-      </div>
-    </form>
+    </>
   );
 }
 

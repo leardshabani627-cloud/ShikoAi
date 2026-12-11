@@ -14,6 +14,9 @@ export const EN: Messages = {
     lengthNote: (n) => (n <= 15 ? "Quick and punchy" : n <= 20 ? "A short story" : "The full story"),
     button: "Make the video",
     tooShort: "Write at least a few letters.",
+    speak: "Speak your idea",
+    stopSpeaking: "Stop listening",
+    micBlocked: "Microphone is blocked. Allow it in the browser to speak.",
     ideas: "Ideas to start from",
     cards: [
       { title: "Help me make a history video", prompt: "Kosovo's independence, 17 February 2008" },
@@ -61,6 +64,7 @@ export const EN: Messages = {
     intro: "In plain words, what happens to what you type.",
     sections: [
       { heading: "Your prompt", body: "It is sent to Google's Gemini AI to write the script and design the scenes. For prompts about real events, search words are also sent to Firecrawl to find facts and sources." },
+      { heading: "Speaking instead of typing", body: "When you press the microphone, your browser's own speech service hears the audio (in Chrome, Google's) and writes the words into the box. ShikoAi gets only that text, never the audio." },
       { heading: "The voice and the video", body: "They are made on the ShikoAi server. The voice is made there too and isn't sent to anyone." },
       { heading: "Your videos", body: "The finished video, its caption and its job file are kept on the server so you can watch and download them. The Your videos list lives only in this browser." },
       { heading: "No account, no ads", body: "ShikoAi has no sign-up, no ads and no tracking cookies. Your language choice is saved in this browser." },
