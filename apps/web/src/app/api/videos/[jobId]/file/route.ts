@@ -14,7 +14,7 @@ export async function GET(request: Request, context: RouteContext<"/api/videos/[
     const bytes = await readFile(job.video.path);
     const headers = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600" });
     if (new URL(request.url).searchParams.has("download")) {
-      headers.set("Content-Disposition", `attachment; filename="${downloadName(job.product?.name, job.request.platform)}"`);
+      headers.set("Content-Disposition", `attachment; filename="${downloadName(job.script?.title)}"`);
     }
     return rangeResponse(bytes, request.headers.get("range"), headers);
   } catch (error) {
@@ -41,9 +41,9 @@ function rangeResponse(bytes: Buffer, range: string | null, headers: Headers): R
   return new Response(new Uint8Array(bytes.subarray(start, end + 1)), { status: 206, headers });
 }
 
-/** e.g. "shikoai-lavazza-top-class-tiktok.mp4": plain ASCII, safe in a header. */
-function downloadName(productName: string | undefined, platform: string): string {
-  const slug = (productName ?? "video")
+/** e.g. "shikoai-the-battle-of-torvioll.mp4": plain ASCII, safe in a header. */
+function downloadName(title: string | undefined): string {
+  const slug = (title ?? "video")
     .normalize("NFKD")
     .replace(/[^\w\s-]/g, "")
     .trim()
@@ -51,5 +51,5 @@ function downloadName(productName: string | undefined, platform: string): string
     .replace(/[\s_-]+/g, "-")
     .slice(0, 40)
     .replace(/-+$/, "");
-  return `shikoai-${slug || "video"}-${platform}.mp4`;
+  return `shikoai-${slug || "video"}.mp4`;
 }

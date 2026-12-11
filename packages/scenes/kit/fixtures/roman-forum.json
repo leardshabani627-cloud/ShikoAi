@@ -1,0 +1,121 @@
+{
+  "about": "the Roman Forum in golden light",
+  "shots": [
+    {
+      "camera": "crane-down",
+      "target": "temple"
+    },
+    {
+      "camera": "close-up",
+      "target": "statue"
+    },
+    {
+      "camera": "truck-right",
+      "target": "columns"
+    },
+    {
+      "camera": "orbit",
+      "target": "arch"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "the Roman Forum in golden light",
+        "ground": {
+          "kind": "sand"
+        },
+        "sky": "gold",
+        "items": [
+          {
+            "kind": "part",
+            "name": "temple",
+            "x": 0,
+            "z": -30,
+            "id": "temple"
+          },
+          {
+            "kind": "part",
+            "name": "column",
+            "x": 0,
+            "z": 20,
+            "id": "columns",
+            "repeat": {
+              "pattern": "row",
+              "count": 8,
+              "spread": 70
+            }
+          },
+          {
+            "kind": "part",
+            "name": "arch",
+            "x": 0,
+            "z": 60,
+            "id": "arch"
+          },
+          {
+            "kind": "part",
+            "name": "statue",
+            "x": 25,
+            "z": 28,
+            "id": "statue"
+          },
+          {
+            "kind": "part",
+            "name": "monument",
+            "x": -25,
+            "z": 28
+          },
+          {
+            "kind": "part",
+            "name": "pyramid",
+            "x": 110,
+            "z": -120
+          },
+          {
+            "kind": "part",
+            "name": "tree-pine",
+            "x": -95,
+            "z": -40,
+            "repeat": {
+              "pattern": "scatter",
+              "count": 25,
+              "spread": 110
+            }
+          },
+          {
+            "kind": "part",
+            "name": "palm",
+            "x": 70,
+            "z": 60,
+            "rotate": 90,
+            "repeat": {
+              "pattern": "row",
+              "count": 6,
+              "spread": 60
+            }
+          },
+          {
+            "kind": "part",
+            "name": "mountains",
+            "x": 0,
+            "z": 0,
+            "color": "#8a8a7a"
+          },
+          {
+            "kind": "part",
+            "name": "rider",
+            "x": -8,
+            "z": 45,
+            "motion": {
+              "type": "drive",
+              "toZ": -10,
+              "speed": 0.6
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

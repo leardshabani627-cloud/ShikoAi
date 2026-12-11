@@ -1,169 +1,163 @@
 import {
-  MakeVideoRequestSchema,
-  sceneDataFrom,
-  type Copywriter,
-  type MakeVideoRequest,
-  type Product,
-  type ProductImageDownloader,
-  type ProductReader,
-  type ProductReadResult,
+  InvalidReplyError,
+  manifestWithPlaces,
+  VideoRequestSchema,
+  VoiceTooLongError,
+  type CompositionBuilder,
+  type Director,
+  type Researcher,
+  type ScenePlan,
+  type Script,
+  type ScoreMaker,
+  type ShotList,
   type VideoJob,
   type VideoJobError,
-  type VideoJobEvent,
-  type VideoJobStep,
   type VideoJobStore,
   type VideoRenderer,
+  type VideoRequest,
+  type VoiceMaker,
+  type VoiceTrack,
 } from "@shikoai/core";
 import { randomUUID } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { z } from "zod";
+import { captionText } from "./caption-text";
+import { runCheckLoop } from "./check-loop";
+import { currentStep, failJob, finishJob, jobErrorOf, startJob, type JobListener, type JobRun } from "./job-run";
+import { fallbackShots } from "./shot-fixes";
 
 /** Everything makeVideo needs, as ports from core. The composition root passes the real adapters. */
 export interface VideoMakerPorts {
-  reader: ProductReader;
-  copywriter: Copywriter;
-  images: ProductImageDownloader;
+  director: Director;
+  researcher: Researcher;
+  voice: VoiceMaker;
+  score: ScoreMaker;
+  scenes: CompositionBuilder;
   renderer: VideoRenderer;
   jobs: VideoJobStore;
-  /** Where `<jobId>.mp4`, `<jobId>.json` and the downloaded product image go. */
+  /** `<jobId>.mp4`, `<jobId>.json`, `<jobId>-caption.txt`, and a `<jobId>/` work folder go here. */
   outputDir: string;
   newJobId?: () => string;
   now?: () => Date;
 }
 
 export interface MakeVideoOptions {
-  /** Called for every progress event: scraping, writing, rendering, then done or failed. */
-  onEvent?: (event: VideoJobEvent) => void;
-  /** A UUID chosen by the caller, e.g. so a web page can follow the job before it ends. */
+  /** Each step as it starts, with the job record so far (its script once written). */
+  onEvent?: JobListener;
+  /** A UUID chosen by the caller, so a web page can follow the job before it ends. */
   jobId?: string;
 }
 
-/** The outcome, with the full job record either way. Expected failures never throw. */
 export type MadeVideo =
-  | { ok: true; job: VideoJob; videoPath: string; jobPath: string }
+  | { ok: true; job: VideoJob; videoPath: string; captionPath: string; jobPath: string }
   | { ok: false; job: VideoJob; jobPath: string; error: VideoJobError };
 
 export interface VideoMaker {
-  /** Reads one product page, e.g. so the user can check and edit it before making the video. Never throws. */
-  readProduct(url: string): Promise<ProductReadResult>;
-  /** Throws only for an invalid request or job id (or when the job record can't be saved). */
-  makeVideo(request: MakeVideoRequest, options?: MakeVideoOptions): Promise<MadeVideo>;
-  /** The saved record of a finished (done or failed) job, or undefined. */
+  /** Throws only for an invalid request or job id; every other failure ends as a failed job. */
+  makeVideo(request: VideoRequest, options?: MakeVideoOptions): Promise<MadeVideo>;
   findJob(jobId: string): Promise<VideoJob | undefined>;
 }
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-type EventBody = DistributiveOmit<VideoJobEvent, "jobId" | "at">;
+/** The voice ends with a 1.2 s tail; the end card needs a little more. */
+const END_PAD = 0.6;
+const videoSeconds = (voice: VoiceTrack, max: number) => Math.round(Math.min(max, Math.max(10, voice.durationSeconds + END_PAD)) * 1000) / 1000;
 
-interface JobRun {
-  job: VideoJob;
-  emit(body: EventBody): void;
-  now(): string;
-}
-
-/** A product image is tried in the order the scraper ranked them, up to this many. */
-const IMAGE_TRIES = 3;
-
-/**
- * Turns a product link into a video: scrape (unless the request brings the edited product) → write
- * copy → (the AI's style unless the user chose one) → download the image → render.
- * Only orchestrates; every step is a port.
- */
+/** A prompt to a finished video: research → script → voice → places → shots → build → still check → render. */
 export function createVideoMaker(ports: VideoMakerPorts): VideoMaker {
   return {
-    readProduct: (url) => ports.reader.read(url),
     findJob: (jobId) => ports.jobs.load(jobId),
     async makeVideo(input, options = {}) {
-      const request = MakeVideoRequestSchema.parse(input);
-      const jobId = options.jobId === undefined ? undefined : z.uuid().parse(options.jobId);
-      const run = startJob(request, { ...ports, newJobId: jobId ? () => jobId : ports.newJobId }, options.onEvent);
+      const request = VideoRequestSchema.parse(input);
+      const id = options.jobId === undefined ? (ports.newJobId?.() ?? randomUUID()) : z.uuid().parse(options.jobId);
+      const run = startJob(id, request, ports.now ?? (() => new Date()), options.onEvent);
       try {
         return await runSteps(run, ports);
       } catch (error) {
-        if (run.job.status === "done" || run.job.status === "failed") throw error;
-        return failJob(run, ports, { step: currentStep(run.job), message: messageOf(error) });
+        const failure = jobErrorOf(error, currentStep(run.job));
+        return { ok: false, job: run.job, jobPath: await failJob(run, ports.jobs, failure), error: failure };
       }
     },
   };
 }
 
-function startJob(request: MakeVideoRequest, ports: VideoMakerPorts, onEvent: MakeVideoOptions["onEvent"]): JobRun {
-  const now = () => (ports.now?.() ?? new Date()).toISOString();
-  const id = ports.newJobId?.() ?? randomUUID();
-  const job: VideoJob = { id, status: "queued", createdAt: now(), request, events: [] };
+async function speak(run: JobRun, ports: VideoMakerPorts, script: Script, dir: string): Promise<{ script: Script; voice: VoiceTrack }> {
+  const { seconds } = run.job.request;
+  try {
+    return { script, voice: await ports.voice.speak(script.lines, { maxSeconds: seconds - END_PAD, dir }) };
+  } catch (error) {
+    if (!(error instanceof VoiceTooLongError)) throw error;
+    run.emit({ type: "voicing", note: "Too long; shortening the script" });
+    const shorter = await ports.director.shorten(script, seconds);
+    return { script: shorter, voice: await ports.voice.speak(shorter.lines, { maxSeconds: seconds - END_PAD, dir }) };
+  }
+}
 
-  const emit = (body: EventBody) => {
-    const event: VideoJobEvent = { ...body, jobId: id, at: now() };
-    if (event.type !== "done" && event.type !== "failed") job.status = event.type;
-    job.events.push(event);
-    onEvent?.(event);
-  };
-  return { job, emit, now };
+/** The places of this video. A design that can't be used leaves the ready sets; a quota error ends the job. */
+async function design(run: JobRun, ports: VideoMakerPorts, script: Script): Promise<ScenePlan | undefined> {
+  const research = run.job.research ?? { kind: "fiction" as const, facts: [], sources: [] };
+  try {
+    return await ports.director.design(script, research, ports.scenes.manifest());
+  } catch (error) {
+    if (!(error instanceof InvalidReplyError)) throw error;
+    run.emit({ type: "designing", note: "Using the ready sets" });
+    return undefined;
+  }
+}
+
+async function direct(run: JobRun, ports: VideoMakerPorts, script: Script, voice: VoiceTrack, places?: ScenePlan): Promise<ShotList> {
+  const manifest = manifestWithPlaces(ports.scenes.manifest(), places);
+  try {
+    return await ports.director.direct(script, voice, manifest);
+  } catch (error) {
+    if (!(error instanceof InvalidReplyError)) throw error;
+    run.emit({ type: "directing", note: "Using the safe shot list" });
+    return fallbackShots(script, manifest);
+  }
 }
 
 async function runSteps(run: JobRun, ports: VideoMakerPorts): Promise<MadeVideo> {
   const { job, emit } = run;
-  const { url, lang, platform } = job.request;
+  const dir = path.join(ports.outputDir, job.id);
+  await mkdir(dir, { recursive: true });
 
-  let product = job.request.product;
-  if (!product) {
-    emit({ type: "scraping", url });
-    const read = await ports.reader.read(url);
-    if (!read.ok) return failJob(run, ports, { step: "scraping", code: read.error.code, message: read.error.message });
-    product = read.product;
-  }
-  job.product = product;
+  emit({ type: "researching" });
+  const kind = await ports.director.classify(job.request.prompt);
+  job.research = await ports.researcher.research(job.request.prompt, kind);
 
-  emit({ type: "writing", productName: product.name, lang });
-  const copy = (job.copy = await ports.copywriter.write({ product, language: lang }));
+  emit({ type: "writing", note: `${job.research.facts.length} facts` });
+  job.script = await ports.director.write(job.request, job.research);
 
-  const styleId = (job.styleId = job.request.styleId ?? copy.copy.styleId);
-  const styleChosenBy = (job.styleChosenBy = job.request.styleId ? "user" : "ai");
-  emit({ type: "rendering", styleId, styleChosenBy, platform });
+  emit({ type: "voicing" });
+  const spoken = await speak(run, ports, job.script, dir);
+  const script = (job.script = spoken.script);
+  const voice = spoken.voice;
+  const seconds = videoSeconds(voice, job.request.seconds);
 
-  const imagePath = (job.imagePath = await downloadProductImage(ports, product, job.id));
-  const scene = (job.scene = sceneDataFrom(product, copy.copy, pathToFileURL(imagePath).href));
+  emit({ type: "designing" });
+  const designed = (job.places = await design(run, ports, script));
+
+  emit({ type: "directing" });
+  const directed = await direct(run, ports, script, voice, designed);
+
+  emit({ type: "building" });
+  const build = (shots: ShotList, places?: ScenePlan, hits: Record<string, number[]> = {}) =>
+    ports.scenes.build({ script, voice, shots, hits, seconds, ...(places ? { places } : {}) }, path.join(dir, "scene"));
+  await build(directed, designed);
+
+  emit({ type: "checking" });
+  const checkInput = { shots: directed, places: designed, script, words: voice.words, seconds, manifest: ports.scenes.manifest(), build, dir };
+  const checked = await runCheckLoop({ ...checkInput, renderer: ports.renderer, director: ports.director });
+  [job.shots, job.fixes, job.places] = [checked.shots, checked.fixes, checked.places];
+
+  emit({ type: "rendering" });
+  const score = await ports.score.compose({ shots: checked.shots, voice, mood: script.mood, seconds, dir });
+  const sceneDir = await build(checked.shots, checked.places, score.hits);
   const outPath = path.join(ports.outputDir, `${job.id}.mp4`);
-  job.video = await ports.renderer.render({ styleId, platform, scene, outPath });
+  job.video = await ports.renderer.render({ sceneDir, voicePath: voice.wavPath, musicPath: score.musicPath, sfxPath: score.sfxPath, seconds, outPath });
 
-  return finishJob(run, ports, job.video.path);
-}
-
-/** The first of the product's best images that downloads; the reasons when none does. */
-async function downloadProductImage(ports: VideoMakerPorts, product: Product, jobId: string): Promise<string> {
-  const problems: string[] = [];
-  for (const imageUrl of product.images.slice(0, IMAGE_TRIES)) {
-    try {
-      return await ports.images.download(imageUrl, { dir: ports.outputDir, baseName: `${jobId}-product` });
-    } catch (error) {
-      problems.push(messageOf(error));
-    }
-  }
-  throw new Error(`No product image could be downloaded: ${problems.join("; ")}`);
-}
-
-async function finishJob(run: JobRun, ports: VideoMakerPorts, videoPath: string): Promise<MadeVideo> {
-  run.job.status = "done";
-  run.job.finishedAt = run.now();
-  run.emit({ type: "done", videoPath });
-  const jobPath = await ports.jobs.save(run.job);
-  return { ok: true, job: run.job, videoPath, jobPath };
-}
-
-async function failJob(run: JobRun, ports: VideoMakerPorts, error: VideoJobError): Promise<MadeVideo> {
-  run.job.status = "failed";
-  run.job.error = error;
-  run.job.finishedAt = run.now();
-  run.emit({ type: "failed", error });
-  const jobPath = await ports.jobs.save(run.job);
-  return { ok: false, job: run.job, jobPath, error };
-}
-
-function currentStep(job: VideoJob): VideoJobStep {
-  return job.status === "writing" || job.status === "rendering" ? job.status : "scraping";
-}
-
-function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  const captionPath = (job.captionPath = path.join(ports.outputDir, `${job.id}-caption.txt`));
+  await writeFile(captionPath, captionText(script), "utf8");
+  const jobPath = await finishJob(run, ports.jobs, job.video.path);
+  return { ok: true, job, videoPath: job.video.path, captionPath, jobPath };
 }

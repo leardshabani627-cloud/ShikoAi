@@ -8,8 +8,8 @@ const job = {
   id: "5b6f2c1e-8a3d-4f7b-9c2e-1d4a6b8c0e2f",
   status: "failed" as const,
   createdAt: "2026-11-24T10:00:00.000Z",
-  request: { url: "https://shop.example.com/p/1", platform: "tiktok" as const, lang: "sq" as const },
-  error: { step: "scraping" as const, code: "BLOCKED", message: "The shop refused" },
+  request: { prompt: "The Battle of Torvioll", seconds: 30 },
+  error: { step: "writing" as const, code: "QUOTA" as const, message: "Free daily limit reached, try again tomorrow" },
   events: [],
 };
 

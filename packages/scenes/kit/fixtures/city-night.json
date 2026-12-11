@@ -1,0 +1,174 @@
+{
+  "about": "a modern city at night with a river and a bridge",
+  "shots": [
+    {
+      "camera": "establishing",
+      "target": "center"
+    },
+    {
+      "camera": "fly-over",
+      "target": "road"
+    },
+    {
+      "camera": "follow",
+      "target": "car"
+    },
+    {
+      "camera": "truck-left",
+      "target": "towers"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "a modern city at night with a river and a bridge",
+        "ground": {
+          "kind": "asphalt"
+        },
+        "sky": "night",
+        "items": [
+          {
+            "kind": "part",
+            "name": "road",
+            "x": 0,
+            "z": 0,
+            "id": "road"
+          },
+          {
+            "kind": "part",
+            "name": "building",
+            "x": -60,
+            "z": -30,
+            "repeat": {
+              "pattern": "grid",
+              "count": 36,
+              "spread": 90
+            }
+          },
+          {
+            "kind": "part",
+            "name": "building",
+            "x": 50,
+            "z": -30,
+            "repeat": {
+              "pattern": "grid",
+              "count": 25,
+              "spread": 60
+            }
+          },
+          {
+            "kind": "part",
+            "name": "skyscraper",
+            "x": 0,
+            "z": -115,
+            "id": "towers",
+            "repeat": {
+              "pattern": "row",
+              "count": 5,
+              "spread": 100
+            }
+          },
+          {
+            "kind": "part",
+            "name": "tower",
+            "x": 40,
+            "z": 45,
+            "id": "tv-tower"
+          },
+          {
+            "kind": "part",
+            "name": "car",
+            "x": -3,
+            "z": 70,
+            "id": "car",
+            "motion": {
+              "type": "drive",
+              "toZ": -70,
+              "speed": 1.5
+            }
+          },
+          {
+            "kind": "part",
+            "name": "car",
+            "x": 3,
+            "z": -60,
+            "color": "#2a6ad8",
+            "motion": {
+              "type": "drive",
+              "toZ": 70,
+              "speed": 1.2
+            }
+          },
+          {
+            "kind": "part",
+            "name": "bus",
+            "x": 3,
+            "z": 10,
+            "motion": {
+              "type": "drive",
+              "toZ": 80,
+              "speed": 0.8
+            }
+          },
+          {
+            "kind": "part",
+            "name": "tram",
+            "x": -3,
+            "z": -20,
+            "motion": {
+              "type": "drive",
+              "toZ": -90,
+              "speed": 0.6
+            }
+          },
+          {
+            "kind": "part",
+            "name": "lamp-post",
+            "x": 7,
+            "z": 0,
+            "rotate": 90,
+            "repeat": {
+              "pattern": "row",
+              "count": 10,
+              "spread": 140
+            }
+          },
+          {
+            "kind": "part",
+            "name": "sign",
+            "x": 10,
+            "z": 50,
+            "rotate": -20,
+            "text": "PRISHTINA"
+          },
+          {
+            "kind": "part",
+            "name": "river",
+            "x": 115,
+            "z": 0
+          },
+          {
+            "kind": "part",
+            "name": "bridge",
+            "x": 115,
+            "z": 30,
+            "id": "bridge"
+          },
+          {
+            "kind": "part",
+            "name": "ship",
+            "x": 102,
+            "z": -60
+          },
+          {
+            "kind": "part",
+            "name": "boat",
+            "x": 126,
+            "z": 90
+          }
+        ]
+      }
+    ]
+  }
+}

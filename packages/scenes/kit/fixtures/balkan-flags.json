@@ -1,0 +1,114 @@
+{
+  "about": "the flags of Albania and Kosovo on green hills",
+  "shots": [
+    {
+      "camera": "establishing",
+      "target": "center"
+    },
+    {
+      "camera": "low-angle",
+      "target": "albania"
+    },
+    {
+      "camera": "crane-up",
+      "target": "kosovo"
+    },
+    {
+      "camera": "close-up",
+      "target": "newborn"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "the flags of Albania and Kosovo on green hills",
+        "ground": {
+          "kind": "grass",
+          "hills": 0.6
+        },
+        "sky": "day",
+        "items": [
+          {
+            "kind": "part",
+            "name": "flag-albania",
+            "x": -6,
+            "z": 0,
+            "id": "albania"
+          },
+          {
+            "kind": "part",
+            "name": "flag-kosovo",
+            "x": 6,
+            "z": 0,
+            "id": "kosovo"
+          },
+          {
+            "kind": "part",
+            "name": "monument",
+            "x": 0,
+            "z": 30,
+            "id": "newborn",
+            "text": "NEWBORN",
+            "color": "#f2c12e"
+          },
+          {
+            "kind": "part",
+            "name": "castle",
+            "x": -60,
+            "z": -60,
+            "id": "castle"
+          },
+          {
+            "kind": "part",
+            "name": "house",
+            "x": 60,
+            "z": -40,
+            "repeat": {
+              "pattern": "scatter",
+              "count": 20,
+              "spread": 80
+            }
+          },
+          {
+            "kind": "part",
+            "name": "tree-leafy",
+            "x": 0,
+            "z": -100,
+            "repeat": {
+              "pattern": "scatter",
+              "count": 40,
+              "spread": 140
+            }
+          },
+          {
+            "kind": "part",
+            "name": "tent",
+            "x": -30,
+            "z": 40
+          },
+          {
+            "kind": "part",
+            "name": "fire",
+            "x": -24,
+            "z": 44
+          },
+          {
+            "kind": "part",
+            "name": "plane",
+            "x": -140,
+            "z": -60,
+            "id": "plane",
+            "y": 70,
+            "motion": {
+              "type": "drive",
+              "toX": 140,
+              "toZ": -60,
+              "speed": 3
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

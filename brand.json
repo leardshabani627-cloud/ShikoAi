@@ -1,0 +1,71 @@
+{
+  "$schema": "motionforge/brand@1",
+  "name": "ShikoAi",
+  "note": "Drafted from the web app's design tokens (apps/web/src/app/globals.css, layout.tsx, icon.svg) on 2026-11-25. The owner checks it before a video uses it.",
+  "kind": "product",
+  "colors": {
+    "bg": { "hex": "#131215", "name": "Ink", "use": "dark ground for ShikoAi's own videos and the end mark on dark scenes", "source": "globals.css --color-ink" },
+    "ink": { "hex": "#F6F5F1", "name": "Paper", "use": "text on the dark ground", "source": "globals.css --color-paper" },
+    "accent": { "hex": "#FF5A36", "name": "Coral", "use": "the logo square, the 'Ai' of the wordmark and the one action on screen; never decoration", "source": "globals.css --color-accent" },
+    "muted": { "hex": "#6B6871", "name": "Slate", "use": "secondary text on the light ground", "source": "globals.css --color-muted" },
+    "line": { "hex": "#E6E3DC", "name": "Sand line", "use": "card borders on the light ground", "source": "globals.css --color-line" },
+    "surface": { "hex": "#FFFFFF", "name": "White", "use": "cards on the light ground", "source": "the app's section cards (bg-white)" },
+    "accent_2": { "hex": "#1F9D6B", "name": "Green", "use": "done / success ticks only", "source": "globals.css --color-ok" },
+    "bg_light": { "hex": "#F6F5F1", "name": "Paper", "use": "light ground, as in the app", "source": "globals.css --color-paper" },
+    "ink_on_light": { "hex": "#131215", "name": "Ink", "use": "text on the light ground", "source": "globals.css --color-ink" }
+  },
+  "gradients": [],
+  "ground": {
+    "dark": "flat Ink with a soft top light and 3% static grain",
+    "light": "flat Paper, as the app's page",
+    "never": ["gradients on the logo", "purple gradient backgrounds", "grid or graph-paper patterns"]
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter", "weights": [700], "license": "OFL-1.1", "subsets": ["latin", "latin-ext"], "files": [],
+      "fallback": "ui-sans-serif, system-ui, sans-serif",
+      "usage": "the wordmark and ShikoAi's own headlines; bold, tight tracking (-0.02em), sentence case"
+    },
+    "body": {
+      "family": "Inter", "weights": [400, 600], "license": "OFL-1.1", "subsets": ["latin", "latin-ext"], "files": [],
+      "fallback": "ui-sans-serif, system-ui, sans-serif",
+      "usage": "labels and short lines in ShikoAi's own videos"
+    }
+  },
+  "logo": {
+    "primary_on_dark": "brand/shikoai/logo/logo-on-dark.svg",
+    "primary_on_light": "brand/shikoai/logo/logo-on-light.svg",
+    "icon": "brand/shikoai/logo/icon.svg",
+    "min_width_px": 160,
+    "clearspace": "half the icon's height on every side"
+  },
+  "outro": {
+    "duration_s": 2.0,
+    "layout": "in a product promo for a shop: a small end mark (icon + wordmark, 160-220 px wide) centred at the bottom of the last card, y 1560-1620, under the shop's own call to action",
+    "handle": null,
+    "site": null,
+    "cta": { "en": "Made with ShikoAi", "sq": "Bërë me ShikoAi" },
+    "icons": []
+  },
+  "voice": {
+    "register": "informal: you / ti",
+    "tone": ["friendly", "plain", "confident", "no hype"],
+    "audience": "online shops and sellers in Albania, Kosovo and abroad who want promo videos for their products",
+    "goal": "show that a product link becomes a ready promo video in minutes",
+    "cta": "paste a product link and get a video",
+    "words_prefer": ["link", "video", "minutes", "ready", "your product"],
+    "words_avoid": ["revolutionary", "magic", "game-changer", "guaranteed", "viral", "number one"]
+  },
+  "do": [
+    "In a promo for a shop's product, the shop's product and the video's style lead; ShikoAi appears only as the small end mark.",
+    "The icon is always the coral rounded square with a white play triangle.",
+    "The wordmark is 'Shiko' in ink (or paper on dark) and 'Ai' in coral, one word, no space.",
+    "Coral marks one thing per frame: the logo or the action."
+  ],
+  "dont": [
+    "Never recolour the icon or put the coral square on a coral or red ground.",
+    "No gradients, outlines or shadows on the logo.",
+    "Never present ShikoAi as the maker or seller of the product in the video.",
+    "No watermark in the platform's bottom-right button area."
+  ]
+}

@@ -279,7 +279,36 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/copywriter:
+  packages/audio:
+    dependencies:
+      '@shikoai/core':
+        specifier: workspace:*
+        version: link:../core
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.5
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/core:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/director:
     dependencies:
       '@google/genai':
         specifier: 'catalog:'
@@ -298,36 +327,32 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/core:
-    dependencies:
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
-    devDependencies:
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
   packages/pipeline:
     dependencies:
       '@google/genai':
         specifier: 'catalog:'
         version: 3.6.1
-      '@shikoai/copywriter':
+      '@mendable/firecrawl-js':
+        specifier: 'catalog:'
+        version: 4.54.0(debug@4.4.3)
+      '@shikoai/audio':
         specifier: workspace:*
-        version: link:../copywriter
+        version: link:../audio
       '@shikoai/core':
         specifier: workspace:*
         version: link:../core
+      '@shikoai/director':
+        specifier: workspace:*
+        version: link:../director
       '@shikoai/renderer':
         specifier: workspace:*
         version: link:../renderer
+      '@shikoai/research':
+        specifier: workspace:*
+        version: link:../research
       '@shikoai/scenes':
         specifier: workspace:*
         version: link:../scenes
-      '@shikoai/scraper':
-        specifier: workspace:*
-        version: link:../scraper
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -361,11 +386,17 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/scenes:
+  packages/research:
     dependencies:
+      '@mendable/firecrawl-js':
+        specifier: 'catalog:'
+        version: 4.54.0(debug@4.4.3)
       '@shikoai/core':
         specifier: workspace:*
         version: link:../core
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -374,11 +405,8 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/scraper:
+  packages/scenes:
     dependencies:
-      '@mendable/firecrawl-js':
-        specifier: 'catalog:'
-        version: 4.54.0(debug@4.4.3)
       '@shikoai/core':
         specifier: workspace:*
         version: link:../core
