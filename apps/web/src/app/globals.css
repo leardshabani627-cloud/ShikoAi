@@ -84,8 +84,17 @@ html {
   }
 }
 
+.mic-pulse {
+  animation: mic-pulse 1.6s ease-out infinite;
+}
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(255 107 107 / 0.55); }
+  100% { box-shadow: 0 0 0 12px rgb(255 107 107 / 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .progress-fill {
+  .progress-fill,
+  .mic-pulse {
     animation: none;
   }
 }

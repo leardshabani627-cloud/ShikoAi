@@ -37,6 +37,10 @@ export interface Messages {
     lengthNote: (n: number) => string;
     button: string;
     tooShort: string;
+    /** The mic button, before and while listening, and the line when the microphone is refused. */
+    speak: string;
+    stopSpeaking: string;
+    micBlocked: string;
     ideas: string;
     cards: readonly [IdeaCard, IdeaCard, IdeaCard];
   };

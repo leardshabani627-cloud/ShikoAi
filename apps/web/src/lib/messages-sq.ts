@@ -14,6 +14,9 @@ export const SQ: Messages = {
     lengthNote: (n) => (n <= 15 ? "E shkurtër dhe e shpejtë" : n <= 20 ? "Një histori e shkurtër" : "E gjithë historia"),
     button: "Bëje videon",
     tooShort: "Shkruaj të paktën disa shkronja.",
+    speak: "Thuaje idenë me zë",
+    stopSpeaking: "Ndalo dëgjimin",
+    micBlocked: "Mikrofoni është i bllokuar. Lejoje te shfletuesi për të folur.",
     ideas: "Ide për të filluar",
     cards: [
       { title: "Më ndihmo me një video historike", prompt: "Kosovo's independence, 17 February 2008" },
@@ -61,6 +64,7 @@ export const SQ: Messages = {
     intro: "Me fjalë të thjeshta, çfarë ndodh me atë që shkruan.",
     sections: [
       { heading: "Prompti yt", body: "Dërgohet te Gemini i Google-it për të shkruar tekstin dhe për të dizajnuar skenat. Për prompte për ngjarje të vërteta, disa fjalë kërkimi dërgohen edhe te Firecrawl për të gjetur fakte dhe burime." },
+      { heading: "Të folurit në vend të shkrimit", body: "Kur shtyp mikrofonin, shërbimi i të folurit i vetë shfletuesit e dëgjon zërin (në Chrome, ai i Google-it) dhe i shkruan fjalët në kuti. ShikoAi merr vetëm atë tekst, kurrë zërin." },
       { heading: "Zëri dhe videoja", body: "Bëhen në serverin e ShikoAi. Edhe zëri bëhet aty dhe nuk i dërgohet askujt." },
       { heading: "Videot e tua", body: "Videoja e gatshme, përshkrimi dhe skedari i punës ruhen në server që t'i shikosh dhe t'i shkarkosh. Lista Videot e tua ruhet vetëm në këtë shfletues." },
       { heading: "Pa llogari, pa reklama", body: "ShikoAi nuk ka regjistrim, reklama apo cookie gjurmuese. Gjuha që zgjedh ruhet në këtë shfletues." },
