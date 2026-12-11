@@ -109,36 +109,52 @@ async function redesignPlaces(input: CheckLoopInput, places: ScenePlan, round: R
   return { places: plan, shots: retargeted };
 }
 
+/** Stills and a review for some of the shots; the findings come back with the shots' places in the whole video. */
+async function checkShots(input: CheckLoopInput, manifest: KitManifest, sceneDir: string, shots: ShotList, indexes: readonly number[], round: number) {
+  const allTimes = stillTimes(shots, input.words, input.seconds);
+  const times = indexes.map((i) => allTimes[i] ?? 0);
+  const some = { shots: indexes.map((i) => shots.shots[i]).filter((shot): shot is Shot => shot !== undefined) };
+  const stills = await input.renderer.stills(sceneDir, times, path.join(input.dir, `stills-${round}`));
+  const review = await reviewOrNothing(input, manifest, stills.sheetPaths, some, times);
+  return {
+    bad: stills.bad.map((i) => indexes[i] ?? -1),
+    review: { ...review, shots: review.shots.map((verdict) => ({ ...verdict, index: indexes[verdict.index] ?? -1 })) },
+  };
+}
+
+/** The shots a round changed: a new camera or set, or a place that was designed again. */
+function changedShots(before: readonly Shot[], after: readonly Shot[], rebuilt: ReadonlySet<string>): number[] {
+  return after.flatMap((shot, i) => (shot !== before[i] || rebuilt.has(shot.set) || rebuilt.has(before[i]?.set ?? "") ? [i] : []));
+}
+
 /**
  * The still check: build, take one still per shot, and fix what is wrong. A near-black, flat or blown-out
  * still gets its set's safe camera (then the kit's fallback shot); other problems the reviewer names get
  * the camera or set it asks for, and a built place it rejects is designed again once (then its shots go to
- * the title void). Repeats until nothing changes or `rounds` (default 2) are used. A review that fails
- * counts as "all fine"; the brightness check still applies.
+ * the title void). The next round checks only the shots that changed, until nothing changes or `rounds`
+ * (default 2) are used. A review that fails counts as "all fine"; the brightness check still applies.
  */
 export async function runCheckLoop(input: CheckLoopInput): Promise<CheckLoopResult> {
   const rounds = input.rounds ?? 2;
   let shots = input.shots;
   let places = input.places;
+  let indexes = shots.shots.map((_, i) => i);
   const fixes: string[] = [];
   const redesigned = new Set<string>();
 
-  for (let index = 1; index <= rounds; index += 1) {
+  for (let index = 1; index <= rounds && indexes.length > 0; index += 1) {
     const manifest = manifestWithPlaces(input.manifest, places);
     const sceneDir = await input.build(shots, places);
-    const times = stillTimes(shots, input.words, input.seconds);
-    const stills = await input.renderer.stills(sceneDir, times, path.join(input.dir, `stills-${index}`));
-    const review = await reviewOrNothing(input, manifest, stills.sheetPaths, shots, times);
-    const round: Round = { manifest, bad: stills.bad, review, redesigned, rebuild: new Map(), fixes };
+    const found = await checkShots(input, manifest, sceneDir, shots, indexes, index);
+    const round: Round = { manifest, ...found, redesigned, rebuild: new Map(), fixes };
 
     let next = shots.shots.map((shot, i) => fixShot(shot, i, round));
     if (places && round.rebuild.size > 0) {
       ({ places, shots: next } = await redesignPlaces(input, places, round, next));
       for (const id of round.rebuild.keys()) redesigned.add(id);
     }
-    const changed = round.rebuild.size > 0 || next.some((shot, i) => shot !== shots.shots[i]);
+    indexes = changedShots(shots.shots, next, new Set(round.rebuild.keys()));
     shots = { shots: next };
-    if (!changed) break;
   }
   return { shots, places, fixes };
 }

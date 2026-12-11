@@ -97,16 +97,38 @@ async function speak(run: JobRun, ports: VideoMakerPorts, script: Script, dir: s
   }
 }
 
-/** The places of this video. A design that can't be used leaves the ready sets; a quota error ends the job. */
+/** The places of this video, or undefined when the design can't be used (the ready sets). Other errors (quota) throw. */
 async function design(run: JobRun, ports: VideoMakerPorts, script: Script): Promise<ScenePlan | undefined> {
   const research = run.job.research ?? { kind: "fiction" as const, facts: [], sources: [] };
   try {
     return await ports.director.design(script, research, ports.scenes.manifest());
   } catch (error) {
     if (!(error instanceof InvalidReplyError)) throw error;
-    run.emit({ type: "designing", note: "Using the ready sets" });
     return undefined;
   }
+}
+
+type Settled<T> = { ok: true; value: T } | { ok: false; error: unknown };
+const settle = <T>(promise: Promise<T>): Promise<Settled<T>> =>
+  promise.then(
+    (value) => ({ ok: true as const, value }),
+    (error: unknown) => ({ ok: false as const, error }),
+  );
+
+/**
+ * The voice and the places at the same time: both need only the script. The design's own failure is
+ * reported once the voice is done, under "designing". A script the voice step shortened is designed again.
+ */
+async function voiceAndPlaces(run: JobRun, ports: VideoMakerPorts, written: Script, dir: string) {
+  run.emit({ type: "voicing" });
+  const early = settle(design(run, ports, written));
+  const spoken = await speak(run, ports, written, dir);
+
+  run.emit({ type: "designing" });
+  const designed = spoken.script === written ? await early : await settle(design(run, ports, spoken.script));
+  if (!designed.ok) throw designed.error;
+  if (!designed.value) run.emit({ type: "designing", note: "Using the ready sets" });
+  return { ...spoken, places: designed.value };
 }
 
 async function direct(run: JobRun, ports: VideoMakerPorts, script: Script, voice: VoiceTrack, places?: ScenePlan): Promise<ShotList> {
@@ -132,14 +154,11 @@ async function runSteps(run: JobRun, ports: VideoMakerPorts): Promise<MadeVideo>
   emit({ type: "writing", note: `${job.research.facts.length} facts` });
   job.script = await ports.director.write(job.request, job.research);
 
-  emit({ type: "voicing" });
-  const spoken = await speak(run, ports, job.script, dir);
+  const spoken = await voiceAndPlaces(run, ports, job.script, dir);
   const script = (job.script = spoken.script);
   const voice = spoken.voice;
   const seconds = videoSeconds(voice, job.request.seconds);
-
-  emit({ type: "designing" });
-  const designed = (job.places = await design(run, ports, script));
+  const designed = (job.places = spoken.places);
 
   emit({ type: "directing" });
   const directed = await direct(run, ports, script, voice, designed);

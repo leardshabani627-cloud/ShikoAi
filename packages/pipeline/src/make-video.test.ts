@@ -5,6 +5,7 @@ import {
   QUOTA_MESSAGE,
   QuotaError,
   RefusedError,
+  VoiceTooLongError,
   type Director,
   type Script,
   type Shot,
@@ -53,6 +54,7 @@ function ports(over: { director?: Partial<Director>; bad?: number[] } = {}) {
     ...over.director,
   };
   const built: (typeof shots)[] = [];
+  let blankTimes: (number | undefined)[] | undefined;
   const p = {
     director,
     researcher: { research: vi.fn(async () => ({ kind: "factual" as const, facts: [], sources: [] })) },
@@ -60,7 +62,11 @@ function ports(over: { director?: Partial<Director>; bad?: number[] } = {}) {
     score: { compose: vi.fn(async () => ({ musicPath: "m.wav", sfxPath: "s.wav", hits: {} })) },
     scenes: { manifest: () => manifest, build: vi.fn(async (input: { shots: typeof shots }) => (built.push(input.shots), "scene")) },
     renderer: {
-      stills: vi.fn(async (_dir: string, times: readonly number[]) => ({ sheetPaths: ["sheet.jpg"], framePaths: times.map(String), bad: over.bad ?? [] })),
+      stills: vi.fn(async (_dir: string, times: readonly number[]) => {
+        // A blank shot stays blank: the first call names it by position, later calls find it by its still time.
+        blankTimes ??= (over.bad ?? []).map((i) => times[i]);
+        return { sheetPaths: ["sheet.jpg"], framePaths: times.map(String), bad: times.flatMap((t, i) => (blankTimes?.includes(t) ? [i] : [])) };
+      }),
       render: vi.fn(async ({ outPath }: { outPath: string }) => ({ path: outPath, width: 1080, height: 1920, durationSeconds: 13.8, fps: 30, sizeBytes: 1000 })),
     },
     jobs: { save: async (job: VideoJob) => (jobs.set(job.id, structuredClone(job)), `${job.id}.json`), load: async (id: string) => jobs.get(id) },
@@ -121,6 +127,39 @@ describe("makeVideo", () => {
     const made = await createVideoMaker(ports({ director: { review } })).makeVideo(request);
     expect(made.job.shots?.shots[2]).toMatchObject({ set: "castle", camera: "orbit-aerial" });
     expect(made.job.shots?.shots[1]).toMatchObject({ camera: "gate-push" });
+  });
+});
+
+describe("makeVideo, faster", () => {
+  const plan = { places: [] };
+
+  it("designs the places while the voice is recorded", async () => {
+    let designStarted = () => {};
+    const started = new Promise<void>((resolve) => (designStarted = resolve));
+    const p = ports({ director: { design: vi.fn(async () => (designStarted(), plan)) } });
+    p.voice.speak.mockImplementation(async () => {
+      const late = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("the design waited for the voice")), 300));
+      await Promise.race([started, late]);
+      return voice;
+    });
+    const made = await createVideoMaker(p).makeVideo(request);
+    expect(made.ok ? undefined : made.error).toBeUndefined();
+    expect(made.job.places).toEqual(plan);
+  });
+
+  it("designs again from the shorter script when the voice was too long", async () => {
+    const shorter = { ...script, title: "Torvioll, shorter" };
+    const design = vi.fn<Director["design"]>(async () => plan);
+    const p = ports({ director: { design, shorten: vi.fn(async () => shorter) } });
+    p.voice.speak.mockRejectedValueOnce(new VoiceTooLongError(40, 29.4));
+    await createVideoMaker(p).makeVideo(request);
+    expect(design).toHaveBeenCalledTimes(2);
+    expect(design.mock.calls[1]![0]).toEqual(shorter);
+  });
+
+  it("still names the design step when the design runs out of quota", async () => {
+    const made = await createVideoMaker(ports({ director: { design: async () => { throw new QuotaError(); } } })).makeVideo(request);
+    expect(made.ok ? undefined : made.error).toEqual({ step: "designing", code: "QUOTA", message: QUOTA_MESSAGE });
   });
 });
 
