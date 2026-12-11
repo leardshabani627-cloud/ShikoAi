@@ -22,6 +22,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { listSceneStills } from "./scene-stills";
 import { captionText } from "./caption-text";
 import { runCheckLoop } from "./check-loop";
 import { currentStep, failJob, finishJob, jobErrorOf, startJob, type JobListener, type JobRun } from "./job-run";
@@ -57,6 +58,8 @@ export interface VideoMaker {
   /** Throws only for an invalid request or job id; every other failure ends as a failed job. */
   makeVideo(request: VideoRequest, options?: MakeVideoOptions): Promise<MadeVideo>;
   findJob(jobId: string): Promise<VideoJob | undefined>;
+  /** The job's scene stills so far (one PNG per shot), for the page to show while it waits. */
+  sceneStills(jobId: string): Promise<string[]>;
 }
 
 /** The voice ends with a 1.2 s tail; the end card needs a little more. */
@@ -67,6 +70,7 @@ const videoSeconds = (voice: VoiceTrack, max: number) => Math.round(Math.min(max
 export function createVideoMaker(ports: VideoMakerPorts): VideoMaker {
   return {
     findJob: (jobId) => ports.jobs.load(jobId),
+    sceneStills: (jobId) => listSceneStills(ports.outputDir, jobId),
     async makeVideo(input, options = {}) {
       const request = VideoRequestSchema.parse(input);
       const id = options.jobId === undefined ? (ports.newJobId?.() ?? randomUUID()) : z.uuid().parse(options.jobId);

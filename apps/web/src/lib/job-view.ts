@@ -62,6 +62,10 @@ export interface JobView {
   prompt: string;
   title?: string;
   hook?: string;
+  /** What the first built place shows, once the places are designed. */
+  place?: string;
+  /** The scene stills so far (one per shot), once the still check has run. */
+  stills?: string[];
   error?: ApiError;
   video?: { url: string; downloadUrl: string; width: number; height: number; durationSeconds: number };
   captionUrl?: string;

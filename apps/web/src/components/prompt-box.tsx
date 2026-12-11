@@ -1,5 +1,5 @@
 "use client";
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { useMessages } from "@/lib/ui-language";
 import { Spinner } from "./ui";
 
@@ -12,10 +12,12 @@ interface PromptBoxProps {
   busy: boolean;
   onChange: (prompt: string) => void;
   onSubmit: () => void;
+  /** Chips in the bottom row (length, what every video gets); without them the row shows the letter count. */
+  tools?: ReactNode;
 }
 
-/** The prompt box: Enter sends, Shift+Enter starts a new line; the round button sends too. */
-export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit }: PromptBoxProps) {
+/** The prompt box, a glass panel: Enter sends, Shift+Enter starts a new line; the round button sends too. */
+export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit, tools }: PromptBoxProps) {
   const t = useMessages();
   const ready = prompt.trim().length > 0;
 
@@ -25,8 +27,8 @@ export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit }: Pr
         event.preventDefault();
         onSubmit();
       }}
-      className={`rounded-2xl border bg-panel/90 px-4 pb-3 pt-3.5 shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)] backdrop-blur transition focus-within:border-white/20 ${
-        invalid ? "border-danger/70" : "border-line"
+      className={`w-full rounded-3xl border bg-night/60 px-4 pb-3 pt-4 text-left shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl transition focus-within:border-white/25 sm:px-5 ${
+        invalid ? "border-danger/70" : "border-white/15"
       }`}
     >
       <label htmlFor="prompt" className="sr-only">
@@ -46,12 +48,16 @@ export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit }: Pr
           event.preventDefault();
           onSubmit();
         }}
-        className="block w-full resize-none bg-transparent text-base leading-relaxed text-ink outline-none placeholder:text-muted/80"
+        className="block w-full resize-none bg-transparent text-base leading-relaxed text-ink outline-none placeholder:text-muted/80 sm:text-lg"
       />
-      <div className="mt-2 flex items-center justify-between">
-        <span className="text-xs tabular-nums text-muted/70">
-          {prompt.length}/{MAX_LETTERS}
-        </span>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          {tools ?? (
+            <span className="text-xs tabular-nums text-muted/70">
+              {prompt.length}/{MAX_LETTERS}
+            </span>
+          )}
+        </div>
         <SendButton ready={ready} busy={busy} label={t.prompt.button} />
       </div>
     </form>

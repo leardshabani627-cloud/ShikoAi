@@ -23,6 +23,8 @@ made.captionPath; // output/<jobId>-caption.txt
 7. **checking**: stills at the middle of each shot, measured (blank or washed out → the set's safe camera, then the fallback shot; on a place: establishing, then `title-void`) and reviewed by the director on contact sheets (keep, move, replace, or rebuild a place: designed again once, then its shots go to `title-void`), up to 2 rounds.
 8. **rendering**: the code-made score and effects, the silent render, the mix at −14 LUFS, the check of the MP4; then the caption file (description, hashtags, then sources or "Alternate history / fiction.").
 
+`maker.sceneStills(jobId)` lists the PNG stills of the latest check round (`output/<jobId>/stills-<n>/frame-*.png`, in shot order; `[]` before the check or for an id that isn't a UUID). The web app shows them while the video is still being made.
+
 The video lasts the voice plus 0.6 s, at least 10 s and at most the asked length. `makeVideo` never throws for a failed step; the record `output/<jobId>.json` is saved either way.
 
 ### Clean architecture

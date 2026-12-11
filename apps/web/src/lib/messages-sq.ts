@@ -1,4 +1,5 @@
 import type { Messages } from "./messages";
+import { LANDING_SQ } from "./landing-sq";
 
 export const SQ: Messages = {
   welcome: "Mirë se vjen në ShikoAi",
@@ -22,9 +23,48 @@ export const SQ: Messages = {
   },
   progress: {
     title: "Po bëjmë videon",
-    hint: "Zgjat disa minuta. Mbaje këtë faqe hapur.",
+    hint: "Mund ta lësh këtë faqe: videoja vazhdon dhe të pret te Videot e tua.",
     queued: (place) => (place > 0 ? `Në pritje: ${place} video para jotes` : "Po fillon…"),
-    steps: { facts: "Faktet", script: "Teksti", voice: "Zëri", scenes: "Skenat", check: "Kontrolli", render: "Videoja" },
+    left: (seconds) => (seconds < 60 ? "Më pak se një minutë" : `Rreth ${Math.round(seconds / 60)} min edhe`),
+    steps: {
+      facts: "Po kërkojmë faktet",
+      script: "Po shkruajmë tekstin",
+      voice: "Po incizojmë zërin",
+      scenes: "Po ndërtojmë skenat 3D",
+      check: "Po kontrollojmë çdo pamje",
+      render: "Po e bashkojmë videon",
+    },
+    building: (place) => `Po ndërtojmë: ${place}`,
+    stills: "Skenat e tua deri tani",
+  },
+  myVideos: {
+    title: "Videot e tua",
+    empty: "Videot që bën do të dalin këtu.",
+    making: "Po bëhet…",
+    failed: "Nuk u bë",
+    open: (title) => `Hap „${title}“`,
+    remove: (title) => `Hiqe „${title}“ nga lista`,
+  },
+  landing: LANDING_SQ,
+  footer: { about: "Rreth nesh", privacy: "Privatësia", code: "Kodi burimor", home: "Kthehu te ShikoAi" },
+  about: {
+    title: "Rreth ShikoAi",
+    intro: "ShikoAi e kthen një prompt në një video vertikale të gatshme deri në 30 sekonda: tekst, zë, titra, muzikë, efekte dhe skena 3D, bashkë me përshkrimin, hashtag-ët dhe burimet për postimin.",
+    sections: [
+      { heading: "I ndershëm me faktet", body: "Për ngjarje të vërteta, së pari kërkon faktet. Çdo gjë që nuk e mbështet një burim shënohet si legjendë në ekran, dhe burimet shkojnë te përshkrimi, kurrë në video." },
+      { heading: "Skena për promptin tënd", body: "Vendet në çdo video dizajnohen për promptin e saj nga një koleksion pjesësh 3D: një shesh qyteti, një platformë raketash, një kafene. Pastaj kamera fluturon nëpër to." },
+      { heading: "Emri", body: "Emri vjen nga fjala shqipe „shiko“. Aplikacioni flet shqip dhe anglisht." },
+    ],
+  },
+  privacy: {
+    title: "Privatësia",
+    intro: "Me fjalë të thjeshta, çfarë ndodh me atë që shkruan.",
+    sections: [
+      { heading: "Prompti yt", body: "Dërgohet te Gemini i Google-it për të shkruar tekstin dhe për të dizajnuar skenat. Për prompte për ngjarje të vërteta, disa fjalë kërkimi dërgohen edhe te Firecrawl për të gjetur fakte dhe burime." },
+      { heading: "Zëri dhe videoja", body: "Bëhen në serverin e ShikoAi. Edhe zëri bëhet aty dhe nuk i dërgohet askujt." },
+      { heading: "Videot e tua", body: "Videoja e gatshme, përshkrimi dhe skedari i punës ruhen në server që t'i shikosh dhe t'i shkarkosh. Lista Videot e tua ruhet vetëm në këtë shfletues." },
+      { heading: "Pa llogari, pa reklama", body: "ShikoAi nuk ka regjistrim, reklama apo cookie gjurmuese. Gjuha që zgjedh ruhet në këtë shfletues." },
+    ],
   },
   result: {
     title: "Videoja jote është gati",

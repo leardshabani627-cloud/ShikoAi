@@ -1,4 +1,5 @@
 import type { Messages } from "./messages";
+import { LANDING_EN } from "./landing-en";
 
 export const EN: Messages = {
   welcome: "Welcome to ShikoAi",
@@ -22,9 +23,48 @@ export const EN: Messages = {
   },
   progress: {
     title: "Making your video",
-    hint: "It takes a few minutes. Keep this page open.",
+    hint: "You can leave this page: your video keeps going and waits for you under Your videos.",
     queued: (place) => (place > 0 ? `Waiting: ${place} video${place === 1 ? "" : "s"} before yours` : "Starting…"),
-    steps: { facts: "Facts", script: "Script", voice: "Voice", scenes: "Scenes", check: "Check", render: "Render" },
+    left: (seconds) => (seconds < 60 ? "Less than a minute left" : `About ${Math.round(seconds / 60)} min left`),
+    steps: {
+      facts: "Looking up the facts",
+      script: "Writing the script",
+      voice: "Recording the voice",
+      scenes: "Building the 3D scenes",
+      check: "Checking every shot",
+      render: "Rendering and mixing",
+    },
+    building: (place) => `Building: ${place}`,
+    stills: "Your scenes so far",
+  },
+  myVideos: {
+    title: "Your videos",
+    empty: "Videos you make will show up here.",
+    making: "Making…",
+    failed: "Didn't work",
+    open: (title) => `Open “${title}”`,
+    remove: (title) => `Remove “${title}” from this list`,
+  },
+  landing: LANDING_EN,
+  footer: { about: "About", privacy: "Privacy", code: "Source code", home: "Back to ShikoAi" },
+  about: {
+    title: "About ShikoAi",
+    intro: "ShikoAi turns one prompt into a finished vertical video of up to 30 seconds: a script, a voice, captions, music, effects and 3D scenes, plus the description, hashtags and sources for your post.",
+    sections: [
+      { heading: "Honest about facts", body: "For real events it looks up the facts first. Anything it can't back with a source is marked LEGEND on screen, and the sources go in the caption, never on the video." },
+      { heading: "Scenes made for your prompt", body: "The places in each video are designed for its prompt from a kit of 3D parts: a city square, a launch pad, a café. A camera then flies through them." },
+      { heading: "The name", body: "Shiko is Albanian for watch. The app speaks Albanian and English." },
+    ],
+  },
+  privacy: {
+    title: "Privacy",
+    intro: "In plain words, what happens to what you type.",
+    sections: [
+      { heading: "Your prompt", body: "It is sent to Google's Gemini AI to write the script and design the scenes. For prompts about real events, search words are also sent to Firecrawl to find facts and sources." },
+      { heading: "The voice and the video", body: "They are made on the ShikoAi server. The voice is made there too and isn't sent to anyone." },
+      { heading: "Your videos", body: "The finished video, its caption and its job file are kept on the server so you can watch and download them. The Your videos list lives only in this browser." },
+      { heading: "No account, no ads", body: "ShikoAi has no sign-up, no ads and no tracking cookies. Your language choice is saved in this browser." },
+    ],
   },
   result: {
     title: "Your video is ready",

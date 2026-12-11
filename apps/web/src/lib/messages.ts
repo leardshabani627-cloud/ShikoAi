@@ -1,5 +1,6 @@
 // Every text on the page, in Shqip and English. The page picks one with useMessages().
 import type { ErrorCode, VisibleStep } from "./job-view";
+import type { LandingText } from "./landing-messages";
 import { EN } from "./messages-en";
 import { SQ } from "./messages-sq";
 
@@ -14,6 +15,13 @@ export interface FriendlyError {
 export interface IdeaCard {
   title: string;
   prompt: string;
+}
+
+/** A page of plain text: About, Privacy. */
+export interface InfoPage {
+  title: string;
+  intro: string;
+  sections: readonly { heading: string; body: string }[];
 }
 
 export interface Messages {
@@ -36,8 +44,23 @@ export interface Messages {
     title: string;
     hint: string;
     queued: (place: number) => string;
+    left: (seconds: number) => string;
     steps: Record<VisibleStep, string>;
+    building: (place: string) => string;
+    stills: string;
   };
+  myVideos: {
+    title: string;
+    empty: string;
+    making: string;
+    failed: string;
+    open: (title: string) => string;
+    remove: (title: string) => string;
+  };
+  footer: { about: string; privacy: string; code: string; home: string };
+  landing: LandingText;
+  about: InfoPage;
+  privacy: InfoPage;
   result: {
     title: string;
     download: string;
