@@ -3,30 +3,28 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
-export interface ApiKeys {
-  firecrawl: string;
+export interface MakerSettings {
   gemini: string;
-  /** From GEMINI_MODEL="a,b"; undefined means the copywriter's default free models. */
+  firecrawl?: string;
+  kokoroPython: string;
+  /** From GEMINI_MODEL="a,b"; undefined means the director's default free models. */
   geminiModels?: string[];
 }
 
-/** Both keys from the root .env (or the environment), or a message naming the missing ones. Never prints values. */
-export function readApiKeys(): ApiKeys | string {
+/** The keys and paths from the root .env (or the environment), or a message naming what is missing. Never prints values. */
+export function readMakerSettings(): MakerSettings | string {
   const envFile = path.join(repoRoot, ".env");
   if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-  const firecrawl = process.env.FIRECRAWL_API_KEY?.trim();
   const gemini = process.env.GEMINI_API_KEY?.trim();
-  if (!firecrawl || !gemini) {
-    const missing = [firecrawl ? "" : "FIRECRAWL_API_KEY", gemini ? "" : "GEMINI_API_KEY"].filter(Boolean);
-    const verb = missing.length > 1 ? "are" : "is";
-    return `${missing.join(" and ")} ${verb} not set. Add the key to .env at the repo root (see .env.example).`;
-  }
+  if (!gemini) return "GEMINI_API_KEY is not set. Add it to .env at the repo root (see .env.example).";
+  const kokoroPython = process.env.KOKORO_PYTHON?.trim() || path.join(repoRoot, "videos", ".venv-tts", "Scripts", "python.exe");
+  if (!existsSync(kokoroPython)) return `No Kokoro Python at ${kokoroPython}. Set KOKORO_PYTHON in .env to a Python with kokoro-onnx.`;
 
   const models = (process.env.GEMINI_MODEL ?? "").split(",").map((model) => model.trim()).filter(Boolean);
-  return { firecrawl, gemini, geminiModels: models.length > 0 ? models : undefined };
+  return { gemini, firecrawl: process.env.FIRECRAWL_API_KEY?.trim() || undefined, kokoroPython, geminiModels: models.length > 0 ? models : undefined };
 }
 
 /** The value of `--name value` or `--name=value`, if given. */

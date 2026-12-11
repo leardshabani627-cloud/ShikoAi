@@ -12,12 +12,13 @@ loadEnvConfig(repoRoot, process.env.NODE_ENV !== "production", undefined, true);
 const nextConfig: NextConfig = {
   // Workspace packages ship TypeScript source, so Next compiles them.
   transpilePackages: [
+    "@shikoai/audio",
     "@shikoai/core",
-    "@shikoai/copywriter",
+    "@shikoai/director",
     "@shikoai/pipeline",
     "@shikoai/renderer",
+    "@shikoai/research",
     "@shikoai/scenes",
-    "@shikoai/scraper",
   ],
   turbopack: { root: repoRoot },
 };

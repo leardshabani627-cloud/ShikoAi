@@ -1,0 +1,79 @@
+{
+  "about": "a studio with a big screen, a bar chart and a globe",
+  "shots": [
+    {
+      "camera": "push-in",
+      "target": "screen"
+    },
+    {
+      "camera": "close-up",
+      "target": "globe"
+    },
+    {
+      "camera": "orbit",
+      "target": "chart"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "a studio with a big screen, a bar chart and a globe",
+        "ground": {
+          "kind": "floor"
+        },
+        "sky": "studio",
+        "items": [
+          {
+            "kind": "part",
+            "name": "screen",
+            "x": 0,
+            "z": -20,
+            "id": "screen",
+            "text": "THE NUMBERS"
+          },
+          {
+            "kind": "part",
+            "name": "chart-bars",
+            "x": 0,
+            "z": 10,
+            "id": "chart",
+            "text": "12,18,25,31,40"
+          },
+          {
+            "kind": "part",
+            "name": "desk",
+            "x": -18,
+            "z": 18
+          },
+          {
+            "kind": "part",
+            "name": "book",
+            "x": -18,
+            "z": 18,
+            "y": 1.6,
+            "scale": 0.3
+          },
+          {
+            "kind": "part",
+            "name": "globe",
+            "x": 22,
+            "z": 10,
+            "id": "globe",
+            "motion": {
+              "type": "spin",
+              "speed": 0.3
+            }
+          },
+          {
+            "kind": "part",
+            "name": "person",
+            "x": -18,
+            "z": 20.2,
+            "rotate": 180
+          }
+        ]
+      }
+    ]
+  }
+}

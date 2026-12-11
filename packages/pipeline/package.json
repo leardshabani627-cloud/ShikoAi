@@ -7,20 +7,19 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "copy": "tsx scripts/copy-cli.ts",
     "make-video": "tsx scripts/make-video-cli.ts",
-    "render:platforms": "tsx scripts/render-platforms.ts",
-    "render:samples": "tsx scripts/render-samples.ts",
-    "render:styles": "tsx scripts/render-styles.ts",
+    "kit:check": "tsx scripts/kit-check.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@google/genai": "catalog:",
-    "@shikoai/copywriter": "workspace:*",
+    "@mendable/firecrawl-js": "catalog:",
+    "@shikoai/audio": "workspace:*",
     "@shikoai/core": "workspace:*",
+    "@shikoai/director": "workspace:*",
     "@shikoai/renderer": "workspace:*",
+    "@shikoai/research": "workspace:*",
     "@shikoai/scenes": "workspace:*",
-    "@shikoai/scraper": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

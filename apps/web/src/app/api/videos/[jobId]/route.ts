@@ -1,4 +1,4 @@
-// GET /api/videos/<jobId> → the job's progress, copy and video links (JobView).
+// GET /api/videos/<jobId> → the job's steps, title, and video and caption links (JobView).
 import { apiError, serverErrorResponse } from "@/server/api-response";
 import { findVideoJob } from "@/server/video-jobs";
 

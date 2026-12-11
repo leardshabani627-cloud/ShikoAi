@@ -1,0 +1,571 @@
+{
+  "sets": {
+    "ridge-rider": {
+      "about": "A lone rider on horseback on a high ridge at the edge of a wide mountain world, seen from behind as a silhouette with a waving cape and a banner. For hooks, a hero, a leader, a lone figure, the ending and the loop back to the start.",
+      "cameras": [
+        {
+          "name": "push-in",
+          "about": "Slow push from behind the rider toward the horizon. The best hook shot."
+        },
+        {
+          "name": "crane-out",
+          "about": "Rises and pulls back to reveal the rider small against the world. The best final shot."
+        },
+        {
+          "name": "orbit-back",
+          "about": "Slow arc behind the rider, close, the cape and banner large in frame."
+        }
+      ],
+      "safeCamera": "push-in",
+      "moods": [
+        "sunset",
+        "haze",
+        "fog",
+        "day",
+        "battle",
+        "night",
+        "dawn",
+        "storm",
+        "gold",
+        "winter"
+      ],
+      "actors": [
+        {
+          "name": "birds",
+          "about": "A flock of birds circling in the sky."
+        }
+      ],
+      "options": {
+        "flag": [
+          "red-eagle",
+          "red",
+          "none"
+        ]
+      }
+    },
+    "valley": {
+      "about": "A long green valley between forested mountains with a castle on a peak at the far end. Armies on the march, cavalry, war banners, a tent camp, a leader riding past the ranks, riders hiding in the forest.",
+      "cameras": [
+        {
+          "name": "aerial-drift",
+          "about": "High aerial drift down the valley over a huge army. For scale: 'tens of thousands'."
+        },
+        {
+          "name": "army-flyover",
+          "about": "Lower flyover from the hillside over marching blocks of soldiers."
+        },
+        {
+          "name": "low-march",
+          "about": "Ground-level tracking shot of the hero riding past a wall of soldiers."
+        },
+        {
+          "name": "hill-watch",
+          "about": "From inside the forest on the hillside, looking down past hidden riders at an army on the road. For ambushes, waiting, plans."
+        }
+      ],
+      "safeCamera": "aerial-drift",
+      "moods": [
+        "sunset",
+        "haze",
+        "fog",
+        "day",
+        "battle",
+        "night",
+        "dawn",
+        "storm",
+        "gold",
+        "winter"
+      ],
+      "actors": [
+        {
+          "name": "infantry",
+          "about": "Blocks of foot soldiers with spears."
+        },
+        {
+          "name": "cavalry",
+          "about": "Riders on horseback."
+        },
+        {
+          "name": "banners",
+          "about": "Rows of war banners on poles."
+        },
+        {
+          "name": "tents",
+          "about": "A large tent camp."
+        },
+        {
+          "name": "hero",
+          "about": "The hero on horseback (low-march only)."
+        }
+      ],
+      "options": {
+        "flag": [
+          "red-eagle",
+          "red",
+          "none"
+        ]
+      }
+    },
+    "castle": {
+      "about": "A stone castle with towers on a mountain peak, a keep with a flag, a gate, a siege camp with a cannon line below. For a fortress, a city, a homeland, a siege, a victory, defenders at night.",
+      "cameras": [
+        {
+          "name": "orbit-aerial",
+          "about": "Wide aerial orbit around the castle on its peak. The establishing shot."
+        },
+        {
+          "name": "gate-push",
+          "about": "Pushes toward the gate as the doors swing open and riders come through."
+        },
+        {
+          "name": "flag-raise",
+          "about": "From the courtyard looking up the keep as the flag rises. For freedom, victory, a new state."
+        },
+        {
+          "name": "crane-rise",
+          "about": "Rises from the walls high above the castle. For triumph and legacy."
+        },
+        {
+          "name": "siege-wide",
+          "about": "Wide shot from the valley of the castle surrounded by a siege camp."
+        },
+        {
+          "name": "cannon-fire",
+          "about": "Behind the cannon line firing at the castle; flashes and smoke on each boom."
+        },
+        {
+          "name": "wall-top",
+          "about": "From the castle walls looking down at the enemy camp; best at night with fires and torches."
+        }
+      ],
+      "safeCamera": "orbit-aerial",
+      "moods": [
+        "sunset",
+        "haze",
+        "fog",
+        "day",
+        "battle",
+        "night",
+        "dawn",
+        "storm",
+        "gold",
+        "winter"
+      ],
+      "actors": [
+        {
+          "name": "crowd",
+          "about": "People on the walls or in the courtyard."
+        },
+        {
+          "name": "cavalry",
+          "about": "Riders coming through the gate (gate-push)."
+        },
+        {
+          "name": "hero",
+          "about": "The hero (gate-push, flag-raise)."
+        },
+        {
+          "name": "camp",
+          "about": "An enemy tent camp below the castle."
+        },
+        {
+          "name": "cannons",
+          "about": "A line of cannons aimed at the castle."
+        },
+        {
+          "name": "infantry",
+          "about": "Soldiers massed below the walls (siege-wide)."
+        },
+        {
+          "name": "fire",
+          "about": "Camp fires burning below (wall-top)."
+        }
+      ],
+      "options": {
+        "flag": [
+          "red-eagle",
+          "red",
+          "none"
+        ]
+      }
+    },
+    "battlefield": {
+      "about": "An open field where two armies face each other; the hero in front, a cavalry charge, smoke and fires. For battles, turning points, charges, betrayals on the field.",
+      "cameras": [
+        {
+          "name": "behind-hero",
+          "about": "Close behind the hero facing the enemy lines, the moment before battle."
+        },
+        {
+          "name": "turn-around",
+          "about": "The hero turns his horse and rides away with his riders. For a switch of sides or a retreat."
+        },
+        {
+          "name": "charge-side",
+          "about": "Tracking from the side of a galloping column of riders. For a ride, a raid, a charge at night."
+        },
+        {
+          "name": "clash-wide",
+          "about": "Wide shot of cavalry crashing into a block of soldiers that breaks and scatters."
+        }
+      ],
+      "safeCamera": "clash-wide",
+      "moods": [
+        "sunset",
+        "haze",
+        "fog",
+        "day",
+        "battle",
+        "night",
+        "dawn",
+        "storm",
+        "gold",
+        "winter"
+      ],
+      "actors": [
+        {
+          "name": "hero",
+          "about": "The hero on horseback."
+        },
+        {
+          "name": "infantry",
+          "about": "Lines of foot soldiers."
+        },
+        {
+          "name": "cavalry",
+          "about": "Riders on horseback."
+        },
+        {
+          "name": "fire",
+          "about": "Fires burning on the field."
+        },
+        {
+          "name": "smoke",
+          "about": "Battle smoke drifting over the field."
+        }
+      ],
+      "options": {
+        "flag": [
+          "red-eagle",
+          "red",
+          "none"
+        ]
+      }
+    },
+    "title-void": {
+      "about": "Black with drifting embers, for one big word, a big number or a held WAIT beat. Use with an overlay.",
+      "cameras": [
+        {
+          "name": "push",
+          "about": "A slow push through the embers."
+        }
+      ],
+      "safeCamera": "push",
+      "moods": [
+        "sunset",
+        "haze",
+        "fog",
+        "day",
+        "battle",
+        "night",
+        "dawn",
+        "storm",
+        "gold",
+        "winter",
+        "space",
+        "studio",
+        "neon",
+        "noon"
+      ],
+      "actors": [
+        {
+          "name": "embers",
+          "about": "Glowing embers rising."
+        }
+      ],
+      "options": {}
+    }
+  },
+  "overlays": [
+    {
+      "name": "date",
+      "about": "A date or place tag: 'sub' is a small red label above (e.g. 'BATTLE OF TORVIOLL'), 'text' the big line (e.g. '29 June 1444')."
+    },
+    {
+      "name": "name",
+      "about": "A person's or place's name, big: 'sub' a small label (e.g. 'A NEW NAME'), 'text' the name."
+    },
+    {
+      "name": "number",
+      "about": "A big number that counts up (e.g. '25,000'); 'sub' a short line under it (e.g. 'Ottoman soldiers')."
+    },
+    {
+      "name": "legend",
+      "about": "A red stamp that marks a story as legend, not fact; 'text' is the stamp word, e.g. 'LEGEND'."
+    },
+    {
+      "name": "wait",
+      "about": "One huge word held on screen while the music drops out, e.g. 'WAIT.' Use on a title-void shot for a one-word line."
+    },
+    {
+      "name": "big-word",
+      "about": "One huge red word that punches in, e.g. 'BETRAYED.'"
+    }
+  ],
+  "fallback": {
+    "set": "ridge-rider",
+    "camera": "push-in"
+  },
+  "moves": [
+    {
+      "name": "establishing",
+      "about": "wide and high over the whole place, drifting slowly: the viewer learns where we are"
+    },
+    {
+      "name": "push-in",
+      "about": "moves slowly toward the target: tension, focus"
+    },
+    {
+      "name": "pull-out",
+      "about": "starts close on the target and pulls back to reveal the place around it"
+    },
+    {
+      "name": "orbit",
+      "about": "circles the target at its height: shows a building, monument or object from all sides"
+    },
+    {
+      "name": "crane-up",
+      "about": "rises from ground level to above the target: a reveal, something grand"
+    },
+    {
+      "name": "crane-down",
+      "about": "descends from the sky to the target: arriving somewhere"
+    },
+    {
+      "name": "fly-over",
+      "about": "flies over the place past the target: speed, scale, a city or landscape"
+    },
+    {
+      "name": "truck-left",
+      "about": "slides sideways to the left past the target: a row of things, a parade"
+    },
+    {
+      "name": "truck-right",
+      "about": "slides sideways to the right past the target"
+    },
+    {
+      "name": "low-angle",
+      "about": "low on the ground looking up at the target: power, size, heroism"
+    },
+    {
+      "name": "top-down",
+      "about": "straight down from above: maps, crowds, patterns, a stadium"
+    },
+    {
+      "name": "close-up",
+      "about": "close on the target, slight drift: a detail, a sign, a face of a statue"
+    },
+    {
+      "name": "follow",
+      "about": "follows a moving target (one with a drive, orbit or rise motion)"
+    }
+  ],
+  "parts": [
+    {
+      "name": "building",
+      "about": "a block of flats 14 m wide, 24 m tall, windows lit at night (repeat grid for a city)"
+    },
+    {
+      "name": "skyscraper",
+      "about": "a glass tower 18 m wide, 100 m tall with an antenna"
+    },
+    {
+      "name": "house",
+      "about": "a small house 8 m wide with a pitched roof (accent = roof)"
+    },
+    {
+      "name": "tower",
+      "about": "a TV or observation tower 60 m tall with a round pod (accent = band)"
+    },
+    {
+      "name": "road",
+      "about": "a straight road 12 m wide, 160 m long along z, with lane marks"
+    },
+    {
+      "name": "lamp-post",
+      "about": "a street lamp 7 m tall with a glowing bulb"
+    },
+    {
+      "name": "sign",
+      "about": "a road sign 8 m wide on two posts; text = what it says (color = board, accent = letters)"
+    },
+    {
+      "name": "bridge",
+      "about": "a bridge 80 m long along x on two towers with cables (accent = steel)"
+    },
+    {
+      "name": "dome",
+      "about": "a domed building 24 m across, 27 m tall (accent = a metal dome, e.g. gold)"
+    },
+    {
+      "name": "column",
+      "about": "one classical column 14 m tall"
+    },
+    {
+      "name": "temple",
+      "about": "a Greek or Roman temple with columns and a pediment, 20 × 32 m"
+    },
+    {
+      "name": "arch",
+      "about": "a triumphal or city arch 19 m wide, 20 m tall"
+    },
+    {
+      "name": "pyramid",
+      "about": "a pyramid 40 m wide, 30 m tall"
+    },
+    {
+      "name": "monument",
+      "about": "with text: big standing letters on a plinth (a word or a name); without: an obelisk 25 m tall"
+    },
+    {
+      "name": "statue",
+      "about": "a bronze figure on a pedestal, 9 m tall, one arm raised"
+    },
+    {
+      "name": "castle",
+      "about": "a medieval stone castle with towers and walls, about 30 m across"
+    },
+    {
+      "name": "car",
+      "about": "a car 4.4 m long (color = paint); use motion drive to move it"
+    },
+    {
+      "name": "bus",
+      "about": "a city bus 11 m long"
+    },
+    {
+      "name": "tram",
+      "about": "a tram 16 m long with a pantograph"
+    },
+    {
+      "name": "plane",
+      "about": "an airliner 30 m long (accent = tail); set y for flying"
+    },
+    {
+      "name": "ship",
+      "about": "a cargo or passenger ship 50 m long on water"
+    },
+    {
+      "name": "boat",
+      "about": "a small sailing boat 7 m long (color = sail)"
+    },
+    {
+      "name": "rocket",
+      "about": "a rocket 38 m tall on a glowing flame; use motion rise to launch it"
+    },
+    {
+      "name": "satellite",
+      "about": "a satellite with two solar panels, 21 m wide; set y and motion orbit"
+    },
+    {
+      "name": "planet",
+      "about": "a planet 40 m across in bands of color and accent (no ring; add a torus shape for one)"
+    },
+    {
+      "name": "moon",
+      "about": "a cratered moon 20 m across"
+    },
+    {
+      "name": "stars",
+      "about": "a starfield all around: a backdrop for space (not a camera target)"
+    },
+    {
+      "name": "tree-pine",
+      "about": "a pine tree 12 m tall (repeat scatter for a forest)"
+    },
+    {
+      "name": "tree-leafy",
+      "about": "a leafy tree 9 m tall"
+    },
+    {
+      "name": "palm",
+      "about": "a palm tree 13 m tall"
+    },
+    {
+      "name": "rock",
+      "about": "a boulder 4 m across"
+    },
+    {
+      "name": "mountains",
+      "about": "a ring of mountains far on the horizon (500–700 m out) with snow caps: a backdrop, not a camera target"
+    },
+    {
+      "name": "river",
+      "about": "a river 18 m wide, 320 m long along z, gently bending"
+    },
+    {
+      "name": "person",
+      "about": "one person 1.8 m tall (color = clothes)"
+    },
+    {
+      "name": "crowd",
+      "about": "about 60 people within 9 m, some with an arm raised (color, accent = clothes)"
+    },
+    {
+      "name": "rider",
+      "about": "a rider on a horse"
+    },
+    {
+      "name": "tent",
+      "about": "a round tent 4 m across"
+    },
+    {
+      "name": "fire",
+      "about": "a campfire with glowing flames"
+    },
+    {
+      "name": "stadium",
+      "about": "a football stadium: pitch 68 × 105 m, four stands (accent = seats), floodlights"
+    },
+    {
+      "name": "goal",
+      "about": "a football goal 7.3 m wide with a net"
+    },
+    {
+      "name": "ball",
+      "about": "a football 1 m across (scale 0.22 for life size)"
+    },
+    {
+      "name": "desk",
+      "about": "a desk 4 m wide"
+    },
+    {
+      "name": "screen",
+      "about": "a big glowing screen 16 × 9 m on a stand; text = what it shows (color = background)"
+    },
+    {
+      "name": "book",
+      "about": "a closed book 4 m long (scale it down or up)"
+    },
+    {
+      "name": "globe",
+      "about": "a globe of the Earth 10 m across on a gold ring and stand"
+    },
+    {
+      "name": "chart-bars",
+      "about": "a bar chart; text = numbers separated by commas (e.g. \"12,30,45\"), tallest bar 30 m, each labelled"
+    },
+    {
+      "name": "flag",
+      "about": "a flag on a 12 m pole: color = top stripe, accent = bottom stripe, text = emblem (eagle, stars, sun, cross, crescent)"
+    },
+    {
+      "name": "flag-albania",
+      "about": "the flag of Albania on a 12 m pole (red with the black double-headed eagle)"
+    },
+    {
+      "name": "flag-kosovo",
+      "about": "the flag of Kosovo on a 12 m pole (blue, the gold map, six white stars)"
+    }
+  ]
+}

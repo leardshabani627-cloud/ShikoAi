@@ -5,29 +5,28 @@ Turns a HyperFrames scene folder (a folder with an `index.html`, e.g. from `@shi
 ## API
 
 ```ts
-import { render } from "@shikoai/renderer";
+import { captureStills, render } from "@shikoai/renderer";
 
-// a filled scene folder, e.g. one buildScene() from @shikoai/scenes wrote
-const video = await render("output/platforms/aurora-glow-serum-clean-square-scene", "output/clean.mp4", {
-  quality: "looks", // "draft" | "looks" (default) | "delivery"
-  variables: { title: "…" }, // optional: values for composition variables the scene declares
-  quiet: false, // true hides the CLI's progress output
-  frame: { width: 1080, height: 1080 }, // the frame the MP4 must have; default 1080x1920
-});
-// video: { path, sizeBytes, width, height, durationSeconds, fps }
+// a built composition folder, e.g. one createKitBuilder() from @shikoai/scenes wrote
+const video = await render("output/<jobId>/scene", "output/<jobId>-silent.mp4", { quality: "looks", quiet: true });
+// video: { path, sizeBytes, width: 1080, height: 1920, durationSeconds, fps }
+
+// stills for the director's check, at the middle of each shot
+const stills = await captureStills("output/<jobId>/scene", [1.2, 3.8, 6.5], "output/<jobId>/stills");
+// { sheetPaths (contact sheets, 9 stills each, time-labelled), framePaths, stats, bad (indexes of blank or washed-out stills) }
 ```
 
 `render(scenePath, outPath, options?)`:
 
 1. Fails early when `scenePath/index.html` does not exist.
-2. Runs `hyperframes render <scene> --output <out> --quality <q> --strict`. Variables go through a temp `--variables-file` with `--strict-variables`, so a misspelled key fails the render.
-3. Checks the output: the file exists and is not empty, and ffprobe reports the expected frame (default 1080x1920) and 10–15 s (`VIDEO_DURATION_SECONDS` from `@shikoai/core`). Otherwise it throws.
+2. Runs `hyperframes render <scene> --output <out> --quality <q> --strict`. Variables go through a temp `--variables-file` with `--strict-variables`.
+3. Checks the output: the file exists and is not empty, and ffprobe reports 1080×1920 and 10–30 s (`VIDEO_SECONDS` from `@shikoai/core`). Otherwise it throws.
 
-`checkScene(sceneDir, { safeZone })` runs `hyperframes check --json` on a scene folder (lint, runtime errors, text overflow and clipping, safe zone, motion, contrast) and returns `{ ok, findings }`. Without `safeZone`, a 9:16 scene is checked against TikTok, Reels and Shorts together; pass `"standard"` for the 80% title-safe box of a 1:1 scene.
+`captureStills` runs `hyperframes snapshot --at …` and measures each still with FFmpeg `signalstats`: `isBadFrame` is true when the mean luma is under 12 or over 238, or its spread is under 8.
 
-Also exported: `probeVideo(path)`, `findPromoFormatProblems(video, frame)`, `assertPromoFormat(video, frame)`, `collectFindings(report)`, `renderSideBySide(paths, out)`, `locateHyperframesCli()`.
+`checkScene(sceneDir, { safeZone })` runs `hyperframes check --json` and returns `{ ok, findings }`.
 
-Scene templates have unfilled slots, so they are rendered through `renderVideo` in `@shikoai/pipeline` (`pnpm render:samples`), not directly.
+Also exported: `probeVideo(path)`, `findVideoFormatProblems`, `assertVideoFormat`, `PORTRAIT_FRAME`, `frameStats`, `parseSignalStats`, `collectFindings`, `locateHyperframesCli()`.
 
 ## How it runs HyperFrames
 

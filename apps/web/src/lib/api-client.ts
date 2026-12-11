@@ -1,5 +1,5 @@
 // The page's calls to the route handlers. Every call ends in a value or an ApiError; none throws.
-import { ProductSchema, type MakeVideoRequest, type Product } from "@shikoai/core";
+import type { VideoRequest } from "@shikoai/core";
 import { z } from "zod";
 import { ERROR_CODES, type ApiError, type JobView } from "./job-view";
 
@@ -29,19 +29,22 @@ const postJson = (body: unknown): RequestInit => ({
 
 const networkDown = { ok: false, error: { code: "NETWORK" } } as const;
 
-export async function readProduct(url: string): Promise<ApiResult<Product>> {
-  const reply = await callApi("/api/products/read", postJson({ url }));
-  if (!reply) return networkDown;
-  const parsed = z.object({ product: ProductSchema }).safeParse(reply.body);
-  return parsed.success ? { ok: true, value: parsed.data.product } : failure(reply.body);
-}
-
 /** Starts a video job and returns its id. */
-export async function startVideo(request: MakeVideoRequest): Promise<ApiResult<string>> {
+export async function startVideo(request: VideoRequest): Promise<ApiResult<string>> {
   const reply = await callApi("/api/videos", postJson(request));
   if (!reply) return networkDown;
   const parsed = z.object({ jobId: z.uuid() }).safeParse(reply.body);
   return parsed.success ? { ok: true, value: parsed.data.jobId } : failure(reply.body);
+}
+
+/** The post text of a finished video, or undefined when it can't be read. */
+export async function fetchCaption(url: string): Promise<string | undefined> {
+  try {
+    const response = await fetch(url, { cache: "no-store" });
+    return response.ok ? await response.text() : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const JobViewShape = z.looseObject({ id: z.string(), status: z.string() });

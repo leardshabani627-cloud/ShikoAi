@@ -1,182 +1,134 @@
-import type {
-  CopyResult,
-  Product,
-  ProductImageDownloader,
-  ProductReadResult,
-  VideoJob,
-  VideoJobEvent,
-  VideoRenderRequest,
+import {
+  InvalidReplyError,
+  KitManifestSchema,
+  MOODS,
+  QUOTA_MESSAGE,
+  QuotaError,
+  RefusedError,
+  type Director,
+  type Script,
+  type Shot,
+  type VideoJob,
+  type VideoJobEvent,
+  type VoiceTrack,
 } from "@shikoai/core";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { captionText } from "./caption-text";
 import { createVideoMaker, type VideoMakerPorts } from "./make-video";
 
-const JOB_ID = "5b6f2c1e-8a3d-4f7b-9c2e-1d4a6b8c0e2f";
-/** Where the renderer is told to write, joined the way the pipeline joins it on this OS. */
-const VIDEO_PATH = path.join("/out", `${JOB_ID}.mp4`);
-const request = { url: "https://shop.example.com/products/runner", platform: "tiktok", lang: "sq" } as const;
+const part = (name: string) => ({ name, about: name });
+const manifest = KitManifestSchema.parse({
+  sets: {
+    "ridge-rider": { about: "r", cameras: [part("push-in"), part("crane-out")], safeCamera: "push-in", moods: [...MOODS], actors: [part("birds")], options: {} },
+    castle: { about: "c", cameras: [part("orbit-aerial"), part("gate-push")], safeCamera: "orbit-aerial", moods: [...MOODS], actors: [part("crowd")], options: {} },
+  },
+  overlays: [part("wait")],
+  fallback: { set: "ridge-rider", camera: "push-in" },
+});
 
-const product: Product = {
-  url: request.url,
-  name: "Tree Runner NZ",
-  price: 70,
-  currency: "USD",
-  images: ["https://cdn.example.com/broken.jpg", "https://cdn.example.com/runner.jpg"],
-  description: "A light everyday sneaker.",
+const script: Script = {
+  title: "Torvioll", hook: "Three thousand riders hid.", mood: "battle", fiction: false,
+  lines: ["Three thousand riders hid.", "The army marched in.", "Then the trap closed.", "Krujë still stands."].map((t) => ({ display: t, spoken: t })),
+  claims: [], caption: { description: "The ambush at Torvioll in 1444.", hashtags: ["#history", "#albania", "#skanderbeg"], sources: [{ title: "Wikipedia", url: "https://en.wikipedia.org/wiki/Battle_of_Torvioll" }] },
 };
+const words = script.lines.map((line, i) => ({ w: line.display.split(" ")[0]!, s: i * 3 + 0.25, e: i * 3 + 0.6, line: i + 1 }));
+const voice: VoiceTrack = { wavPath: "voice.wav", words, segments: words.map((w) => ({ start: w.s, end: w.e + 2, text: "x" })), durationSeconds: 13.2 };
+const shot = (cueLine: number, set = "castle", camera = "gate-push"): Shot => ({ cueLine, cueWord: words[cueLine - 1]!.w, set, camera, mood: "battle", actors: [], options: {}, letterbox: false });
+const shots = { shots: [shot(1, "ridge-rider", "crane-out"), shot(2), shot(3), shot(4, "ridge-rider", "crane-out")] };
 
-const copy: CopyResult = {
-  copy: { slogan: "Rehati në çdo hap", shortDescription: "Atlete të lehta.", styleId: "clean", brandColor: "#2D6A4F" },
-  source: "model",
-  attempts: 1,
-  problems: [],
-  model: "gemini-3.6-flash",
-};
-
-/** Fake ports: the first image fails to download, the second works; the renderer and store record calls. */
-function fakePorts(read: ProductReadResult = { ok: true, product, fromCache: false }) {
-  const saved: VideoJob[] = [];
-  const download = vi.fn<ProductImageDownloader["download"]>(async (imageUrl, { dir, baseName }) => {
-    if (imageUrl.includes("broken")) throw new Error("Image download failed (404)");
-    return `${dir}/${baseName}.jpg`;
-  });
-  const render = vi.fn(async ({ outPath }: VideoRenderRequest) => ({
-    path: outPath, width: 1080, height: 1920, durationSeconds: 12, fps: 30, sizeBytes: 3_800_000,
-  }));
-  const ports: VideoMakerPorts = {
-    reader: { read: vi.fn(async () => read) },
-    copywriter: { write: vi.fn(async () => copy) },
-    images: { download },
-    renderer: { render },
-    jobs: {
-      save: vi.fn(async (job: VideoJob) => (saved.push(structuredClone(job)), `/out/${job.id}.json`)),
-      load: vi.fn(async (jobId: string) => saved.find((job) => job.id === jobId)),
-    },
-    outputDir: "/out",
-    newJobId: () => JOB_ID,
-    now: () => new Date("2026-11-24T10:00:00Z"),
+function ports(over: { director?: Partial<Director>; bad?: number[] } = {}) {
+  const jobs = new Map<string, VideoJob>();
+  const director: Director = {
+    classify: vi.fn(async () => "factual" as const),
+    write: vi.fn(async () => script),
+    shorten: vi.fn(async () => script),
+    // These videos use the ready sets: the design can't be used.
+    design: vi.fn(async () => { throw new InvalidReplyError("no places"); }),
+    redesign: vi.fn(async () => { throw new InvalidReplyError("no places"); }),
+    direct: vi.fn(async () => shots),
+    review: vi.fn(async () => ({ shots: [] })),
+    ...over.director,
   };
-  return { ports, render, download, saved };
+  const built: (typeof shots)[] = [];
+  const p = {
+    director,
+    researcher: { research: vi.fn(async () => ({ kind: "factual" as const, facts: [], sources: [] })) },
+    voice: { speak: vi.fn(async () => voice) },
+    score: { compose: vi.fn(async () => ({ musicPath: "m.wav", sfxPath: "s.wav", hits: {} })) },
+    scenes: { manifest: () => manifest, build: vi.fn(async (input: { shots: typeof shots }) => (built.push(input.shots), "scene")) },
+    renderer: {
+      stills: vi.fn(async (_dir: string, times: readonly number[]) => ({ sheetPaths: ["sheet.jpg"], framePaths: times.map(String), bad: over.bad ?? [] })),
+      render: vi.fn(async ({ outPath }: { outPath: string }) => ({ path: outPath, width: 1080, height: 1920, durationSeconds: 13.8, fps: 30, sizeBytes: 1000 })),
+    },
+    jobs: { save: async (job: VideoJob) => (jobs.set(job.id, structuredClone(job)), `${job.id}.json`), load: async (id: string) => jobs.get(id) },
+    outputDir: mkdtempSync(path.join(tmpdir(), "shikoai-make-")),
+  } satisfies VideoMakerPorts;
+  return { ...p, built };
 }
 
-async function make(ports: VideoMakerPorts, styleId?: "bold") {
-  const events: VideoJobEvent[] = [];
-  const result = await createVideoMaker(ports).makeVideo({ ...request, styleId }, { onEvent: (event) => events.push(event) });
-  return { result, events, types: events.map((event) => event.type) };
-}
+const request = { prompt: "The Battle of Torvioll", seconds: 30 };
 
 describe("makeVideo", () => {
-  it("scrapes, writes, renders with the AI's style and reports each step", async () => {
-    const { ports, render } = fakePorts();
-    const { result, types, events } = await make(ports);
-
-    expect(types).toEqual(["scraping", "writing", "rendering", "done"]);
-    expect(events[2]).toMatchObject({ styleId: "clean", styleChosenBy: "ai", platform: "tiktok", jobId: JOB_ID });
-    expect(result).toMatchObject({ ok: true, videoPath: VIDEO_PATH, jobPath: `/out/${JOB_ID}.json` });
-    expect(render).toHaveBeenCalledWith(expect.objectContaining({ styleId: "clean", platform: "tiktok", outPath: VIDEO_PATH }));
+  it("reports the steps in order and saves the video, caption and record", async () => {
+    const p = ports();
+    const events: VideoJobEvent[] = [];
+    const made = await createVideoMaker(p).makeVideo(request, { onEvent: (e) => events.push(e) });
+    expect(events.map((e) => e.type)).toEqual(["researching", "writing", "voicing", "designing", "designing", "directing", "building", "checking", "rendering", "done"]);
+    expect(made.ok).toBe(true);
+    if (!made.ok) return;
+    expect(made.job.video?.durationSeconds).toBe(13.8);
+    expect(p.renderer.render.mock.calls[0]![0]).toMatchObject({ seconds: 13.8 });
+    expect(readFileSync(made.captionPath, "utf8")).toContain("Sources:\n- Wikipedia: https://en.wikipedia.org/wiki/Battle_of_Torvioll");
   });
 
-  it("renders from the downloaded local image, trying the next image when one fails", async () => {
-    const { ports, render, download } = fakePorts();
-    await make(ports);
-
-    expect(download).toHaveBeenCalledTimes(2);
-    const scene = render.mock.calls[0]?.[0].scene;
-    expect(scene).toMatchObject({ name: "Tree Runner NZ", price: 70, currency: "USD", slogan: "Rehati në çdo hap", brandColor: "#2D6A4F" });
-    expect(scene?.imageUrl).toMatch(/^file:\/\/.*\/out\/5b6f2c1e-8a3d-4f7b-9c2e-1d4a6b8c0e2f-product\.jpg$/);
+  it("hands over the job record with each event, so the title is known before the render ends", async () => {
+    const titles: Record<string, string | undefined> = {};
+    await createVideoMaker(ports()).makeVideo(request, { onEvent: (e, job) => (titles[e.type] = job.script?.title) });
+    expect(titles.writing).toBeUndefined();
+    expect(titles.voicing).toBe(script.title);
+    expect(titles.rendering).toBe(script.title);
   });
 
-  it("uses the style the user chose over the AI's", async () => {
-    const { ports, render } = fakePorts();
-    const { events } = await make(ports, "bold");
-
-    expect(events[2]).toMatchObject({ styleId: "bold", styleChosenBy: "user" });
-    expect(render.mock.calls[0]?.[0].styleId).toBe("bold");
+  it("ends a refused prompt as REFUSED without making a voice", async () => {
+    const p = ports({ director: { classify: async () => { throw new RefusedError("gore"); } } });
+    const made = await createVideoMaker(p).makeVideo(request);
+    expect(made.ok ? undefined : made.error).toEqual({ step: "researching", code: "REFUSED", message: "gore" });
+    expect(p.voice.speak).not.toHaveBeenCalled();
   });
 
-  it("saves the job JSON with every input: request, product, copy, style, image, scene, video and events", async () => {
-    const { ports, saved } = fakePorts();
-    await make(ports);
-
-    expect(saved).toHaveLength(1);
-    expect(saved[0]).toMatchObject({
-      id: JOB_ID,
-      status: "done",
-      request,
-      product,
-      copy,
-      styleId: "clean",
-      styleChosenBy: "ai",
-      imagePath: `/out/${JOB_ID}-product.jpg`,
-      video: { path: VIDEO_PATH, width: 1080, height: 1920 },
-    });
-    expect(saved[0]?.events.map((event) => event.type)).toEqual(["scraping", "writing", "rendering", "done"]);
+  it("ends with the exact quota message when every model is out of quota", async () => {
+    const made = await createVideoMaker(ports({ director: { write: async () => { throw new QuotaError(); } } })).makeVideo(request);
+    expect(made.ok ? undefined : made.error).toEqual({ step: "writing", code: "QUOTA", message: QUOTA_MESSAGE });
   });
 
-  it("stops at a typed scraping error, says so in a failed event, and still saves the job", async () => {
-    const blocked = { ok: false as const, error: { code: "BLOCKED" as const, message: "The shop refused", url: request.url } };
-    const { ports, render, saved } = fakePorts(blocked);
-    const { result, types } = await make(ports);
-
-    expect(types).toEqual(["scraping", "failed"]);
-    expect(result).toMatchObject({ ok: false, error: { step: "scraping", code: "BLOCKED", message: "The shop refused" } });
-    expect(render).not.toHaveBeenCalled();
-    expect(saved[0]).toMatchObject({ status: "failed", error: { step: "scraping", code: "BLOCKED" } });
+  it("uses the safe shot list when the director's shots can't be used", async () => {
+    const made = await createVideoMaker(ports({ director: { direct: async () => { throw new InvalidReplyError("x"); } } })).makeVideo(request);
+    expect(made.ok).toBe(true);
+    expect(made.job.shots?.shots[0]).toMatchObject({ set: "ridge-rider", camera: "push-in", cueLine: 1 });
   });
 
-  it("never throws when rendering fails: the job ends as failed while rendering", async () => {
-    const { ports } = fakePorts();
-    ports.renderer.render = vi.fn(async () => Promise.reject(new Error("hyperframes check found clipped text")));
-    const { result, types } = await make(ports);
-
-    expect(types).toEqual(["scraping", "writing", "rendering", "failed"]);
-    expect(result).toMatchObject({ ok: false, error: { step: "rendering", message: "hyperframes check found clipped text" } });
+  it("gives a shot that stays blank its set's safe camera, then the kit's fallback", async () => {
+    const made = await createVideoMaker(ports({ bad: [1] })).makeVideo(request);
+    expect(made.job.shots?.shots[1]).toMatchObject({ set: "ridge-rider", camera: "push-in" });
+    expect(made.job.fixes).toEqual(["shot 2: blank still, safe camera", "shot 2: blank still, safe camera"]);
   });
 
-  it("fails while rendering when no product image downloads", async () => {
-    const { ports } = fakePorts({ ok: true, fromCache: true, product: { ...product, images: ["https://cdn.example.com/broken.jpg"] } });
-    const { result } = await make(ports);
-
-    expect(result).toMatchObject({ ok: false, error: { step: "rendering", message: expect.stringContaining("No product image") } });
-  });
-
-  it("refuses an invalid request before doing anything", async () => {
-    const { ports } = fakePorts();
-    const maker = createVideoMaker(ports);
-
-    await expect(maker.makeVideo({ ...request, url: "not a link" })).rejects.toThrow();
-    expect(ports.reader.read).not.toHaveBeenCalled();
+  it("applies a camera the reviewer asks for once, and keeps the rest", async () => {
+    const review = vi.fn(async () => ({ shots: [{ index: 2, verdict: "camera" as const, camera: "orbit-aerial", reason: "wall fills frame" }] }));
+    const made = await createVideoMaker(ports({ director: { review } })).makeVideo(request);
+    expect(made.job.shots?.shots[2]).toMatchObject({ set: "castle", camera: "orbit-aerial" });
+    expect(made.job.shots?.shots[1]).toMatchObject({ camera: "gate-push" });
   });
 });
 
-describe("makeVideo from an edited product", () => {
-  it("skips scraping and renders the product as the user edited it", async () => {
-    const { ports, render } = fakePorts();
-    const edited = { ...product, name: "Tree Runner (edited)", price: 65, images: ["https://cdn.example.com/runner.jpg"] };
-    const events: VideoJobEvent[] = [];
-
-    const result = await createVideoMaker(ports).makeVideo({ ...request, product: edited }, { onEvent: (event) => events.push(event) });
-
-    expect(events.map((event) => event.type)).toEqual(["writing", "rendering", "done"]);
-    expect(ports.reader.read).not.toHaveBeenCalled();
-    expect(ports.copywriter.write).toHaveBeenCalledWith({ product: edited, language: "sq" });
-    expect(render.mock.calls[0]?.[0].scene).toMatchObject({ name: "Tree Runner (edited)", price: 65 });
-    expect(result.job.request.product).toEqual(edited);
-  });
-
-  it("uses the job id the caller chose, and refuses one that is not a UUID", async () => {
-    const { ports } = fakePorts();
-    const jobId = "0f8fad5b-d9cb-469f-a165-70867728950e";
-
-    const result = await createVideoMaker(ports).makeVideo(request, { jobId });
-
-    expect(result.job.id).toBe(jobId);
-    await expect(createVideoMaker(ports).makeVideo(request, { jobId: "../../etc" })).rejects.toThrow();
-  });
-
-  it("reads a product on its own, for the user to check first", async () => {
-    const { ports } = fakePorts();
-
-    expect(await createVideoMaker(ports).readProduct(request.url)).toEqual({ ok: true, product, fromCache: false });
+describe("captionText", () => {
+  it("keeps links out of the description and notes fiction instead of sources", () => {
+    const text = captionText(script);
+    expect(text.split("\n\n")[0]).not.toMatch(/https?:/);
+    expect(captionText({ ...script, fiction: true })).toContain("Alternate history / fiction.");
+    expect(captionText({ ...script, fiction: true })).not.toContain("Sources:");
   });
 });

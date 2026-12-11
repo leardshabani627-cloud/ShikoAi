@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { runHyperframes } from "./hyperframes-cli";
-import { assertPromoFormat, type VideoFrame } from "./promo-format";
+import { assertVideoFormat, type VideoFrame } from "./video-format";
 import { probeVideo, type VideoProbe } from "./video-probe";
 
 /** HyperFrames encode presets: draft while iterating, looks for review, delivery for the final file. */
@@ -29,7 +29,7 @@ export interface RenderedVideo extends VideoProbe {
 /**
  * Renders a HyperFrames scene folder (one with an index.html) to an MP4,
  * then checks the file with ffprobe: it must exist, have the expected frame (default 1080x1920)
- * and last 10–15 s.
+ * and last 10–30 s.
  */
 export async function render(
   scenePath: string,
@@ -48,7 +48,7 @@ export async function render(
   );
 
   const video = await describeVideo(outputFile);
-  assertPromoFormat(video, options.frame);
+  assertVideoFormat(video, options.frame);
   return video;
 }
 

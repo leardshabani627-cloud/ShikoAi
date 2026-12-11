@@ -1,6 +1,5 @@
 // Every text on the page, in Shqip and English. The page picks one with useMessages().
-import type { Platform, StyleId } from "@shikoai/core";
-import type { ErrorCode } from "./job-view";
+import type { ErrorCode, VisibleStep } from "./job-view";
 import { EN } from "./messages-en";
 import { SQ } from "./messages-sq";
 
@@ -11,36 +10,52 @@ export interface FriendlyError {
   body: string;
 }
 
+/** A starting idea on the welcome screen: its card title and the prompt it fills in. */
+export interface IdeaCard {
+  title: string;
+  prompt: string;
+}
+
 export interface Messages {
-  headline: string;
-  tagline: string;
+  welcome: string;
+  ask: string;
+  newVideo: string;
   switchLanguage: string;
-  link: { title: string; placeholder: string; button: string; reading: string; hint: string };
-  product: {
+  prompt: {
     title: string;
-    hint: string;
-    name: string;
-    price: string;
-    currency: string;
-    photo: string;
-    otherPhotos: string;
-    photoLink: string;
-    description: string;
-    descriptionHint: string;
-    nameRequired: string;
-    priceInvalid: string;
-    photoInvalid: string;
+    placeholder: string;
+    length: string;
+    seconds: (n: number) => string;
+    lengthNote: (n: number) => string;
+    button: string;
+    tooShort: string;
+    ideas: string;
+    cards: readonly [IdeaCard, IdeaCard, IdeaCard];
   };
-  style: { title: string; ai: string; aiHint: string; names: Record<StyleId, string>; blurbs: Record<StyleId, string> };
-  platform: { title: string; labels: Record<Platform, string>; shapes: Record<Platform, string> };
-  language: { title: string };
-  make: { button: string; remake: string; another: string };
   progress: {
     title: string;
     hint: string;
-    steps: Record<"queued" | "writing" | "rendering" | "done", string>;
+    queued: (place: number) => string;
+    steps: Record<VisibleStep, string>;
   };
-  result: { title: string; download: string; fallbackNote: string; styleBy: (style: string, byAi: boolean) => string };
+  result: {
+    title: string;
+    download: string;
+    copyCaption: string;
+    copied: string;
+    another: string;
+    again: string;
+    note: string;
+  };
+  showcase: {
+    title: string;
+    hint: string;
+    see: string;
+    prompt: string;
+    useIt: string;
+    close: string;
+    play: (title: string) => string;
+  };
   errors: Record<ErrorCode, FriendlyError>;
   details: string;
 }

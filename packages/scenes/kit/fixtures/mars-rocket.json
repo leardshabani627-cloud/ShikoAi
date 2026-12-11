@@ -1,0 +1,103 @@
+{
+  "about": "a rocket launch from a base on Mars",
+  "shots": [
+    {
+      "camera": "crane-up",
+      "target": "rocket"
+    },
+    {
+      "camera": "low-angle",
+      "target": "rocket"
+    },
+    {
+      "camera": "pull-out",
+      "target": "base"
+    },
+    {
+      "camera": "follow",
+      "target": "satellite"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "a rocket launch from a base on Mars",
+        "ground": {
+          "kind": "mars",
+          "hills": 0.5
+        },
+        "sky": "space",
+        "items": [
+          {
+            "kind": "part",
+            "name": "rocket",
+            "x": 0,
+            "z": 0,
+            "id": "rocket",
+            "motion": {
+              "type": "rise",
+              "speed": 1
+            }
+          },
+          {
+            "kind": "part",
+            "name": "dome",
+            "x": -35,
+            "z": 15,
+            "id": "base",
+            "color": "#e8e8e8",
+            "accent": "#9aa0a8"
+          },
+          {
+            "kind": "part",
+            "name": "rock",
+            "x": 0,
+            "z": 0,
+            "repeat": {
+              "pattern": "scatter",
+              "count": 60,
+              "spread": 200
+            }
+          },
+          {
+            "kind": "part",
+            "name": "satellite",
+            "x": 30,
+            "z": -20,
+            "id": "satellite",
+            "y": 50,
+            "motion": {
+              "type": "orbit",
+              "toX": 0,
+              "toZ": 0,
+              "speed": 1
+            }
+          },
+          {
+            "kind": "part",
+            "name": "planet",
+            "x": -110,
+            "z": -140,
+            "y": 90,
+            "color": "#c9a060",
+            "accent": "#8a6a40"
+          },
+          {
+            "kind": "part",
+            "name": "moon",
+            "x": 90,
+            "z": -140,
+            "y": 70
+          },
+          {
+            "kind": "part",
+            "name": "stars",
+            "x": 0,
+            "z": 0
+          }
+        ]
+      }
+    ]
+  }
+}

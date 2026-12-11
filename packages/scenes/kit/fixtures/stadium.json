@@ -1,0 +1,110 @@
+{
+  "about": "a football stadium at night, a match under floodlights",
+  "shots": [
+    {
+      "camera": "top-down",
+      "target": "pitch"
+    },
+    {
+      "camera": "orbit",
+      "target": "pitch"
+    },
+    {
+      "camera": "push-in",
+      "target": "ball"
+    }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "a football stadium at night, a match under floodlights",
+        "ground": {
+          "kind": "grass"
+        },
+        "sky": "night",
+        "items": [
+          {
+            "kind": "part",
+            "name": "stadium",
+            "x": 0,
+            "z": 0,
+            "id": "pitch"
+          },
+          {
+            "kind": "part",
+            "name": "goal",
+            "x": 0,
+            "z": -50
+          },
+          {
+            "kind": "part",
+            "name": "goal",
+            "x": 0,
+            "z": 50,
+            "rotate": 180
+          },
+          {
+            "kind": "part",
+            "name": "ball",
+            "x": 5,
+            "z": 10,
+            "id": "ball",
+            "scale": 0.6,
+            "motion": {
+              "type": "bob",
+              "speed": 1
+            }
+          },
+          {
+            "kind": "part",
+            "name": "person",
+            "x": 0,
+            "z": 0,
+            "color": "#c0392b",
+            "repeat": {
+              "pattern": "scatter",
+              "count": 22,
+              "spread": 60
+            }
+          },
+          {
+            "kind": "part",
+            "name": "crowd",
+            "x": 0,
+            "z": 68,
+            "y": 8,
+            "repeat": {
+              "pattern": "row",
+              "count": 6,
+              "spread": 100
+            }
+          },
+          {
+            "kind": "part",
+            "name": "crowd",
+            "x": 0,
+            "z": -68,
+            "y": 8,
+            "rotate": 180,
+            "color": "#1d4f9a",
+            "repeat": {
+              "pattern": "row",
+              "count": 6,
+              "spread": 100
+            }
+          },
+          {
+            "kind": "part",
+            "name": "flag",
+            "x": 40,
+            "z": 78,
+            "color": "#1d4f9a",
+            "accent": "#ffffff",
+            "text": "stars"
+          }
+        ]
+      }
+    ]
+  }
+}

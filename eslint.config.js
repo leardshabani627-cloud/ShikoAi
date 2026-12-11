@@ -14,6 +14,9 @@ export default defineConfig(
     ".claude/",
     "reference/",
     "output/",
+    "videos/",
+    ".superpowers/",
+    "packages/scenes/kit/assets/vendor/",
   ]),
   js.configs.recommended,
   tseslint.configs.strict,
@@ -38,7 +41,13 @@ export default defineConfig(
     settings: { next: { rootDir: "apps/web" } },
   },
   {
+    // The 3D scene kit runs in the browser inside HyperFrames; plain JS, one shot per frame.
+    files: ["packages/scenes/kit/**/*.js"],
+    languageOptions: { globals: { ...globals.browser, gsap: "readonly" }, sourceType: "module" },
+  },
+  {
     files: ["**/*.test.{ts,tsx}"],
-    rules: { "max-lines-per-function": "off" },
+    // Tests index fixtures they just built; a wrong index fails the test anyway.
+    rules: { "max-lines-per-function": "off", "@typescript-eslint/no-non-null-assertion": "off" },
   },
 );

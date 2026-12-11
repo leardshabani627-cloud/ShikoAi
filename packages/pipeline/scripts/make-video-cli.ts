@@ -1,86 +1,61 @@
-// pnpm make-video <product-url> [--platform tiktok|reels|shorts|square] [--lang sq|en] [--style clean|bold|luxury] [--fresh]
-// One command from a product link to a finished video: output/<jobId>.mp4 plus output/<jobId>.json
-// with every input. Prints each step as it happens. --fresh reads the page again instead of the 24 h cache.
-import { MakeVideoRequestSchema, type MakeVideoRequest, type VideoJob, type VideoJobEvent } from "@shikoai/core";
+// One command from a prompt to a finished video, printing each step:
+//   pnpm make-video "The Battle of Torvioll" --seconds 30 [--verbose]
+// Writes output/<jobId>.mp4, output/<jobId>-caption.txt, output/<jobId>.json and the work folder output/<jobId>/.
+import { VideoRequestSchema, type VideoJobEvent } from "@shikoai/core";
 import path from "node:path";
-import { z } from "zod";
 import { createShikoVideoMaker } from "../src/index";
-import { flagValue, positionalArgs, readApiKeys, repoRoot } from "./cli-setup";
+import { flagValue, positionalArgs, readMakerSettings, repoRoot } from "./cli-setup";
 
-const USAGE =
-  "Usage: pnpm make-video <product-url> [--platform tiktok|reels|shorts|square] [--lang sq|en] [--style clean|bold|luxury] [--fresh]";
-const FLAGS_WITH_VALUES = ["platform", "lang", "style"];
+const STEP_LABELS: Record<string, string> = {
+  researching: "Facts",
+  writing: "Script",
+  voicing: "Voice",
+  designing: "Places",
+  directing: "Shots",
+  building: "Scenes",
+  checking: "Check",
+  rendering: "Render",
+};
 
-function parseRequest(args: readonly string[]): MakeVideoRequest | string {
-  const [url] = positionalArgs(args, FLAGS_WITH_VALUES);
-  if (!url) return USAGE;
-
-  const parsed = MakeVideoRequestSchema.safeParse({
-    url,
-    platform: flagValue(args, "platform") ?? "tiktok",
-    lang: flagValue(args, "lang") ?? "sq",
-    styleId: flagValue(args, "style"),
-  });
-  return parsed.success ? parsed.data : `${z.prettifyError(parsed.error)}\n${USAGE}`;
+function printEvent(event: VideoJobEvent, started: number): void {
+  const at = `${((Date.now() - started) / 1000).toFixed(0).padStart(4)} s`;
+  if (event.type === "done") return console.log(`${at}  Done`);
+  if (event.type === "failed") return console.log(`${at}  Failed (${event.error.code ?? event.error.step}): ${event.error.message}`);
+  console.log(`${at}  ${STEP_LABELS[event.type] ?? event.type}${event.note ? ` (${event.note})` : ""}`);
 }
 
-function describeEvent(event: VideoJobEvent): string {
-  switch (event.type) {
-    case "scraping":
-      return `… scraping   ${event.url}`;
-    case "writing":
-      return `… writing    copy (${event.lang}) for ${event.productName}`;
-    case "rendering":
-      return `… rendering  ${event.styleId} (picked by ${event.styleChosenBy === "ai" ? "the AI" : "you"}) for ${event.platform}`;
-    case "done":
-      return `✓ done       ${path.relative(repoRoot, event.videoPath)}`;
-    case "failed":
-      return `✗ failed     while ${event.error.step}: ${event.error.code ? `${event.error.code}: ` : ""}${event.error.message}`;
-  }
+const args = process.argv.slice(2);
+const prompt = positionalArgs(args, ["seconds"]).join(" ").trim();
+const parsed = VideoRequestSchema.safeParse({ prompt, seconds: Number(flagValue(args, "seconds") ?? 30) });
+if (!parsed.success) {
+  console.error('Usage: pnpm make-video "<what the video is about>" [--seconds 10–30]');
+  process.exit(1);
 }
 
-/** One line per event, with the seconds since the start. */
-function printEvent(event: VideoJobEvent, startedAt: number): void {
-  const seconds = `${((Date.now() - startedAt) / 1000).toFixed(1)}s`.padStart(6);
-  console.log(`${seconds}  ${describeEvent(event)}`);
+const settings = readMakerSettings();
+if (typeof settings === "string") {
+  console.error(settings);
+  process.exit(1);
 }
+if (!settings.firecrawl) console.log("FIRECRAWL_API_KEY is not set: no research, facts only as legend.");
 
-function printSummary(job: VideoJob, jobPath: string): void {
-  if (job.copy) {
-    const { slogan, brandColor } = job.copy.copy;
-    const by = job.copy.source === "model" ? (job.copy.model ?? "the model") : "safe default";
-    console.log(`\n  slogan   ${slogan}  (${by})`);
-    console.log(`  style    ${job.styleId} · ${brandColor}`);
-  }
-  if (job.video) {
-    const { width, height, durationSeconds, sizeBytes } = job.video;
-    console.log(`  video    ${width}x${height} · ${durationSeconds.toFixed(1)} s · ${(sizeBytes / 1e6).toFixed(1)} MB`);
-  }
-  console.log(`  job      ${path.relative(repoRoot, jobPath)}`);
-}
+const outputDir = path.join(repoRoot, "output");
+const maker = createShikoVideoMaker({
+  geminiApiKey: settings.gemini,
+  firecrawlApiKey: settings.firecrawl,
+  kokoroPython: settings.kokoroPython,
+  geminiModels: settings.geminiModels,
+  outputDir,
+  cacheDir: path.join(repoRoot, ".cache"),
+  log: args.includes("--verbose") ? (line) => console.log(`        ${line}`) : undefined,
+});
 
-async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  const request = parseRequest(args);
-  const keys = readApiKeys();
-  if (typeof request === "string" || typeof keys === "string") {
-    console.error(typeof request === "string" ? request : keys);
-    process.exitCode = 1;
-    return;
-  }
+const started = Date.now();
+console.log(`"${parsed.data.prompt}", up to ${parsed.data.seconds} s`);
+const made = await maker.makeVideo(parsed.data, { onEvent: (event) => printEvent(event, started) });
+if (!made.ok) process.exit(1);
 
-  const maker = createShikoVideoMaker({
-    firecrawlApiKey: keys.firecrawl,
-    geminiApiKey: keys.gemini,
-    geminiModels: keys.geminiModels,
-    outputDir: path.join(repoRoot, "output"),
-    scrapeCacheDir: args.includes("--fresh") ? undefined : path.join(repoRoot, ".cache", "scraper"),
-  });
-  const startedAt = Date.now();
-  const result = await maker.makeVideo(request, { onEvent: (event) => printEvent(event, startedAt) });
-
-  printSummary(result.job, result.jobPath);
-  if (!result.ok) process.exitCode = 2;
-}
-
-void main();
+const { job } = made;
+console.log(`\n${job.script?.title}\nHook: ${job.script?.hook}`);
+if (job.fixes?.length) console.log(`Still check fixed: ${job.fixes.join("; ")}`);
+console.log(`\nVideo:   ${made.videoPath} (${job.video?.durationSeconds.toFixed(1)} s)\nCaption: ${made.captionPath}\nRecord:  ${made.jobPath}`);

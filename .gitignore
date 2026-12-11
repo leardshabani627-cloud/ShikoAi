@@ -31,3 +31,13 @@ renders/
 
 # Scraper results cache (24 h)
 .cache/
+
+# motionforge videos: local tool copy, renders, QA stills, generated audio, reproducible scene copies
+videos/_mf/
+videos/**/renders/
+videos/**/qa/
+videos/**/audio/*.wav
+videos/**/scenes/*/assets/vendor/
+videos/**/scenes/*/assets/fonts/
+videos/**/.hyperframes/
+.superpowers/

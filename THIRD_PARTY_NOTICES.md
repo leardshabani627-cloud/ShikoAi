@@ -2,16 +2,30 @@
 
 Code, templates or assets copied or adapted from other projects are listed here, with the project name, source URL, license and what was used.
 
-## HyperFrames themes
+## three.js
 
-- **Project:** HyperFrames, https://github.com/heygen-com/hyperframes (commit `5906174`)
-- **Files used:** `themes/neutral.css`, `themes/bold.css`, `themes/editorial.css`
-- **License:** Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0. Copyright 2026 HeyGen, Inc. The project ships no NOTICE file.
-- **Where:** `packages/scenes/styles/clean/theme.css` (from neutral), `packages/scenes/styles/bold/theme.css` (from bold), `packages/scenes/styles/luxury/theme.css` (from editorial).
-- **What and how:** the 18-token theme contract (token names) and part of the values (colours, eases, beat length). Modified: each file's header says what changed (palette, fonts, px instead of cqmin units).
+- **Project:** three.js r170, https://github.com/mrdoob/three.js
+- **License:** MIT. Copyright 2010-2024 Three.js Authors.
+- **Where:** `packages/scenes/kit/assets/vendor/three.module.min.js` and `packages/scenes/kit/assets/vendor/three-addons/` (unmodified).
+- **What and how:** the 3D engine the scene kit draws with, loaded in the render browser through an import map.
 
-## Fonts (measurements only)
+## GSAP
 
-- **Fonts:** Inter, League Gothic, Archivo Black, Playfair Display, as the `@fontsource` builds embedded in the `hyperframes` CLI 0.9.86.
+- **Project:** GSAP 3.15.1, https://gsap.com
+- **License:** GreenSock standard license, https://gsap.com/standard-license (free, commercial use included).
+- **Where:** `packages/scenes/kit/assets/vendor/gsap.min.js` (unmodified).
+- **What and how:** the timeline for text, captions, counters and the end card; HyperFrames seeks it frame by frame.
+
+## mf-three (motionforge)
+
+- **Project:** motionforge `engines/hyperframes/three/mf-three.js`
+- **License:** MIT. © 2026 motionforge contributors.
+- **Where:** `packages/scenes/kit/assets/vendor/mf-three.js` (unmodified); the film grain `packages/scenes/kit/assets/grain.png` comes from the same engine.
+- **What and how:** helpers that run a three.js layer inside a HyperFrames scene (renderer setup, seeking by time).
+
+## Fonts
+
+- **Fonts:** Cinzel (700, 900) and Inter (500, 800), latin and latin-ext, as the `@fontsource` woff2 builds.
 - **License:** SIL Open Font License 1.1.
-- **Where:** `packages/scenes/src/font-widths.generated.ts` holds character advance widths measured from those fonts, to fit text before rendering. No font data is copied; HyperFrames draws the fonts at render time.
+- **Where:** `packages/scenes/kit/assets/fonts/` (unmodified).
+- **What and how:** Cinzel for titles and the hook, Inter for captions and labels.
