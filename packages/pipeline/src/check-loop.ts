@@ -12,7 +12,7 @@ import {
   type WordTiming,
 } from "@shikoai/core";
 import path from "node:path";
-import { reviewedShot, safeShot, voidShot } from "./shot-fixes";
+import { isDarkByDesign, reviewedShot, safeShot, voidShot } from "./shot-fixes";
 
 export interface CheckLoopInput {
   shots: ShotList;
@@ -62,9 +62,12 @@ interface Round {
   fixes: string[];
 }
 
-/** One shot after the still check: blank → safe camera; a reviewer's camera or set; a rejected place → rebuild once, then the void. */
+/**
+ * One shot after the still check: blank → safe camera (not the title void, which is dark by design); a reviewer's
+ * camera or set; a rejected place → rebuild once, then the void.
+ */
 function fixShot(shot: Shot, index: number, round: Round): Shot {
-  if (round.bad.includes(index)) {
+  if (round.bad.includes(index) && !isDarkByDesign(shot.set)) {
     round.fixes.push(`shot ${index + 1}: blank still, safe camera`);
     return safeShot(shot, round.manifest);
   }

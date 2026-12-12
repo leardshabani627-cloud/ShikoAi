@@ -5,6 +5,9 @@ export const placeSets = (manifest: KitManifest): string[] => Object.keys(manife
 const isPlace = (manifest: KitManifest, setName: string) => Boolean(manifest.sets[setName]?.options.target);
 const VOID: [string, string] = ["title-void", "push"];
 
+/** The title void is black on purpose (embers behind one big word or number): the brightness check doesn't apply. */
+export const isDarkByDesign = (setName: string) => setName === VOID[0];
+
 /** The mood a set can show: the shot's own if the set has it, else the set's first (a place has only its sky). */
 const moodFor = (manifest: KitManifest, setName: string, mood: Mood): Mood => {
   const moods = manifest.sets[setName]?.moods ?? [];
