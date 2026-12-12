@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { countSpokenWords, spokenWordBudget } from "./script";
 import { VideoJobEventSchema } from "./video-job";
-import { VideoRequestSchema } from "./video-request";
+import { PROMPT_LETTERS, VideoRequestSchema } from "./video-request";
 
 describe("VideoRequestSchema", () => {
   it("defaults to 30 seconds and trims the prompt", () => {
@@ -12,6 +12,12 @@ describe("VideoRequestSchema", () => {
     expect(VideoRequestSchema.safeParse({ prompt: "ab" }).success).toBe(false);
     expect(VideoRequestSchema.safeParse({ prompt: "Rome", seconds: 31 }).success).toBe(false);
     expect(VideoRequestSchema.safeParse({ prompt: "Rome", seconds: 9 }).success).toBe(false);
+  });
+
+  it("takes a long description of up to 3000 letters (about 500 words), not more", () => {
+    expect(PROMPT_LETTERS).toEqual({ min: 3, max: 3000 });
+    expect(VideoRequestSchema.safeParse({ prompt: "a".repeat(3000) }).success).toBe(true);
+    expect(VideoRequestSchema.safeParse({ prompt: "a".repeat(3001) }).success).toBe(false);
   });
 });
 

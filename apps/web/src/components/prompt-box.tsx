@@ -1,11 +1,14 @@
 "use client";
+import { PROMPT_LETTERS } from "@shikoai/core";
 import type { ReactNode, Ref } from "react";
 import { useMessages, useUiLanguage } from "@/lib/ui-language";
 import { useSpeechInput } from "@/lib/use-speech-input";
 import { MicButton } from "./mic-button";
 import { Spinner } from "./ui";
 
-const MAX_LETTERS = 500;
+const MAX_LETTERS = PROMPT_LETTERS.max;
+/** From here on the box shows how many letters are left to use. */
+const NEAR_LIMIT = MAX_LETTERS - 500;
 
 interface PromptBoxProps {
   ref: Ref<HTMLTextAreaElement>;
@@ -14,7 +17,7 @@ interface PromptBoxProps {
   busy: boolean;
   onChange: (prompt: string) => void;
   onSubmit: () => void;
-  /** Chips in the bottom row (length, what every video gets); without them the row shows the letter count. */
+  /** Chips in the bottom row (length, what every video gets); without them the row always shows the letter count. */
   tools?: ReactNode;
 }
 
@@ -50,11 +53,8 @@ export function PromptBox({ ref, prompt, invalid, busy, onChange, onSubmit, tool
       />
       <div className="mt-3 flex items-end justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          {tools ?? (
-            <span className="text-xs tabular-nums text-muted/70">
-              {prompt.length}/{MAX_LETTERS}
-            </span>
-          )}
+          {tools}
+          {(!tools || prompt.length >= NEAR_LIMIT) && <LetterCount letters={prompt.length} />}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {speech.supported && <MicButton listening={speech.listening} label={speech.listening ? t.prompt.stopSpeaking : t.prompt.speak} onPress={speech.listening ? speech.stop : speech.start} />}
@@ -100,7 +100,7 @@ function PromptText({ ref, prompt, invalid, onType, onEnter }: PromptTextProps) 
           event.preventDefault();
           onEnter();
         }}
-        className="block w-full resize-none bg-transparent text-base leading-relaxed text-ink outline-none placeholder:text-muted/80 sm:text-lg"
+        className="block max-h-[40dvh] min-h-[3.5rem] w-full resize-none overflow-y-auto bg-transparent text-base field-sizing-content leading-relaxed text-ink outline-none placeholder:text-muted/80 sm:text-lg"
       />
     </>
   );
@@ -128,4 +128,9 @@ function SendButton({ ready, busy, label }: { ready: boolean; busy: boolean; lab
       )}
     </button>
   );
+}
+
+/** "2640/3000": the letters used, red at the limit. */
+function LetterCount({ letters }: { letters: number }) {
+  return <span className={`text-xs tabular-nums ${letters >= MAX_LETTERS ? "text-danger" : "text-muted/70"}`}>{letters}/{MAX_LETTERS}</span>;
 }

@@ -94,7 +94,7 @@ export const EN: Messages = {
     play: (title) => `Play “${title}”`,
   },
   errors: {
-    INVALID_INPUT: { title: "Write a little more", body: "Tell us what the video should be about, in a few words (up to 500 characters)." },
+    INVALID_INPUT: { title: "Write a little more", body: "Tell us what the video should be about, in a few words (up to 3000 characters)." },
     REFUSED: { title: "We can't make this video", body: "ShikoAi doesn't make sexual content, hate, gore or attacks on real people." },
     QUOTA: { title: "Free daily limit reached, try again tomorrow", body: "The free AI we use has run out of requests for today." },
     INVALID_REPLY: { title: "The AI's answer didn't work", body: "This happens now and then. Try again, maybe with a few more words." },

@@ -27,7 +27,7 @@ plus the description, hashtags and sources for the post.
 
 | You give | You get |
 | --- | --- |
-| A prompt, up to 500 characters | `output/<jobId>.mp4`: 1080×1920, 30 fps, 10–30 s, with voice, captions, music, effects and 3D scenes |
+| A prompt, up to 3000 characters (about 500 words) | `output/<jobId>.mp4`: 1080×1920, 30 fps, 10–30 s, with voice, captions, music, effects and 3D scenes |
 | A length: 15, 20 or 30 s | `output/<jobId>-caption.txt`: a description, hashtags and the sources, ready to post |
 | | `output/<jobId>.json`: every input and decision, so a video can be traced and rebuilt |
 

@@ -6,7 +6,7 @@ The shared domain language of ShikoAi: prompt → script → voice → shots →
 
 | File | Exports |
 | --- | --- |
-| `src/video-request.ts` | `VideoRequest` (`{ prompt: 3–500 chars, seconds: 10–30, default 30 }`), `VIDEO_SECONDS`, `VIDEO_FRAME` (1080×1920, 30 fps), `SAFE_BAND` (where text may sit) |
+| `src/video-request.ts` | `VideoRequest` (`{ prompt: 3–3000 chars, seconds: 10–30, default 30 }`), `PROMPT_LETTERS`, `VIDEO_SECONDS`, `VIDEO_FRAME` (1080×1920, 30 fps), `SAFE_BAND` (where text may sit) |
 | `src/research.ts` | `Research` (`{ kind: factual \| fiction, facts, sources }`), `Fact`, `Source` |
 | `src/script.ts` | `Script` (`title`, `hook`, `lines` with `display` and `spoken` text, `claims` marked `fact` or `legend`, `mood`, `caption` with description, hashtags and sources, `fiction`), `MOODS`, `spokenWordBudget(seconds)`, `countSpokenWords` |
 | `src/timing.ts` | `WordTiming`, `Segment`, `VoiceTrack` (the voice file, its words and length) |

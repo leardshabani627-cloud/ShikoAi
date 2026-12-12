@@ -94,7 +94,7 @@ export const SQ: Messages = {
     play: (title) => `Luaj „${title}“`,
   },
   errors: {
-    INVALID_INPUT: { title: "Shkruaj pak më shumë", body: "Thuaj për çfarë do të jetë videoja, me disa fjalë (deri në 500 shkronja)." },
+    INVALID_INPUT: { title: "Shkruaj pak më shumë", body: "Thuaj për çfarë do të jetë videoja, me disa fjalë (deri në 3000 shkronja)." },
     REFUSED: { title: "Këtë video nuk e bëjmë", body: "ShikoAi nuk bën përmbajtje seksuale, urrejtje, dhunë të rëndë ose sulme ndaj njerëzve të vërtetë." },
     QUOTA: { title: "U arrit kufiri falas i ditës, provo nesër", body: "AI falas që përdorim i ka mbaruar kërkesat për sot." },
     INVALID_REPLY: { title: "Përgjigja e AI-së nuk funksionoi", body: "Ndodh herë pas here. Provo përsëri, ndoshta me disa fjalë më shumë." },
