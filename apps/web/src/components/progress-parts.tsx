@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
+import { useCallback, useState } from "react";
 import type { StepState, VisibleStep } from "@/lib/job-view";
+import { shownScene } from "@/lib/scene-viewer";
 import { useMessages } from "@/lib/ui-language";
+import { SceneViewer } from "./scene-viewer";
 import { Spinner } from "./ui";
 
 /** The six steps as sentences: done ones ticked, the running one lit with what it is building. */
@@ -47,20 +50,26 @@ function StepMark({ state }: { state: StepState }) {
 /** The scenes so far, one still per shot, appearing as the shot check takes them. */
 export function SceneStills({ urls }: { urls: string[] }) {
   const t = useMessages();
+  const [picked, setPicked] = useState<number>();
+  const close = useCallback(() => setPicked(undefined), []);
   return (
     <figure className="flex flex-col gap-2.5">
       <figcaption className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{t.progress.stills}</figcaption>
       <div className="no-scrollbar -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1">
         {urls.map((url, index) => (
-          <div
+          <button
             key={url}
-            className="still-in relative aspect-[9/16] w-[4.5rem] shrink-0 snap-start overflow-hidden rounded-xl bg-raise ring-1 ring-white/10"
+            type="button"
+            onClick={() => setPicked(index)}
+            aria-label={t.progress.openScene(index + 1)}
+            className="still-in relative aspect-[9/16] w-[4.5rem] shrink-0 cursor-zoom-in snap-start overflow-hidden rounded-xl bg-raise ring-1 ring-white/10 transition hover:ring-2 hover:ring-white/40 focus-visible:ring-2 focus-visible:ring-accent"
             style={{ animationDelay: `${index * 70}ms` }}
           >
             <Image src={url} alt="" fill sizes="72px" className="object-cover" />
-          </div>
+          </button>
         ))}
       </div>
+      <SceneViewer urls={urls} index={shownScene(picked, urls.length)} onIndex={setPicked} onClose={close} />
     </figure>
   );
 }

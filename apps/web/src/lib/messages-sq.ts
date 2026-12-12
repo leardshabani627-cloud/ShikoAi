@@ -39,6 +39,10 @@ export const SQ: Messages = {
     },
     building: (place) => `Po ndërtojmë: ${place}`,
     stills: "Skenat e tua deri tani",
+    scene: (n, total) => `Skena ${n} / ${total}`,
+    openScene: (n) => `Hap skenën ${n}`,
+    previousScene: "Skena e mëparshme",
+    nextScene: "Skena tjetër",
   },
   myVideos: {
     title: "Videot e tua",

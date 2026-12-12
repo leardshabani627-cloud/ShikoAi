@@ -39,6 +39,10 @@ export const EN: Messages = {
     },
     building: (place) => `Building: ${place}`,
     stills: "Your scenes so far",
+    scene: (n, total) => `Scene ${n} / ${total}`,
+    openScene: (n) => `Open scene ${n}`,
+    previousScene: "Previous scene",
+    nextScene: "Next scene",
   },
   myVideos: {
     title: "Your videos",

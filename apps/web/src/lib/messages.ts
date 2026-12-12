@@ -52,6 +52,11 @@ export interface Messages {
     steps: Record<VisibleStep, string>;
     building: (place: string) => string;
     stills: string;
+    /** The scene viewer: "Scene 2 / 6", a tile's label, the arrows. */
+    scene: (n: number, total: number) => string;
+    openScene: (n: number) => string;
+    previousScene: string;
+    nextScene: string;
   };
   myVideos: {
     title: string;
