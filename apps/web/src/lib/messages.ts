@@ -75,6 +75,8 @@ export interface Messages {
     download: string;
     copyCaption: string;
     copied: string;
+    /** When the browser won't copy: the caption is shown to copy by hand. */
+    copyFailed: string;
     another: string;
     again: string;
     note: string;

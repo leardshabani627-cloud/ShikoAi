@@ -78,6 +78,7 @@ export const EN: Messages = {
     title: "Your video is ready",
     download: "Download",
     copyCaption: "Copy caption",
+    copyFailed: "The browser didn't allow copying. Select the text below and copy it.",
     copied: "Caption copied",
     another: "Make another video",
     again: "Try again",

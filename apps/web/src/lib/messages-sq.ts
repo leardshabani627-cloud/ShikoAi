@@ -78,6 +78,7 @@ export const SQ: Messages = {
     title: "Videoja jote është gati",
     download: "Shkarko",
     copyCaption: "Kopjo përshkrimin",
+    copyFailed: "Shfletuesi nuk lejoi kopjimin. Zgjidhe tekstin më poshtë dhe kopjoje.",
     copied: "Përshkrimi u kopjua",
     another: "Bëj një video tjetër",
     again: "Provo përsëri",

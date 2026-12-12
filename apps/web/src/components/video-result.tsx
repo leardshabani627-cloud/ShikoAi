@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
-import { fetchCaption } from "@/lib/api-client";
+import { useEffect, useRef } from "react";
 import type { JobView } from "@/lib/job-view";
 import { useMessages } from "@/lib/ui-language";
+import { useCaptionCopy } from "@/lib/use-caption-copy";
 import { Button } from "./ui";
 
 interface VideoResultProps {
@@ -15,15 +15,7 @@ interface VideoResultProps {
 export function VideoResult({ job, onAgain, onAnother }: VideoResultProps) {
   const t = useMessages();
   const { video } = job;
-  const [copied, setCopied] = useState(false);
-
-  const copyCaption = async () => {
-    const text = job.captionUrl && (await fetchCaption(job.captionUrl));
-    if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2500);
-  };
+  const { copied, failed, caption, copy } = useCaptionCopy(job.captionUrl);
 
   return (
     <div className="flex flex-col gap-4">
@@ -44,10 +36,11 @@ export function VideoResult({ job, onAgain, onAnother }: VideoResultProps) {
         {t.result.download}
       </a>
       {job.captionUrl && (
-        <Button variant="secondary" onClick={copyCaption} aria-live="polite">
+        <Button variant="secondary" onClick={copy} aria-live="polite">
           {copied ? `✓ ${t.result.copied}` : t.result.copyCaption}
         </Button>
       )}
+      {failed && caption && <CaptionToCopy text={caption} note={t.result.copyFailed} />}
       <p className="text-center text-xs text-muted">{t.result.note}</p>
       <Button variant="ghost" onClick={onAnother}>
         {t.result.another}
@@ -55,6 +48,30 @@ export function VideoResult({ job, onAgain, onAnother }: VideoResultProps) {
       <Button variant="ghost" onClick={onAgain} className="-mt-3">
         {t.result.again}
       </Button>
+    </div>
+  );
+}
+
+/** When the browser won't copy: the caption in a box, scrolled into view and selected, so Ctrl+C copies it. */
+function CaptionToCopy({ text, note }: { text: string; note: string }) {
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    box.current?.focus();
+    box.current?.select();
+  }, []);
+  return (
+    <div className="flex flex-col gap-2">
+      <p role="alert" className="text-sm text-muted">
+        {note}
+      </p>
+      <textarea
+        ref={box}
+        readOnly
+        value={text}
+        rows={6}
+        onFocus={(event) => event.currentTarget.select()}
+        className="w-full resize-none rounded-2xl border border-line bg-raise p-3 text-sm leading-relaxed text-ink outline-none focus:border-white/25"
+      />
     </div>
   );
 }
