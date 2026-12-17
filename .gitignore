@@ -20,7 +20,7 @@ coverage/
 next-env.d.ts
 
 # Tooling and OS
-.claude/settings.local.json
+.claude/
 *.log
 .DS_Store
 Thumbs.db
