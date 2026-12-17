@@ -140,7 +140,7 @@ describe("built places", () => {
     const manifest = loadKitManifest();
     const dir = path.join(kitDir(), "fixtures");
     const fixtures = readdirSync(dir).filter((name) => name.endsWith(".json"));
-    expect(fixtures).toHaveLength(6);
+    expect(fixtures).toHaveLength(7);
     const parts = new Set<string>();
     const moves = new Set<string>();
     for (const name of fixtures) {

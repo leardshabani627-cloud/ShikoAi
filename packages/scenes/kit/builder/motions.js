@@ -35,8 +35,14 @@ export function applyMotion(entry, motion, t) {
   const base = entry.transforms[0], first = moved(motion, base, t, 0);
   if (!entry.instanced) { placeObject(entry.object, first); return [first.x - base.x, first.y - base.y, first.z - base.z]; }
   if (!PER_INSTANCE.has(motion.type)) { entry.object.position.set(first.x - base.x, first.y - base.y, first.z - base.z); return [first.x - base.x, first.y - base.y, first.z - base.z]; }
+  if (entry.people) {
+    entry.object.children.forEach((holder, i) => placeObject(holder, moved(motion, entry.transforms[i], t, i)));
+    return [first.x - base.x, first.y - base.y, first.z - base.z];
+  }
   for (const mesh of entry.object.children) {
-    entry.transforms.forEach((tr, i) => setInstance(mesh, i, moved(motion, tr, t, i)));
+    // A model repeat splits its copies over its looks: each mesh knows which transforms it draws.
+    const indices = mesh.userData.indices ?? entry.transforms.map((_, i) => i);
+    indices.forEach((ti, k) => setInstance(mesh, k, moved(motion, entry.transforms[ti], t, ti)));
     mesh.instanceMatrix.needsUpdate = true;
   }
   return [first.x - base.x, first.y - base.y, first.z - base.z];

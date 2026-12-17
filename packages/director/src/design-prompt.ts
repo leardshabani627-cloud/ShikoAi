@@ -1,6 +1,6 @@
-import { GROUND_KINDS, MOODS, PLACE_LIMITS, SHAPES, type KitManifest, type Place, type Research, type Script } from "@shikoai/core";
+import { GROUND_KINDS, MODEL_ACTIONS, MODEL_LIMITS, MOODS, PLACE_LIMITS, SHAPES, type KitManifest, type Place, type Research, type Script } from "@shikoai/core";
 
-export const DESIGN_SYSTEM = `You are the set designer of a short vertical 3D video. You build the places it happens in from a kit of low-poly parts and simple shapes, as JSON. A camera will later fly through them.
+export const DESIGN_SYSTEM = `You are the set designer of a short vertical 3D video. You build the places it happens in from a library of real 3D models, a kit of low-poly parts and simple shapes, as JSON. A camera will later fly through them.
 Rules:
 - One place per distinct setting of the story (1 to ${PLACE_LIMITS.places}), ids "place-1", "place-2", … in story order. Most videos need 1 or 2.
 - Build first and big, near the centre (x and z close to 0), the subject the viewer must recognise: the monument, the flag, the rocket, the stadium. Give it an "id" so the camera can aim at it. Give an id to everything a shot may show close.
@@ -11,11 +11,16 @@ Rules:
 - Real places: approximate them honestly with what the kit has (a capital: blocks, a main square, its known monument); never invent details that would pass as fact. Fiction may be imaginative.
 - No logos and no real people's faces. Colours as "#rrggbb"; leave color out to use a part's natural colour.
 - "sky" is the light: pick the mood that fits the story (night for celebrations with lights, dawn for beginnings, space for space, studio for data, noon or day for plain daylight).
-- Motions: drive (cars, planes: toX/toZ is where they go), rise (rockets), orbit (satellites, round toX/toZ), spin (globes), bob, wave, pulse.`;
+- Motions: drive (cars, planes: toX/toZ is where they go), rise (rockets), orbit (satellites, round toX/toZ), spin (globes), bob, wave, pulse.
+- Prefer a model (kind "model") whenever one fits: they look far better than parts and shapes. Models are already real size (each says how big), keep their own colours (no color) and face +z; use scale only to vary them a little. A repeat mixes a model's looks.
+- People: the animated models (man, woman, soldier, …) with an "action" (${MODEL_ACTIONS.join(", ")}). Someone who sits needs a chair or bench under them and y at its seat height (0.45 for a chair or bench). Walkers get a drive motion. At most ${MODEL_LIMITS.people} animated people and ${MODEL_LIMITS.copies} model copies per place; for big crowds use the part "crowd".
+- Small things (cups, food, laptops) stand on a table or counter: y at its top (0.75 for a table, 0.9 for a counter or kitchen, 1.05 for a bar) and give them an id so a close-up can find them.`;
 
 function kitParts(manifest: KitManifest): string {
   const parts = manifest.parts.map((part) => `- ${part.name}: ${part.about}`);
+  const models = manifest.models.map((model) => `- ${model.name}${model.animated ? " (animated)" : ""}: ${model.about}`);
   return [
+    ...(models.length > 0 ? [`Models (kind "model"; real size, base on the ground, front toward +z):\n${models.join("\n")}`] : []),
     `Parts (kind "part"; base on the ground, front toward +z):\n${parts.join("\n")}`,
     `Shapes (kind "shape", size [width, height, depth] in metres): ${SHAPES.join(", ")}`,
     `Grounds: ${GROUND_KINDS.join(", ")} (hills 0–1 raise the land beyond 70 m). Skies: ${MOODS.join(", ")}.`,

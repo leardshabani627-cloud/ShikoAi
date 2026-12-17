@@ -1,10 +1,10 @@
-import { GROUND_KINDS, MOODS, PLACE_LIMITS, SHAPES, scenePlanSchemaFor, type KitManifest, type Place, type ScenePlan } from "@shikoai/core";
+import { GROUND_KINDS, MODEL_ACTIONS, MOODS, PLACE_LIMITS, SHAPES, scenePlanSchemaFor, type KitManifest, type Place, type ScenePlan } from "@shikoai/core";
 import { z } from "zod";
 
 // What Gemini answers for a design, loose on purpose: the kit's exact rules are checked after tidying.
 const Hex = z.string();
 const ItemReplySchema = z.object({
-  kind: z.enum(["part", "shape"]),
+  kind: z.enum(["part", "shape", "model"]),
   name: z.string(),
   id: z.string().optional(),
   x: z.number(),
@@ -19,6 +19,7 @@ const ItemReplySchema = z.object({
   text: z.string().optional(),
   repeat: z.object({ pattern: z.enum(["scatter", "row", "ring", "grid"]), count: z.int(), spread: z.number() }).optional(),
   motion: z.object({ type: z.enum(["spin", "bob", "drive", "rise", "orbit", "wave", "pulse"]), toX: z.number().optional(), toZ: z.number().optional(), speed: z.number().optional() }).optional(),
+  action: z.enum(MODEL_ACTIONS).optional(),
 });
 const PlaceReplySchema = z.object({
   id: z.string(),
@@ -53,27 +54,30 @@ function fitItem(item: ItemReply): ItemReply {
   };
 }
 
-/** The reply's loose fields made exact: numbers in range, a size only as [w, h, d], ids as slugs, empty strings dropped. */
+/** The reply's loose fields made exact: numbers in range, a size only as [w, h, d], ids as slugs, empty strings dropped; a model keeps its own colours and only a person acts. */
 function tidy(place: PlaceReply): unknown {
   const hills = optional(place.ground.hills, (value) => within(value, 0, 1));
   return {
     ...place,
     ground: { ...place.ground, ...(hills === undefined ? {} : { hills }) },
-    items: place.items.map(fitItem).map(({ size, id, text, color, accent, ...item }) => ({
+    items: place.items.map(fitItem).map(({ size, id, text, color, accent, action, ...item }) => ({
       ...item,
       ...(size?.length === 3 ? { size } : {}),
       ...(id && idOf(id) ? { id: idOf(id) } : {}),
       ...(text?.trim() ? { text } : {}),
-      ...(color ? { color } : {}),
-      ...(accent ? { accent } : {}),
+      ...(color && item.kind !== "model" ? { color } : {}),
+      ...(accent && item.kind !== "model" ? { accent } : {}),
+      ...(action && item.kind === "model" ? { action } : {}),
     })),
   };
 }
 
 /** The last resort after a repair: leave out what the kit can't draw, so the rest of the place still gets built. */
 function buildableOnly(place: PlaceReply, manifest: KitManifest): PlaceReply {
-  const known = (item: ItemReply) =>
-    item.kind === "part" ? manifest.parts.some((part) => part.name === item.name) : (SHAPES as readonly string[]).includes(item.name);
+  const known = (item: ItemReply) => {
+    if (item.kind === "model") return manifest.models.some((model) => model.name === item.name);
+    return item.kind === "part" ? manifest.parts.some((part) => part.name === item.name) : (SHAPES as readonly string[]).includes(item.name);
+  };
   const ids = new Set<string>();
   let texts = 0;
   const items = place.items.filter(known).map((item) => {

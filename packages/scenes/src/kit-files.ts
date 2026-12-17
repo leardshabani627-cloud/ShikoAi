@@ -1,5 +1,5 @@
-import { KitManifestSchema, type KitManifest } from "@shikoai/core";
-import { readFileSync } from "node:fs";
+import { KitManifestSchema, type KitManifest, type KitModel } from "@shikoai/core";
+import { existsSync, readFileSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,19 @@ export function loadKitManifest(): KitManifest {
   return cached;
 }
 
-/** Copies the kit's runtime files (not the manifest) into a composition folder. */
+/** Copies the model files a video uses (not the whole library) into its folder, with each pack's colour textures. */
+export async function copyModels(dir: string, models: readonly KitModel[]): Promise<void> {
+  const library = path.join(kitDir(), "models");
+  const files = new Set(models.flatMap((model) => model.files));
+  const packs = new Set([...files].map((file) => file.split("/")[0] ?? ""));
+  for (const file of files) await cp(path.join(library, file), path.join(dir, "models", file));
+  for (const pack of packs) {
+    const textures = path.join(library, pack, "Textures");
+    if (existsSync(textures)) await cp(textures, path.join(dir, "models", pack, "Textures"), { recursive: true });
+  }
+}
+
+/** Copies the kit's runtime files (not the manifest or the model library) into a composition folder. */
 export async function copyKit(dir: string): Promise<void> {
   const kit = kitDir();
   for (const entry of ["assets", "engine", "sets", "builder", "kit.css"]) {

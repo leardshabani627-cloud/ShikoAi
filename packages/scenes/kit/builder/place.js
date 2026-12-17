@@ -7,6 +7,7 @@ import { skyDome, skyUniforms } from "../engine/sky.js";
 import { cameraMove } from "./camera-moves.js";
 import { makeGround } from "./ground.js";
 import { buildItem } from "./items.js";
+import { animatePeople, buildModelItem } from "./models.js";
 import { applyMotion } from "./motions.js";
 import { mat, textPanel, textTexture } from "./primitives.js";
 
@@ -31,16 +32,16 @@ function lights(scene, span) {
   return { sun, hemi };
 }
 
-function assemble(place, parts, renderer) {
+function assemble(place, parts, models, renderer) {
   const scene = new THREE.Scene(), sky = skyUniforms();
   environment(renderer, scene, 0.45); // so metal and glass reflect something instead of rendering black
   scene.add(skyDome(sky, 2500)); scene.fog = new THREE.Fog(0, 100, 600);
   const camera = new THREE.PerspectiveCamera(FOV, ASPECT, 0.1, 5000);
   const { mesh, heightAt } = makeGround(place.ground);
   if (mesh) scene.add(mesh);
-  const ctx = { rng: rng(`shikoai-${place.id}`), mat, text: textTexture, panel: textPanel };
+  const ctx = { rng: rng(`shikoai-${place.id}`), mat, text: textTexture, panel: textPanel, models };
   const items = place.items.map((item) => {
-    const built = buildItem(item, ctx, parts, heightAt);
+    const built = item.kind === "model" ? buildModelItem(item, ctx, heightAt) : buildItem(item, ctx, parts, heightAt);
     scene.add(built.object);
     const box = new THREE.Box3().setFromObject(built.object);
     return { item, ...built, box, sphere: box.getBoundingSphere(new THREE.Sphere()) };
@@ -82,16 +83,17 @@ function light(built, renderer, mood, focus, camPos) {
   renderer.toneMappingExposure = mood.exp; renderer.setClearColor(0x000000, 1);
 }
 
-/** A built place as a kit set: `draw` renders the shot and returns true (the medieval world is not drawn). */
-export function buildPlace(place, parts) {
+/** A built place as a kit set: `draw` renders the shot and returns true (the medieval world is not drawn). `models` are the loaded looks. */
+export function buildPlace(place, parts, models = {}) {
   let built = null;
   return {
     cameras: {},
     draw(renderer, t, u, shot) {
-      built ??= assemble(place, parts, renderer);
+      built ??= assemble(place, parts, models, renderer);
       // Motions restart with each shot, so a launch or a drive is seen from its start in every cut.
       const local = Math.max(0, t - (shot.t ?? 0));
       const offsets = built.items.map((entry) => applyMotion(entry, entry.item.motion, local));
+      for (const entry of built.items) animatePeople(entry, local);
       const target = targetOf(built, shot, offsets);
       const move = cameraMove(shot.camera, target, { min: built.box.min.toArray(), max: built.box.max.toArray() }, u);
       const pos = clear(built, move.pos, target), look = new THREE.Vector3(...move.look);

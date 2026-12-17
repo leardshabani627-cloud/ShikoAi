@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { KitModelSchema } from "./kit-model";
 import { MoodSchema } from "./script";
 
 /** A named part of the kit with a sentence the director reads to choose it. */
@@ -29,6 +30,8 @@ export const KitManifestSchema = z
     parts: z.array(KitPartSchema).default([]),
     /** The camera moves of a built place, aimed at an item; `establishing` is the safe one. */
     moves: z.array(KitPartSchema).default([]),
+    /** Real 3D models Gemini can place (CC0 packs by Kenney), each with its files and real-size scale. */
+    models: z.array(KitModelSchema).default([]),
   })
   .superRefine((manifest, ctx) => {
     for (const [name, set] of Object.entries(manifest.sets)) {

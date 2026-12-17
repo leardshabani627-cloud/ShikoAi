@@ -1,8 +1,18 @@
-import { kitProblems, manifestWithPlaces, timeShots, type CompositionBuilder, type CompositionInput, type ScenePlan, type TimedShot } from "@shikoai/core";
+import {
+  kitProblems,
+  manifestWithPlaces,
+  timeShots,
+  usedModels,
+  type CompositionBuilder,
+  type CompositionInput,
+  type KitModel,
+  type ScenePlan,
+  type TimedShot,
+} from "@shikoai/core";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { compositionHtml } from "./composition-html";
-import { copyKit, loadKitManifest } from "./kit-files";
+import { copyKit, copyModels, loadKitManifest } from "./kit-files";
 
 /** The values data.js hands to the kit's runtime. */
 export interface CompositionData {
@@ -13,6 +23,15 @@ export interface CompositionData {
   VIDEO: { duration: number; hook: string; title: string };
   /** The places Gemini designed; the kit builds each one as a set. */
   PLACES?: ScenePlan;
+  /** The real models those places use, by name: their files, scale, turn and whether they animate. */
+  MODELS?: Record<string, Omit<KitModel, "name" | "about">>;
+}
+
+/** The catalogue entries the places use, keyed by name, without the director's sentence. */
+function modelData(input: CompositionInput): CompositionData["MODELS"] {
+  const used = usedModels(input.places, loadKitManifest());
+  if (used.length === 0) return undefined;
+  return Object.fromEntries(used.map((model) => [model.name, { files: model.files, scale: model.scale, turn: model.turn, animated: model.animated }]));
 }
 
 /** Everything the kit needs, with each shot placed on the timeline. Throws CueNotFoundError for a bad cue. */
@@ -21,6 +40,7 @@ export function compositionData(input: CompositionInput): CompositionData {
   const problems = input.shots.shots.flatMap((shot, index) => kitProblems(shot, manifest).map((p) => `shot ${index}: ${p}`));
   if (problems.length > 0) throw new Error(`The shot list uses parts the kit doesn't have:\n${problems.join("\n")}`);
 
+  const models = modelData(input);
   return {
     WORDS: input.voice.words,
     SEGMENTS: input.voice.segments,
@@ -28,6 +48,7 @@ export function compositionData(input: CompositionInput): CompositionData {
     HITS: input.hits,
     VIDEO: { duration: input.seconds, hook: input.script.hook, title: input.script.title },
     ...(input.places ? { PLACES: input.places } : {}),
+    ...(models ? { MODELS: models } : {}),
   };
 }
 
@@ -47,6 +68,7 @@ export function createKitBuilder(): CompositionBuilder {
       const data = compositionData(input);
       await mkdir(dir, { recursive: true });
       await copyKit(dir);
+      await copyModels(dir, usedModels(input.places, loadKitManifest()));
       await writeFile(path.join(dir, "index.html"), compositionHtml(input.seconds), "utf8");
       await writeFile(path.join(dir, "data.js"), dataScript(data), "utf8");
       return dir;

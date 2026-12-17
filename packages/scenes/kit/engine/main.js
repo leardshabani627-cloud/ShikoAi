@@ -12,10 +12,12 @@ import battlefield from "../sets/battlefield.js";
 import titleVoid from "../sets/title-void.js";
 import { buildPlace } from "../builder/place.js";
 import { PARTS } from "../builder/parts/index.js";
+import { loadModels } from "../builder/models.js";
 
 const SETS = { "ridge-rider": ridgeRider, valley, castle, battlefield, "title-void": titleVoid };
-// The places Gemini designed for this video, each drawn in its own scene.
-for (const place of window.PLACES?.places ?? []) SETS[place.id] = buildPlace(place, PARTS);
+// The places Gemini designed for this video, each drawn in its own scene, with the real models they use (loaded first).
+const models = loadModels(window.PLACES?.places, window.MODELS);
+for (const place of window.PLACES?.places ?? []) SETS[place.id] = buildPlace(place, PARTS, models.looks);
 const SHOTS = window.SHOTS, HITS = window.HITS || {};
 const lb = document.getElementById("lb");
 
@@ -38,4 +40,4 @@ function draw(t) {
   applyEffects(t, mood, flags);
   renderer.render(scene, camera);
 }
-onSeek(draw, document.fonts.ready);
+onSeek(draw, Promise.all([document.fonts.ready, models.ready]));

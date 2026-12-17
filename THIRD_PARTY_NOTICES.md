@@ -29,3 +29,10 @@ Code, templates or assets copied or adapted from other projects are listed here,
 - **License:** SIL Open Font License 1.1.
 - **Where:** `packages/scenes/kit/assets/fonts/` (unmodified).
 - **What and how:** Cinzel for titles and the hook, Inter for captions and labels.
+
+## Kenney 3D model packs
+
+- **Project:** Kenney asset packs, https://kenney.nl (Furniture Kit, Food Kit, Car Kit, City Kit Commercial, City Kit Suburban, Castle Kit, Nature Kit, Space Kit, Holiday Kit, Watercraft Kit, Mini Characters).
+- **License:** Creative Commons Zero (CC0), public domain. Credit is not required; we give it anyway: models by Kenney (www.kenney.nl).
+- **Where:** `packages/scenes/kit/models/<pack>/`: a selection of the packs' glTF (.glb) files, unmodified, with each pack's `Textures/colormap.png` and its `License.txt`.
+- **What and how:** the real 3D models Gemini places in built places (`models` in `kit-manifest.json`), scaled to real size by the kit; the Mini Characters' own animation clips make people walk, sit and act.

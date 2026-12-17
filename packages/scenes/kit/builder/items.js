@@ -45,14 +45,20 @@ export function setInstance(mesh, i, tr) {
   mesh.setMatrixAt(i, m4);
 }
 
-function instanced(prototype, transforms) {
-  const group = new THREE.Group();
-  for (const { material, geometry } of mergedByMaterial(prototype)) {
+/** One instanced mesh per material of the prototype; `indices` says which of the item's transforms each copy is. */
+export function instancedLook(prototype, transforms, indices) {
+  return mergedByMaterial(prototype).map(({ material, geometry }) => {
     const mesh = new THREE.InstancedMesh(geometry, material, transforms.length);
     transforms.forEach((tr, i) => setInstance(mesh, i, tr));
     mesh.castShadow = true; mesh.receiveShadow = true; mesh.computeBoundingBox(); mesh.computeBoundingSphere();
-    group.add(mesh);
-  }
+    if (indices) mesh.userData.indices = indices;
+    return mesh;
+  });
+}
+
+function instanced(prototype, transforms) {
+  const group = new THREE.Group();
+  for (const mesh of instancedLook(prototype, transforms)) group.add(mesh);
   return group;
 }
 

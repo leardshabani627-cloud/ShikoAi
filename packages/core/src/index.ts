@@ -1,4 +1,5 @@
 export * from "./kit-manifest";
+export * from "./kit-model";
 export * from "./research";
 export * from "./script";
 export * from "./shot-list";

@@ -33,7 +33,7 @@ Node 22+, TypeScript (strict), pnpm workspaces, Next.js App Router + Tailwind CS
 | `packages/research` | Facts and sources (Firecrawl search, 24 h cache) |
 | `packages/director` | Gemini: classify, write, shorten, direct, review stills; the claim check |
 | `packages/audio` | Kokoro voice with word timings, the code-made score and effects, the FFmpeg mix |
-| `packages/scenes` | The 3D scene kit (`kit/`: sets, cameras, moods, actors, timeline; `builder/`: places built from 49 parts with 13 camera moves) and the composition builder |
+| `packages/scenes` | The 3D scene kit (`kit/`: sets, cameras, moods, actors, timeline; `builder/`: places built from 199 real 3D models and 49 parts with 13 camera moves) and the composition builder |
 | `packages/renderer` | HyperFrames render and stills, ffprobe checks |
 | `packages/pipeline` | Connects everything: prompt → mp4 (`makeVideo`, the composition root, the `make-video` and `kit:check` commands) |
 | `videos/` | Hand-made videos and the Kokoro Python venv (`videos/.venv-tts`). Not part of the app |
@@ -97,7 +97,7 @@ Brand: see brand.json in this folder.
 - TypeScript is pinned to 6.0.x because typescript-eslint does not support TypeScript 7 yet.
 - `apps/web/next.config.ts` loads the root `.env`, so there is one env file for the whole repo.
 - Video format constants live in `core`: `VIDEO_FRAME` (1080×1920, 30 fps), `VIDEO_SECONDS` (10–30) and `SAFE_BAND`. Don't hard-code them elsewhere.
-- The scene kit is plain browser JavaScript in `packages/scenes/kit/`: every frame a pure function of time, seeded randomness only. A new set, camera, part or move goes into `kit-manifest.json` too (that is the director's menu) and must pass `pnpm kit:check` (a new part also goes into a fixture in `kit/fixtures/`).
+- The scene kit is plain browser JavaScript in `packages/scenes/kit/`: every frame a pure function of time, seeded randomness only. A new set, camera, part, move or model goes into `kit-manifest.json` too (that is the director's menu) and must pass `pnpm kit:check` (a new part also goes into a fixture in `kit/fixtures/`).
 - `KOKORO_PYTHON` in `.env` points at a Python with `kokoro_onnx` and `soundfile` (default `videos/.venv-tts`).
 - Gemini API through the official `@google/genai` SDK, free-tier models tried in order: `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (the next one when a model is busy or out of quota). `GEMINI_MODEL` in `.env` replaces the list (comma-separated).
 - Rendering needs FFmpeg and Chrome on the machine. Run the HyperFrames CLI as `npx hyperframes`.

@@ -567,5 +567,1768 @@
       "name": "flag-kosovo",
       "about": "the flag of Kosovo on a 12 m pole (blue, the gold map, six white stars)"
     }
+  ],
+  "models": [
+    {
+      "name": "chair",
+      "about": "wooden chair, 0.9 m tall",
+      "files": [
+        "furniture/chair.glb"
+      ],
+      "scale": 1.9149
+    },
+    {
+      "name": "office-chair",
+      "about": "office chair on wheels, 1 m tall",
+      "files": [
+        "furniture/chairDesk.glb"
+      ],
+      "scale": 1.6447
+    },
+    {
+      "name": "armchair",
+      "about": "cushioned armchair, 0.8 m tall",
+      "files": [
+        "furniture/loungeChair.glb"
+      ],
+      "scale": 1.8478
+    },
+    {
+      "name": "sofa",
+      "about": "three-seat sofa, 0.8 m tall",
+      "files": [
+        "furniture/loungeSofa.glb"
+      ],
+      "scale": 1.8478
+    },
+    {
+      "name": "corner-sofa",
+      "about": "L-shaped corner sofa, 0.8 m tall",
+      "files": [
+        "furniture/loungeSofaCorner.glb"
+      ],
+      "scale": 1.8478
+    },
+    {
+      "name": "wooden-desk",
+      "about": "wooden desk with a drawer, 0.8 m tall",
+      "files": [
+        "furniture/desk.glb"
+      ],
+      "scale": 1.9792
+    },
+    {
+      "name": "table",
+      "about": "rectangular wooden table, 0.8 m tall",
+      "files": [
+        "furniture/table.glb"
+      ],
+      "scale": 2.2936
+    },
+    {
+      "name": "round-table",
+      "about": "round table, 0.8 m tall",
+      "files": [
+        "furniture/tableRound.glb"
+      ],
+      "scale": 2.0436
+    },
+    {
+      "name": "dining-table",
+      "about": "table with a white tablecloth, 0.8 m tall",
+      "files": [
+        "furniture/tableCloth.glb"
+      ],
+      "scale": 2.2936
+    },
+    {
+      "name": "coffee-table",
+      "about": "low coffee table, 0.4 m tall",
+      "files": [
+        "furniture/tableCoffee.glb"
+      ],
+      "scale": 1.9565
+    },
+    {
+      "name": "bench",
+      "about": "wooden bench with a backrest (courtrooms, churches, waiting rooms; put several in rows), 1 m tall",
+      "files": [
+        "furniture/bench.glb"
+      ],
+      "scale": 2.0213
+    },
+    {
+      "name": "bookcase",
+      "about": "open bookshelf, 2 m tall",
+      "files": [
+        "furniture/bookcaseOpen.glb"
+      ],
+      "scale": 2.2727
+    },
+    {
+      "name": "books",
+      "about": "a stack of books, 0.2 m tall",
+      "files": [
+        "furniture/books.glb"
+      ],
+      "scale": 2.1154
+    },
+    {
+      "name": "bed",
+      "about": "double bed, 0.9 m tall",
+      "files": [
+        "furniture/bedDouble.glb"
+      ],
+      "scale": 2.4
+    },
+    {
+      "name": "bunk-bed",
+      "about": "bunk bed, 1.7 m tall",
+      "files": [
+        "furniture/bedBunk.glb"
+      ],
+      "scale": 2
+    },
+    {
+      "name": "fridge",
+      "about": "fridge, 1.8 m tall",
+      "files": [
+        "furniture/kitchenFridge.glb"
+      ],
+      "scale": 1.9565
+    },
+    {
+      "name": "stove",
+      "about": "kitchen stove with oven, 0.9 m tall",
+      "files": [
+        "furniture/kitchenStove.glb"
+      ],
+      "scale": 2
+    },
+    {
+      "name": "kitchen-counter",
+      "about": "kitchen cabinet with a counter top, 0.9 m tall",
+      "files": [
+        "furniture/kitchenCabinet.glb"
+      ],
+      "scale": 2
+    },
+    {
+      "name": "kitchen-sink",
+      "about": "kitchen counter with a sink, 0.9 m tall",
+      "files": [
+        "furniture/kitchenSink.glb"
+      ],
+      "scale": 1.8367
+    },
+    {
+      "name": "coffee-machine",
+      "about": "espresso coffee machine (put it on a counter, y 0.9), 0.4 m tall",
+      "files": [
+        "furniture/kitchenCoffeeMachine.glb"
+      ],
+      "scale": 2.2599
+    },
+    {
+      "name": "microwave",
+      "about": "microwave oven, 0.3 m tall",
+      "files": [
+        "furniture/kitchenMicrowave.glb"
+      ],
+      "scale": 1.6667
+    },
+    {
+      "name": "bar-counter",
+      "about": "bar counter, 1.1 m tall",
+      "files": [
+        "furniture/kitchenBar.glb"
+      ],
+      "scale": 2.5
+    },
+    {
+      "name": "bar-stool",
+      "about": "bar stool, 0.7 m tall",
+      "files": [
+        "furniture/stoolBar.glb"
+      ],
+      "scale": 1.7241
+    },
+    {
+      "name": "floor-lamp",
+      "about": "floor lamp, 1.6 m tall",
+      "files": [
+        "furniture/lampRoundFloor.glb"
+      ],
+      "scale": 1.8605
+    },
+    {
+      "name": "table-lamp",
+      "about": "table lamp, 0.4 m tall",
+      "files": [
+        "furniture/lampRoundTable.glb"
+      ],
+      "scale": 1.4331
+    },
+    {
+      "name": "computer",
+      "about": "computer monitor (on a desk, y 0.76), 0.4 m tall",
+      "files": [
+        "furniture/computerScreen.glb"
+      ],
+      "scale": 1.5306
+    },
+    {
+      "name": "laptop",
+      "about": "open laptop, 0.2 m tall",
+      "files": [
+        "furniture/laptop.glb"
+      ],
+      "scale": 1.4815
+    },
+    {
+      "name": "tv",
+      "about": "flat TV on a stand, 0.8 m tall",
+      "files": [
+        "furniture/televisionModern.glb"
+      ],
+      "scale": 1.7582
+    },
+    {
+      "name": "old-tv",
+      "about": "old box TV, 0.6 m tall",
+      "files": [
+        "furniture/televisionVintage.glb"
+      ],
+      "scale": 2.2222
+    },
+    {
+      "name": "potted-plant",
+      "about": "potted plant, 1 m tall",
+      "files": [
+        "furniture/pottedPlant.glb"
+      ],
+      "scale": 1.5291
+    },
+    {
+      "name": "small-plant",
+      "about": "small houseplant, 0.4 m tall",
+      "files": [
+        "furniture/plantSmall1.glb",
+        "furniture/plantSmall2.glb",
+        "furniture/plantSmall3.glb"
+      ],
+      "scale": 2.5
+    },
+    {
+      "name": "rug",
+      "about": "rectangular rug, 2.4 m long",
+      "files": [
+        "furniture/rugRectangle.glb"
+      ],
+      "scale": 1.5287
+    },
+    {
+      "name": "round-rug",
+      "about": "round rug, 2 m long",
+      "files": [
+        "furniture/rugRound.glb"
+      ],
+      "scale": 2.1739
+    },
+    {
+      "name": "doorway",
+      "about": "door frame, 2.1 m tall",
+      "files": [
+        "furniture/doorway.glb"
+      ],
+      "scale": 2.0792
+    },
+    {
+      "name": "wall-panel",
+      "about": "straight room wall, 2 m wide (line several up to build a room), 2.7 m tall",
+      "files": [
+        "furniture/wall.glb"
+      ],
+      "scale": 2.093
+    },
+    {
+      "name": "wall-window",
+      "about": "room wall with a window, 2 m wide, 2.7 m tall",
+      "files": [
+        "furniture/wallWindow.glb"
+      ],
+      "scale": 2.093
+    },
+    {
+      "name": "wall-door",
+      "about": "room wall with a doorway, 2 m wide, 2.7 m tall",
+      "files": [
+        "furniture/wallDoorway.glb"
+      ],
+      "scale": 2.093
+    },
+    {
+      "name": "stairs",
+      "about": "indoor stairs, 2.7 m tall",
+      "files": [
+        "furniture/stairs.glb"
+      ],
+      "scale": 2.0149
+    },
+    {
+      "name": "bathtub",
+      "about": "bathtub, 0.6 m tall",
+      "files": [
+        "furniture/bathtub.glb"
+      ],
+      "scale": 1.4286
+    },
+    {
+      "name": "toilet",
+      "about": "toilet, 0.8 m tall",
+      "files": [
+        "furniture/toilet.glb"
+      ],
+      "scale": 1.7738
+    },
+    {
+      "name": "shower",
+      "about": "shower cabin, 2.1 m tall",
+      "files": [
+        "furniture/shower.glb"
+      ],
+      "scale": 1.9196
+    },
+    {
+      "name": "washing-machine",
+      "about": "washing machine, 0.8 m tall",
+      "files": [
+        "furniture/washer.glb"
+      ],
+      "scale": 1.8085
+    },
+    {
+      "name": "coat-rack",
+      "about": "standing coat rack, 1.8 m tall",
+      "files": [
+        "furniture/coatRackStanding.glb"
+      ],
+      "scale": 2.3377
+    },
+    {
+      "name": "trash-can",
+      "about": "trash can, 0.6 m tall",
+      "files": [
+        "furniture/trashcan.glb"
+      ],
+      "scale": 1.4019
+    },
+    {
+      "name": "cardboard-box",
+      "about": "cardboard box, 0.4 m tall",
+      "files": [
+        "furniture/cardboardBoxClosed.glb",
+        "furniture/cardboardBoxOpen.glb"
+      ],
+      "scale": 1.4235
+    },
+    {
+      "name": "speaker",
+      "about": "tall loudspeaker, 1 m tall",
+      "files": [
+        "furniture/speaker.glb"
+      ],
+      "scale": 1.5723
+    },
+    {
+      "name": "teddy-bear",
+      "about": "teddy bear, 0.4 m tall",
+      "files": [
+        "furniture/bear.glb"
+      ],
+      "scale": 0.7778
+    },
+    {
+      "name": "coffee-cup",
+      "about": "cup of coffee, 0.1 m tall",
+      "files": [
+        "food/cup-coffee.glb"
+      ],
+      "scale": 0.6429
+    },
+    {
+      "name": "mug",
+      "about": "mug, 0.1 m tall",
+      "files": [
+        "food/mug.glb"
+      ],
+      "scale": 0.3663
+    },
+    {
+      "name": "tea-cup",
+      "about": "tea cup, 0.1 m tall",
+      "files": [
+        "food/cup-tea.glb"
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "wine-glass",
+      "about": "wine glass, 0.2 m tall",
+      "files": [
+        "food/glass-wine.glb"
+      ],
+      "scale": 0.4
+    },
+    {
+      "name": "glass",
+      "about": "drinking glass, 0.1 m tall",
+      "files": [
+        "food/glass.glb"
+      ],
+      "scale": 0.4211
+    },
+    {
+      "name": "wine-bottle",
+      "about": "wine bottle, 0.3 m tall",
+      "files": [
+        "food/wine-red.glb",
+        "food/wine-white.glb"
+      ],
+      "scale": 0.4292
+    },
+    {
+      "name": "soda-can",
+      "about": "soda can, 0.1 m tall",
+      "files": [
+        "food/soda-can.glb"
+      ],
+      "scale": 0.3419
+    },
+    {
+      "name": "soda-bottle",
+      "about": "soda bottle, 0.3 m tall",
+      "files": [
+        "food/soda-bottle.glb"
+      ],
+      "scale": 0.5172
+    },
+    {
+      "name": "plate",
+      "about": "dinner plate, 0.3 m long",
+      "files": [
+        "food/plate-dinner.glb"
+      ],
+      "scale": 0.3027
+    },
+    {
+      "name": "bowl",
+      "about": "bowl, 0.2 m long",
+      "files": [
+        "food/bowl.glb"
+      ],
+      "scale": 0.2759
+    },
+    {
+      "name": "soup",
+      "about": "bowl of soup, 0.2 m long",
+      "files": [
+        "food/bowl-soup.glb"
+      ],
+      "scale": 0.2759
+    },
+    {
+      "name": "pizza",
+      "about": "pizza, 0.3 m long",
+      "files": [
+        "food/pizza.glb"
+      ],
+      "scale": 0.38
+    },
+    {
+      "name": "pizza-box",
+      "about": "pizza box, 0.4 m long",
+      "files": [
+        "food/pizza-box.glb"
+      ],
+      "scale": 0.3782
+    },
+    {
+      "name": "burger",
+      "about": "burger, 0.1 m long",
+      "files": [
+        "food/burger.glb",
+        "food/burger-cheese.glb",
+        "food/burger-double.glb"
+      ],
+      "scale": 0.297
+    },
+    {
+      "name": "fries",
+      "about": "fries, 0.1 m tall",
+      "files": [
+        "food/fries.glb"
+      ],
+      "scale": 0.3518
+    },
+    {
+      "name": "hot-dog",
+      "about": "hot dog, 0.2 m long",
+      "files": [
+        "food/hot-dog.glb"
+      ],
+      "scale": 0.3072
+    },
+    {
+      "name": "sandwich",
+      "about": "sandwich, 0.1 m long",
+      "files": [
+        "food/sandwich.glb"
+      ],
+      "scale": 0.3456
+    },
+    {
+      "name": "taco",
+      "about": "taco, 0.1 m long",
+      "files": [
+        "food/taco.glb"
+      ],
+      "scale": 0.3521
+    },
+    {
+      "name": "sushi",
+      "about": "sushi, 0.1 m long",
+      "files": [
+        "food/sushi-salmon.glb",
+        "food/maki-salmon.glb",
+        "food/maki-vegetable.glb"
+      ],
+      "scale": 0.2985
+    },
+    {
+      "name": "croissant",
+      "about": "croissant, 0.1 m long",
+      "files": [
+        "food/croissant.glb"
+      ],
+      "scale": 0.2929
+    },
+    {
+      "name": "bread",
+      "about": "loaf of bread, 0.2 m long",
+      "files": [
+        "food/loaf.glb",
+        "food/loaf-round.glb"
+      ],
+      "scale": 0.431
+    },
+    {
+      "name": "baguette",
+      "about": "baguette, 0.6 m long",
+      "files": [
+        "food/loaf-baguette.glb"
+      ],
+      "scale": 0.7229
+    },
+    {
+      "name": "cake",
+      "about": "cake, 0.2 m long",
+      "files": [
+        "food/cake-birthday.glb",
+        "food/cake.glb"
+      ],
+      "scale": 0.3443
+    },
+    {
+      "name": "cupcake",
+      "about": "cupcake, 0.1 m tall",
+      "files": [
+        "food/cupcake.glb",
+        "food/muffin.glb"
+      ],
+      "scale": 0.1887
+    },
+    {
+      "name": "donut",
+      "about": "donut, 0.1 m long",
+      "files": [
+        "food/donut-sprinkles.glb",
+        "food/donut-chocolate.glb",
+        "food/donut.glb"
+      ],
+      "scale": 0.3534
+    },
+    {
+      "name": "cookie",
+      "about": "cookie, 0.1 m long",
+      "files": [
+        "food/cookie-chocolate.glb",
+        "food/cookie.glb"
+      ],
+      "scale": 0.5714
+    },
+    {
+      "name": "ice-cream",
+      "about": "ice cream cone, 0.2 m tall",
+      "files": [
+        "food/ice-cream-cne.glb"
+      ],
+      "scale": 0.604
+    },
+    {
+      "name": "apple",
+      "about": "apple, 0.1 m tall",
+      "files": [
+        "food/apple.glb"
+      ],
+      "scale": 0.4188
+    },
+    {
+      "name": "banana",
+      "about": "banana, 0.2 m long",
+      "files": [
+        "food/banana.glb"
+      ],
+      "scale": 0.3175
+    },
+    {
+      "name": "orange",
+      "about": "orange, 0.1 m tall",
+      "files": [
+        "food/orange.glb"
+      ],
+      "scale": 0.479
+    },
+    {
+      "name": "watermelon",
+      "about": "watermelon, 0.3 m long",
+      "files": [
+        "food/watermelon.glb"
+      ],
+      "scale": 0.6593
+    },
+    {
+      "name": "strawberry",
+      "about": "strawberry, 0 m tall",
+      "files": [
+        "food/strawberry.glb"
+      ],
+      "scale": 0.2198
+    },
+    {
+      "name": "grapes",
+      "about": "bunch of grapes, 0.1 m tall",
+      "files": [
+        "food/grapes.glb"
+      ],
+      "scale": 0.3546
+    },
+    {
+      "name": "pineapple",
+      "about": "pineapple, 0.3 m tall",
+      "files": [
+        "food/pineapple.glb"
+      ],
+      "scale": 0.6356
+    },
+    {
+      "name": "carrot",
+      "about": "carrot, 0.2 m long",
+      "files": [
+        "food/carrot.glb"
+      ],
+      "scale": 0.5831
+    },
+    {
+      "name": "tomato",
+      "about": "tomato, 0.1 m tall",
+      "files": [
+        "food/tomato.glb"
+      ],
+      "scale": 0.4895
+    },
+    {
+      "name": "cheese",
+      "about": "wheel of cheese, 0.2 m long",
+      "files": [
+        "food/cheese.glb"
+      ],
+      "scale": 0.2941
+    },
+    {
+      "name": "fish",
+      "about": "fish, 0.4 m long",
+      "files": [
+        "food/fish.glb"
+      ],
+      "scale": 0.6441
+    },
+    {
+      "name": "steak",
+      "about": "cooked steak, 0.2 m long",
+      "files": [
+        "food/meat-cooked.glb"
+      ],
+      "scale": 0.3478
+    },
+    {
+      "name": "roast-turkey",
+      "about": "roast turkey, 0.4 m long",
+      "files": [
+        "food/turkey.glb"
+      ],
+      "scale": 0.4215
+    },
+    {
+      "name": "cooking-pot",
+      "about": "cooking pot, 0.2 m tall",
+      "files": [
+        "food/pot-stew.glb"
+      ],
+      "scale": 0.6925
+    },
+    {
+      "name": "frying-pan",
+      "about": "frying pan, 0.4 m long",
+      "files": [
+        "food/frying-pan.glb"
+      ],
+      "scale": 0.4403
+    },
+    {
+      "name": "cutting-board",
+      "about": "cutting board, 0.4 m long",
+      "files": [
+        "food/cutting-board.glb"
+      ],
+      "scale": 0.4878
+    },
+    {
+      "name": "coconut",
+      "about": "coconut, 0.1 m tall",
+      "files": [
+        "food/coconut.glb"
+      ],
+      "scale": 0.6048
+    },
+    {
+      "name": "pumpkin",
+      "about": "pumpkin, 0.3 m tall",
+      "files": [
+        "food/pumpkin.glb"
+      ],
+      "scale": 1.31
+    },
+    {
+      "name": "salad",
+      "about": "bowl of salad, 0.2 m long",
+      "files": [
+        "food/salad.glb"
+      ],
+      "scale": 0.3793
+    },
+    {
+      "name": "chocolate",
+      "about": "chocolate bar, 0.2 m long",
+      "files": [
+        "food/chocolate.glb"
+      ],
+      "scale": 0.5137
+    },
+    {
+      "name": "egg",
+      "about": "egg, 0.1 m tall",
+      "files": [
+        "food/egg.glb"
+      ],
+      "scale": 0.3636
+    },
+    {
+      "name": "cocktail",
+      "about": "cocktail, 0.2 m tall",
+      "files": [
+        "food/cocktail.glb"
+      ],
+      "scale": 0.3557
+    },
+    {
+      "name": "iced-coffee",
+      "about": "iced coffee, 0.2 m tall",
+      "files": [
+        "food/frappe.glb"
+      ],
+      "scale": 0.4008
+    },
+    {
+      "name": "barrel",
+      "about": "wooden barrel, 1 m tall",
+      "files": [
+        "food/barrel.glb"
+      ],
+      "scale": 1.4728
+    },
+    {
+      "name": "sedan",
+      "about": "family car, 4.6 m long",
+      "files": [
+        "cars/sedan.glb"
+      ],
+      "scale": 1.8039
+    },
+    {
+      "name": "sports-car",
+      "about": "sports car, 4.4 m long",
+      "files": [
+        "cars/sedan-sports.glb",
+        "cars/hatchback-sports.glb"
+      ],
+      "scale": 1.7255
+    },
+    {
+      "name": "suv",
+      "about": "SUV, 4.8 m long",
+      "files": [
+        "cars/suv.glb",
+        "cars/suv-luxury.glb"
+      ],
+      "scale": 1.7778
+    },
+    {
+      "name": "taxi",
+      "about": "taxi, 4.6 m long",
+      "files": [
+        "cars/taxi.glb"
+      ],
+      "scale": 1.6727
+    },
+    {
+      "name": "police-car",
+      "about": "police car, 4.8 m long",
+      "files": [
+        "cars/police.glb"
+      ],
+      "scale": 1.5484
+    },
+    {
+      "name": "ambulance",
+      "about": "ambulance, 6 m long",
+      "files": [
+        "cars/ambulance.glb"
+      ],
+      "scale": 1.8462
+    },
+    {
+      "name": "fire-truck",
+      "about": "fire truck, 8.5 m long",
+      "files": [
+        "cars/firetruck.glb"
+      ],
+      "scale": 2.5
+    },
+    {
+      "name": "delivery-truck",
+      "about": "delivery truck, 6.5 m long",
+      "files": [
+        "cars/delivery.glb"
+      ],
+      "scale": 2
+    },
+    {
+      "name": "van",
+      "about": "van, 5 m long",
+      "files": [
+        "cars/van.glb"
+      ],
+      "scale": 1.8182
+    },
+    {
+      "name": "truck",
+      "about": "small truck, 5.5 m long",
+      "files": [
+        "cars/truck.glb"
+      ],
+      "scale": 1.8644
+    },
+    {
+      "name": "flatbed-truck",
+      "about": "flatbed truck, 6.5 m long",
+      "files": [
+        "cars/truck-flat.glb"
+      ],
+      "scale": 2.3679
+    },
+    {
+      "name": "garbage-truck",
+      "about": "garbage truck, 8 m long",
+      "files": [
+        "cars/garbage-truck.glb"
+      ],
+      "scale": 2.3188
+    },
+    {
+      "name": "tractor",
+      "about": "farm tractor, 4 m long",
+      "files": [
+        "cars/tractor.glb"
+      ],
+      "scale": 1.8165
+    },
+    {
+      "name": "race-car",
+      "about": "race car, 4.8 m long",
+      "files": [
+        "cars/race.glb",
+        "cars/race-future.glb"
+      ],
+      "scale": 1.875
+    },
+    {
+      "name": "traffic-cone",
+      "about": "traffic cone, 0.7 m tall",
+      "files": [
+        "cars/cone.glb"
+      ],
+      "scale": 1.1765
+    },
+    {
+      "name": "office-building",
+      "about": "city building, 3 to 10 floors (14 looks; repeat them for a street or a block), 13 m tall",
+      "files": [
+        "city/building-a.glb",
+        "city/building-b.glb",
+        "city/building-c.glb",
+        "city/building-d.glb",
+        "city/building-e.glb",
+        "city/building-f.glb",
+        "city/building-g.glb",
+        "city/building-h.glb",
+        "city/building-i.glb",
+        "city/building-j.glb",
+        "city/building-k.glb",
+        "city/building-l.glb",
+        "city/building-m.glb",
+        "city/building-n.glb"
+      ],
+      "scale": 10.0541
+    },
+    {
+      "name": "high-rise",
+      "about": "glass high-rise, 60 to 110 m (5 looks), 58 m tall",
+      "files": [
+        "city/building-skyscraper-a.glb",
+        "city/building-skyscraper-b.glb",
+        "city/building-skyscraper-c.glb",
+        "city/building-skyscraper-d.glb",
+        "city/building-skyscraper-e.glb"
+      ],
+      "scale": 20.1389
+    },
+    {
+      "name": "cafe-parasol",
+      "about": "café parasol, 2.5 m tall",
+      "files": [
+        "city/detail-parasol-a.glb",
+        "city/detail-parasol-b.glb"
+      ],
+      "scale": 5.5556
+    },
+    {
+      "name": "family-house",
+      "about": "family house with a garden roof (21 looks; repeat them for a street or a village), 7.5 m tall",
+      "files": [
+        "suburb/building-type-a.glb",
+        "suburb/building-type-b.glb",
+        "suburb/building-type-c.glb",
+        "suburb/building-type-d.glb",
+        "suburb/building-type-e.glb",
+        "suburb/building-type-f.glb",
+        "suburb/building-type-g.glb",
+        "suburb/building-type-h.glb",
+        "suburb/building-type-i.glb",
+        "suburb/building-type-j.glb",
+        "suburb/building-type-k.glb",
+        "suburb/building-type-l.glb",
+        "suburb/building-type-m.glb",
+        "suburb/building-type-n.glb",
+        "suburb/building-type-o.glb",
+        "suburb/building-type-p.glb",
+        "suburb/building-type-q.glb",
+        "suburb/building-type-r.glb",
+        "suburb/building-type-s.glb",
+        "suburb/building-type-t.glb",
+        "suburb/building-type-u.glb"
+      ],
+      "scale": 8.9928
+    },
+    {
+      "name": "garden-fence",
+      "about": "low garden fence, 1 m tall",
+      "files": [
+        "suburb/fence.glb"
+      ],
+      "scale": 3.7037
+    },
+    {
+      "name": "castle-tower",
+      "about": "square stone castle tower, 10 m tall",
+      "files": [
+        "castle/tower-square.glb"
+      ],
+      "scale": 7.6336
+    },
+    {
+      "name": "castle-wall",
+      "about": "stone castle wall with battlements, 7.6 m long (line several up), 10 m tall",
+      "files": [
+        "castle/wall.glb"
+      ],
+      "scale": 7.6336
+    },
+    {
+      "name": "castle-gate",
+      "about": "castle wall with an arched gate, 10 m tall",
+      "files": [
+        "castle/wall-narrow-gate.glb"
+      ],
+      "scale": 7.6336,
+      "turn": -90
+    },
+    {
+      "name": "catapult",
+      "about": "wooden catapult, 5 m long",
+      "files": [
+        "castle/siege-catapult.glb"
+      ],
+      "scale": 2.8818
+    },
+    {
+      "name": "trebuchet",
+      "about": "wooden trebuchet, 5.5 m long",
+      "files": [
+        "castle/siege-trebuchet.glb"
+      ],
+      "scale": 2.9714
+    },
+    {
+      "name": "siege-tower",
+      "about": "wooden siege tower, 8 m tall",
+      "files": [
+        "castle/siege-tower.glb"
+      ],
+      "scale": 2.9851
+    },
+    {
+      "name": "battering-ram",
+      "about": "battering ram, 6 m long",
+      "files": [
+        "castle/siege-ram.glb"
+      ],
+      "scale": 2.8749
+    },
+    {
+      "name": "ballista",
+      "about": "ballista, 4.5 m long",
+      "files": [
+        "castle/siege-ballista.glb"
+      ],
+      "scale": 2.7607
+    },
+    {
+      "name": "castle-banner",
+      "about": "tall hanging banner on a pole, 6 m tall",
+      "files": [
+        "castle/flag-banner-long.glb"
+      ],
+      "scale": 2.765,
+      "turn": -90
+    },
+    {
+      "name": "oak-tree",
+      "about": "leafy green tree (4 looks; scatter for a forest or a park), 8 m tall",
+      "files": [
+        "nature/tree_oak.glb",
+        "nature/tree_default.glb",
+        "nature/tree_detailed.glb",
+        "nature/tree_fat.glb"
+      ],
+      "scale": 6.5253
+    },
+    {
+      "name": "autumn-tree",
+      "about": "tree with orange autumn leaves (4 looks), 8 m tall",
+      "files": [
+        "nature/tree_oak_fall.glb",
+        "nature/tree_default_fall.glb",
+        "nature/tree_detailed_fall.glb",
+        "nature/tree_fat_fall.glb"
+      ],
+      "scale": 6.5253
+    },
+    {
+      "name": "tall-tree",
+      "about": "tall slim tree, 11 m tall",
+      "files": [
+        "nature/tree_tall.glb",
+        "nature/tree_thin.glb"
+      ],
+      "scale": 6.5166
+    },
+    {
+      "name": "pine-tree",
+      "about": "pine tree (7 looks; scatter for a forest), 10 m tall",
+      "files": [
+        "nature/tree_pineTallA.glb",
+        "nature/tree_pineTallB.glb",
+        "nature/tree_pineTallC.glb",
+        "nature/tree_pineTallD.glb",
+        "nature/tree_pineRoundA.glb",
+        "nature/tree_pineRoundB.glb",
+        "nature/tree_pineDefaultA.glb"
+      ],
+      "scale": 6.5359
+    },
+    {
+      "name": "palm-tree",
+      "about": "palm tree, 8 m tall",
+      "files": [
+        "nature/tree_palmTall.glb",
+        "nature/tree_palmBend.glb",
+        "nature/tree_palmDetailedTall.glb"
+      ],
+      "scale": 5.8997
+    },
+    {
+      "name": "bush",
+      "about": "green bush, 1 m tall",
+      "files": [
+        "nature/plant_bushLarge.glb",
+        "nature/plant_bush.glb",
+        "nature/plant_bushDetailed.glb"
+      ],
+      "scale": 4.1152
+    },
+    {
+      "name": "flowers",
+      "about": "wild flowers (scatter them), 0.4 m tall",
+      "files": [
+        "nature/flower_redA.glb",
+        "nature/flower_yellowA.glb",
+        "nature/flower_purpleA.glb",
+        "nature/flower_redB.glb",
+        "nature/flower_yellowB.glb",
+        "nature/flower_purpleB.glb"
+      ],
+      "scale": 1.3652
+    },
+    {
+      "name": "grass-tuft",
+      "about": "tuft of grass, 0.4 m tall",
+      "files": [
+        "nature/grass_large.glb",
+        "nature/grass.glb",
+        "nature/grass_leafsLarge.glb"
+      ],
+      "scale": 1.5748
+    },
+    {
+      "name": "mushroom",
+      "about": "mushroom, 0.2 m tall",
+      "files": [
+        "nature/mushroom_red.glb",
+        "nature/mushroom_tan.glb",
+        "nature/mushroom_redGroup.glb"
+      ],
+      "scale": 1.2315
+    },
+    {
+      "name": "cactus",
+      "about": "desert cactus, 3 m tall",
+      "files": [
+        "nature/cactus_tall.glb",
+        "nature/cactus_short.glb"
+      ],
+      "scale": 4
+    },
+    {
+      "name": "boulder",
+      "about": "large boulder (6 looks), 2.5 m long",
+      "files": [
+        "nature/rock_largeA.glb",
+        "nature/rock_largeB.glb",
+        "nature/rock_largeC.glb",
+        "nature/rock_largeD.glb",
+        "nature/rock_largeE.glb",
+        "nature/rock_largeF.glb"
+      ],
+      "scale": 2.4631
+    },
+    {
+      "name": "rock-spire",
+      "about": "tall rock spire, 6 m tall",
+      "files": [
+        "nature/rock_tallA.glb",
+        "nature/rock_tallB.glb",
+        "nature/rock_tallC.glb",
+        "nature/rock_tallD.glb",
+        "nature/rock_tallE.glb"
+      ],
+      "scale": 6.0241
+    },
+    {
+      "name": "log",
+      "about": "fallen log, 3 m long",
+      "files": [
+        "nature/log_large.glb",
+        "nature/log.glb"
+      ],
+      "scale": 3
+    },
+    {
+      "name": "log-pile",
+      "about": "pile of logs, 2.5 m long",
+      "files": [
+        "nature/log_stackLarge.glb",
+        "nature/log_stack.glb"
+      ],
+      "scale": 3.5211
+    },
+    {
+      "name": "tree-stump",
+      "about": "tree stump, 0.6 m tall",
+      "files": [
+        "nature/stump_round.glb",
+        "nature/stump_old.glb"
+      ],
+      "scale": 2.9126
+    },
+    {
+      "name": "campfire",
+      "about": "campfire (add part \"fire\" on it for flames), 1.2 m long",
+      "files": [
+        "nature/campfire_logs.glb",
+        "nature/campfire_stones.glb"
+      ],
+      "scale": 4.1096
+    },
+    {
+      "name": "camping-tent",
+      "about": "camping tent, 2.2 m tall",
+      "files": [
+        "nature/tent_detailedOpen.glb",
+        "nature/tent_detailedClosed.glb"
+      ],
+      "scale": 3.9216
+    },
+    {
+      "name": "canoe",
+      "about": "canoe, 4.5 m long",
+      "files": [
+        "nature/canoe.glb"
+      ],
+      "scale": 3.913
+    },
+    {
+      "name": "wooden-bridge",
+      "about": "small wooden footbridge, 6 m long",
+      "files": [
+        "nature/bridge_wood.glb"
+      ],
+      "scale": 5.7692
+    },
+    {
+      "name": "stone-bridge",
+      "about": "small stone footbridge, 6 m long",
+      "files": [
+        "nature/bridge_stone.glb"
+      ],
+      "scale": 5.7692
+    },
+    {
+      "name": "wooden-fence",
+      "about": "wooden fence, 2 m long (line several up), 1.1 m tall",
+      "files": [
+        "nature/fence_simple.glb",
+        "nature/fence_planks.glb"
+      ],
+      "scale": 3.1884
+    },
+    {
+      "name": "wheat",
+      "about": "wheat crop (grid for a field), 1 m tall",
+      "files": [
+        "nature/crops_wheatStageB.glb"
+      ],
+      "scale": 1.8692
+    },
+    {
+      "name": "corn",
+      "about": "corn crop (grid for a field), 2 m tall",
+      "files": [
+        "nature/crops_cornStageD.glb"
+      ],
+      "scale": 1.6
+    },
+    {
+      "name": "stone-column",
+      "about": "ancient stone column, 6 m tall",
+      "files": [
+        "nature/statue_column.glb"
+      ],
+      "scale": 6
+    },
+    {
+      "name": "broken-column",
+      "about": "broken ancient column, 5 m tall",
+      "files": [
+        "nature/statue_columnDamaged.glb"
+      ],
+      "scale": 7.1429
+    },
+    {
+      "name": "obelisk",
+      "about": "stone obelisk, 10 m tall",
+      "files": [
+        "nature/statue_obelisk.glb"
+      ],
+      "scale": 11.4286
+    },
+    {
+      "name": "stone-head",
+      "about": "giant carved stone head, 4 m tall",
+      "files": [
+        "nature/statue_head.glb"
+      ],
+      "scale": 4
+    },
+    {
+      "name": "astronaut",
+      "about": "astronaut in a space suit, 1.8 m tall",
+      "files": [
+        "space/astronautA.glb",
+        "space/astronautB.glb"
+      ],
+      "scale": 2.3329,
+      "turn": 180
+    },
+    {
+      "name": "alien",
+      "about": "green alien, 1.6 m tall",
+      "files": [
+        "space/alien.glb"
+      ],
+      "scale": 1.898,
+      "turn": 180
+    },
+    {
+      "name": "moon-rover",
+      "about": "six-wheeled moon rover, 2.5 m tall",
+      "files": [
+        "space/rover.glb"
+      ],
+      "scale": 6.4935,
+      "turn": 180
+    },
+    {
+      "name": "spaceship",
+      "about": "small spaceship, 10 m long",
+      "files": [
+        "space/craft_speederA.glb",
+        "space/craft_speederB.glb",
+        "space/craft_speederC.glb",
+        "space/craft_speederD.glb",
+        "space/craft_racer.glb"
+      ],
+      "scale": 4.7619,
+      "turn": 180
+    },
+    {
+      "name": "cargo-spaceship",
+      "about": "large cargo spaceship, 20 m long",
+      "files": [
+        "space/craft_cargoA.glb",
+        "space/craft_cargoB.glb"
+      ],
+      "scale": 8.1633,
+      "turn": 180
+    },
+    {
+      "name": "hangar",
+      "about": "space base hangar, 24 m long",
+      "files": [
+        "space/hangar_largeA.glb",
+        "space/hangar_roundA.glb"
+      ],
+      "scale": 8,
+      "turn": 180
+    },
+    {
+      "name": "satellite-dish",
+      "about": "large satellite dish, 6.5 m tall",
+      "files": [
+        "space/satelliteDish_large.glb",
+        "space/satelliteDish_detailed.glb"
+      ],
+      "scale": 7.9853,
+      "turn": 180
+    },
+    {
+      "name": "crater",
+      "about": "crater on the ground, 10 m long",
+      "files": [
+        "space/craterLarge.glb",
+        "space/crater.glb"
+      ],
+      "scale": 11.2867,
+      "turn": 180
+    },
+    {
+      "name": "meteor",
+      "about": "meteor rock, 3 m long",
+      "files": [
+        "space/meteor.glb",
+        "space/meteor_detailed.glb"
+      ],
+      "scale": 3.4642,
+      "turn": 180
+    },
+    {
+      "name": "crystals",
+      "about": "glowing crystal rocks, 3 m long",
+      "files": [
+        "space/rock_crystals.glb",
+        "space/rock_crystalsLargeA.glb"
+      ],
+      "scale": 3.5253,
+      "turn": 180
+    },
+    {
+      "name": "christmas-tree",
+      "about": "decorated Christmas tree with a star, 4.5 m tall",
+      "files": [
+        "holiday/tree-decorated.glb",
+        "holiday/tree-decorated-snow.glb"
+      ],
+      "scale": 1.9651
+    },
+    {
+      "name": "snowy-pine",
+      "about": "pine tree covered in snow (scatter for a winter forest), 7 m tall",
+      "files": [
+        "holiday/tree-snow-a.glb",
+        "holiday/tree-snow-b.glb",
+        "holiday/tree-snow-c.glb"
+      ],
+      "scale": 3.6458
+    },
+    {
+      "name": "snowman",
+      "about": "snowman, 1.7 m tall",
+      "files": [
+        "holiday/snowman.glb",
+        "holiday/snowman-hat.glb"
+      ],
+      "scale": 1.5977
+    },
+    {
+      "name": "reindeer",
+      "about": "reindeer, 1.5 m tall",
+      "files": [
+        "holiday/reindeer.glb"
+      ],
+      "scale": 1.3369
+    },
+    {
+      "name": "sled",
+      "about": "wooden sled, 1.4 m long",
+      "files": [
+        "holiday/sled.glb"
+      ],
+      "scale": 1.4
+    },
+    {
+      "name": "present",
+      "about": "wrapped present (6 looks), 0.4 m tall",
+      "files": [
+        "holiday/present-a-cube.glb",
+        "holiday/present-a-rectangle.glb",
+        "holiday/present-a-round.glb",
+        "holiday/present-b-cube.glb",
+        "holiday/present-b-rectangle.glb",
+        "holiday/present-b-round.glb"
+      ],
+      "scale": 0.7005
+    },
+    {
+      "name": "candy-cane",
+      "about": "big candy cane decoration, 1 m tall",
+      "files": [
+        "holiday/candy-cane-red.glb",
+        "holiday/candy-cane-green.glb"
+      ],
+      "scale": 2.2124
+    },
+    {
+      "name": "gingerbread",
+      "about": "gingerbread cookie figure, 0.3 m tall",
+      "files": [
+        "holiday/gingerbread-man.glb",
+        "holiday/gingerbread-woman.glb"
+      ],
+      "scale": 0.6649
+    },
+    {
+      "name": "nutcracker",
+      "about": "nutcracker soldier figure, 0.6 m tall",
+      "files": [
+        "holiday/nutcracker.glb"
+      ],
+      "scale": 0.5566
+    },
+    {
+      "name": "street-lantern",
+      "about": "old street lantern, 2.6 m tall",
+      "files": [
+        "holiday/lantern.glb"
+      ],
+      "scale": 1.4968
+    },
+    {
+      "name": "wreath",
+      "about": "Christmas wreath, 0.6 m tall",
+      "files": [
+        "holiday/wreath-decorated.glb",
+        "holiday/wreath.glb"
+      ],
+      "scale": 0.7874
+    },
+    {
+      "name": "menorah",
+      "about": "Hanukkah menorah with candles, 0.4 m tall",
+      "files": [
+        "holiday/hanukkah-menorah-candles.glb"
+      ],
+      "scale": 0.5184
+    },
+    {
+      "name": "kinara",
+      "about": "Kwanzaa kinara with candles, 0.4 m tall",
+      "files": [
+        "holiday/kwanzaa-kinara.glb"
+      ],
+      "scale": 0.7384
+    },
+    {
+      "name": "steam-locomotive",
+      "about": "small steam locomotive, 12 m long",
+      "files": [
+        "holiday/train-locomotive.glb"
+      ],
+      "scale": 17.9104
+    },
+    {
+      "name": "train-wagon",
+      "about": "train wagon (line up behind the locomotive), 10 m long",
+      "files": [
+        "holiday/train-wagon.glb",
+        "holiday/train-wagon-logs.glb"
+      ],
+      "scale": 13.986
+    },
+    {
+      "name": "park-bench",
+      "about": "park bench, 0.9 m tall",
+      "files": [
+        "holiday/bench.glb"
+      ],
+      "scale": 1.1628
+    },
+    {
+      "name": "snow-pile",
+      "about": "pile of snow, 2 m long",
+      "files": [
+        "holiday/snow-pile.glb"
+      ],
+      "scale": 1.7953
+    },
+    {
+      "name": "speedboat",
+      "about": "speedboat (10 looks), 6.5 m long",
+      "files": [
+        "boats/boat-speed-a.glb",
+        "boats/boat-speed-b.glb",
+        "boats/boat-speed-c.glb",
+        "boats/boat-speed-d.glb",
+        "boats/boat-speed-e.glb",
+        "boats/boat-speed-f.glb",
+        "boats/boat-speed-g.glb",
+        "boats/boat-speed-h.glb",
+        "boats/boat-speed-i.glb",
+        "boats/boat-speed-j.glb"
+      ],
+      "scale": 1.9288
+    },
+    {
+      "name": "sailboat",
+      "about": "sailboat, 8 m long",
+      "files": [
+        "boats/boat-sail-a.glb",
+        "boats/boat-sail-b.glb"
+      ],
+      "scale": 2.122
+    },
+    {
+      "name": "fishing-boat",
+      "about": "fishing boat, 8 m long",
+      "files": [
+        "boats/boat-fishing-small.glb"
+      ],
+      "scale": 2.0672
+    },
+    {
+      "name": "rowing-boat",
+      "about": "rowing boat, 3.5 m long",
+      "files": [
+        "boats/boat-row-small.glb",
+        "boats/boat-row-large.glb"
+      ],
+      "scale": 1.2732
+    },
+    {
+      "name": "tugboat",
+      "about": "tugboat, 12 m long",
+      "files": [
+        "boats/boat-tug-a.glb",
+        "boats/boat-tug-b.glb",
+        "boats/boat-tug-c.glb"
+      ],
+      "scale": 3.4582
+    },
+    {
+      "name": "cargo-ship",
+      "about": "container cargo ship, 120 m long",
+      "files": [
+        "boats/ship-cargo-a.glb",
+        "boats/ship-cargo-b.glb",
+        "boats/ship-cargo-c.glb"
+      ],
+      "scale": 11.3755
+    },
+    {
+      "name": "ocean-liner",
+      "about": "ocean liner with funnels, 150 m long",
+      "files": [
+        "boats/ship-ocean-liner.glb"
+      ],
+      "scale": 7.0489
+    },
+    {
+      "name": "small-ship",
+      "about": "small ship, 25 m long",
+      "files": [
+        "boats/ship-small.glb"
+      ],
+      "scale": 2.3585
+    },
+    {
+      "name": "shipping-container",
+      "about": "shipping container, 2.6 m tall",
+      "files": [
+        "boats/cargo-container-a.glb",
+        "boats/cargo-container-b.glb",
+        "boats/cargo-container-c.glb"
+      ],
+      "scale": 2.3551
+    },
+    {
+      "name": "container-stack",
+      "about": "stack of shipping containers, 5.6 m tall",
+      "files": [
+        "boats/cargo-pile-a.glb",
+        "boats/cargo-pile-b.glb"
+      ],
+      "scale": 4.6667
+    },
+    {
+      "name": "buoy",
+      "about": "buoy, 2 m tall",
+      "files": [
+        "boats/buoy.glb",
+        "boats/buoy-flag.glb"
+      ],
+      "scale": 1.0846
+    },
+    {
+      "name": "man",
+      "about": "man (6 looks; give an action), 1.7 m tall",
+      "files": [
+        "people/character-male-a.glb",
+        "people/character-male-b.glb",
+        "people/character-male-c.glb",
+        "people/character-male-d.glb",
+        "people/character-male-e.glb",
+        "people/character-male-f.glb"
+      ],
+      "scale": 2.608,
+      "animated": true
+    },
+    {
+      "name": "woman",
+      "about": "woman (6 looks; give an action), 1.7 m tall",
+      "files": [
+        "people/character-female-a.glb",
+        "people/character-female-b.glb",
+        "people/character-female-c.glb",
+        "people/character-female-d.glb",
+        "people/character-female-e.glb",
+        "people/character-female-f.glb"
+      ],
+      "scale": 2.1649,
+      "animated": true
+    },
+    {
+      "name": "soldier",
+      "about": "soldier in uniform, 1.8 m tall",
+      "files": [
+        "people/character-soldier.glb"
+      ],
+      "scale": 2.3841,
+      "animated": true
+    },
+    {
+      "name": "knight",
+      "about": "knight in armour, 1.8 m tall",
+      "files": [
+        "people/character-knight.glb"
+      ],
+      "scale": 2.2727,
+      "animated": true
+    },
+    {
+      "name": "worker",
+      "about": "worker in a hard hat, 1.8 m tall",
+      "files": [
+        "people/character-worker.glb"
+      ],
+      "scale": 2.1238,
+      "animated": true
+    },
+    {
+      "name": "robot",
+      "about": "friendly robot, 1.6 m tall",
+      "files": [
+        "people/character-robot.glb"
+      ],
+      "scale": 1.8935,
+      "animated": true
+    },
+    {
+      "name": "zombie",
+      "about": "zombie, 1.7 m tall",
+      "files": [
+        "people/character-zombie.glb"
+      ],
+      "scale": 2.608,
+      "animated": true
+    }
   ]
 }

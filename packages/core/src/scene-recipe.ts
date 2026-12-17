@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { KitManifest, KitSet } from "./kit-manifest";
+import { MODEL_ACTIONS, modelProblems, type KitModel } from "./kit-model";
 import { MoodSchema } from "./script";
 
 /** Shapes the kit can draw for an item of kind "shape". */
@@ -17,8 +18,8 @@ const Coord = z.number().min(-PLACE_LIMITS.span).max(PLACE_LIMITS.span);
  * (a city block, a forest, a crowd) and moving. Flat on purpose: Gemini's JSON schema has no unions.
  */
 export const PlaceItemSchema = z.object({
-  kind: z.enum(["part", "shape"]),
-  /** A part name from the manifest, or one of SHAPES. */
+  kind: z.enum(["part", "shape", "model"]),
+  /** A part or model name from the manifest, or one of SHAPES. */
   name: z.string().min(1),
   /** Lets a shot aim the camera at this item. */
   id: z.string().regex(/^[a-z0-9-]{1,24}$/).optional(),
@@ -45,6 +46,8 @@ export const PlaceItemSchema = z.object({
       speed: z.number().min(0.1).max(5).optional(),
     })
     .optional(),
+  /** What an animated person is doing (models only). */
+  action: z.enum(MODEL_ACTIONS).optional(),
 });
 export type PlaceItem = z.infer<typeof PlaceItemSchema>;
 
@@ -79,6 +82,7 @@ export function placeProblems(place: Place, manifest: KitManifest): string[] {
   }
   if (instances > PLACE_LIMITS.instances) problems.push(`${instances} instances (max ${PLACE_LIMITS.instances})`);
   if (texts > PLACE_LIMITS.texts) problems.push(`${texts} texts (max ${PLACE_LIMITS.texts})`);
+  problems.push(...modelProblems(place.items, manifest.models));
   return problems.map((problem) => `${place.id}: ${problem}`);
 }
 
@@ -92,6 +96,12 @@ export function scenePlanSchemaFor(manifest: KitManifest) {
       for (const message of placeProblems(place, manifest)) ctx.addIssue({ code: "custom", path: ["places", index], message });
     });
   });
+}
+
+/** The catalogue entries a plan's places use, once each, in catalogue order. */
+export function usedModels(plan: ScenePlan | undefined, manifest: KitManifest): KitModel[] {
+  const names = new Set(plan?.places.flatMap((place) => place.items.filter((item) => item.kind === "model").map((item) => item.name)) ?? []);
+  return manifest.models.filter((model) => names.has(model.name));
 }
 
 /** One built place as a kit set: the generic camera moves, aimed at "center" or one of its item ids. */

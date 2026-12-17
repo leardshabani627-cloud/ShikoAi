@@ -1,0 +1,44 @@
+{
+  "about": "a cosy café made of real models: tables, cups, a coffee machine and people",
+  "shots": [
+    { "camera": "establishing", "target": "center" },
+    { "camera": "push-in", "target": "cup" },
+    { "camera": "orbit", "target": "guest" },
+    { "camera": "close-up", "target": "machine" },
+    { "camera": "truck-right", "target": "walker" }
+  ],
+  "plan": {
+    "places": [
+      {
+        "id": "place-1",
+        "about": "a cosy café with a bar, round tables and guests",
+        "ground": { "kind": "floor", "color": "#8a6a4a" },
+        "sky": "day",
+        "items": [
+          { "kind": "model", "name": "wall-window", "x": -5, "z": -5, "repeat": { "pattern": "row", "count": 6, "spread": 10 } },
+          { "kind": "model", "name": "bar-counter", "x": -1.2, "z": -3 },
+          { "kind": "model", "name": "bar-counter", "x": 1.2, "z": -3 },
+          { "kind": "model", "name": "coffee-machine", "id": "machine", "x": 0, "z": -3, "y": 1.05 },
+          { "kind": "model", "name": "bar-stool", "x": -1.5, "z": -1.8 },
+          { "kind": "model", "name": "bar-stool", "x": 0.5, "z": -1.8 },
+          { "kind": "model", "name": "round-table", "id": "table", "x": 0, "z": 2 },
+          { "kind": "model", "name": "chair", "x": -0.9, "z": 2, "rotate": 90 },
+          { "kind": "model", "name": "chair", "x": 0.9, "z": 2, "rotate": -90 },
+          { "kind": "model", "name": "coffee-cup", "id": "cup", "x": 0.2, "z": 2.1, "y": 0.75 },
+          { "kind": "model", "name": "croissant", "x": -0.2, "z": 1.9, "y": 0.75 },
+          { "kind": "model", "name": "woman", "id": "guest", "x": -0.9, "z": 2, "y": 0.45, "rotate": 90, "action": "sit" },
+          { "kind": "model", "name": "round-table", "x": -4, "z": 1 },
+          { "kind": "model", "name": "mug", "x": -4, "z": 1, "y": 0.75 },
+          { "kind": "model", "name": "round-table", "x": 4, "z": 1 },
+          { "kind": "model", "name": "man", "id": "walker", "x": 4, "z": 4.5, "rotate": -90, "action": "walk", "motion": { "type": "drive", "toX": -4, "toZ": 4.5, "speed": 0.12 } },
+          { "kind": "model", "name": "worker", "x": 1.4, "z": -4, "action": "idle" },
+          { "kind": "model", "name": "potted-plant", "x": -6, "z": -3.5 },
+          { "kind": "model", "name": "potted-plant", "x": 6, "z": -3.5 },
+          { "kind": "model", "name": "floor-lamp", "x": 5.5, "z": 3 },
+          { "kind": "model", "name": "bookcase", "x": -6, "z": 3, "rotate": 90 },
+          { "kind": "model", "name": "round-rug", "x": 0, "z": 2 }
+        ]
+      }
+    ]
+  }
+}
